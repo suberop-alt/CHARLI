@@ -1834,6 +1834,29 @@
 
             <!-- PANEL ANALISIS -->
             <div id="sub-panel-4-analisis" class="sub-panel">
+
+                <div id="tts-atc" style="background:linear-gradient(135deg,#0f766e 0%,#0e7490 100%);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(13,148,136,.18);">
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <div style="flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;">🎙️</div>
+                        <div style="flex:1 1 200px;min-width:0;">
+                            <div style="font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#fff;">Asistente Virtual</div>
+                            <div id="tts-atc-status" style="font-size:10.5px;color:#ccfbf1;line-height:1.4;margin-top:2px;">Lee el análisis ATC en español (Venezuela) · voz moderada</div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <button type="button" id="tts-atc-play" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">▶ Escuchar todo</button>
+                            <button type="button" id="tts-atc-pause" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">⏸ Pausar</button>
+                            <button type="button" id="tts-atc-stop" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">⏹ Detener</button>
+                            <select id="tts-atc-rate" aria-label="Velocidad de lectura" style="background:#fff;border:1px solid rgba(255,255,255,.32);color:#0f172a;border-radius:8px;padding:6px 8px;font-size:10.5px;font-weight:800;cursor:pointer;">
+                                <option value="0.85">Lenta</option>
+                                <option value="1" selected>Moderada</option>
+                                <option value="1.15">Rápida</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="height:4px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:10px;overflow:hidden;">
+                        <div id="tts-atc-bar" style="height:100%;width:0%;background:#99f6e4;border-radius:99px;transition:width .25s ease;"></div>
+                    </div>
+                </div>
                 <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;">
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
                         <div>
@@ -3279,18 +3302,15 @@
 <script>
 /* ============================================================
    ASISTENTE VIRTUAL · Lectura en voz alta (español Venezuela)
-   Lee Análisis y Recomendaciones en voz moderada.
+   Lee el Análisis y Recomendaciones de Ventas y el Análisis del
+   período de ATC. Motor reutilizable para varios paneles.
    ============================================================ */
 (function () {
     'use strict';
-    var PANEL_ID = 'sub-panel-3-analisis';
     var synth = window.speechSynthesis;
     if (!synth) return;
 
-    var state = {
-        queue: [], i: 0, rate: 1.0, paused: false,
-        playing: false, label: '', utter: null, bar: 0
-    };
+    var registry = [];
 
     function $(id) { return document.getElementById(id); }
 
@@ -3298,21 +3318,15 @@
     function norm(t) {
         if (!t) return '';
         var s = String(t).replace(/\u00a0/g, ' ');
-        // Emojis / símbolos decorativos
         s = s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu, ' ');
         s = s.replace(/[•▪▸►●○]/g, ' ');
         s = s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
-        // Moneda en miles: $20K -> 20 mil dólares
         s = s.replace(/\$\s?(\d+(?:[.,]\d+)?)\s?K\b/gi, '$1 mil dólares');
-        // Moneda: $586,332 -> 586,332 dólares
         s = s.replace(/\$\s?(\d[\d.,]*)/g, '$1 dólares');
-        // Decimales con punto -> coma (es-VE)
         s = s.replace(/(\d)\.(\d+)/g, '$1,$2');
-        // Miles con coma -> punto (586,332 -> 586.332)
         s = s.replace(/(\d),(\d{3})(?!\d)/g, '$1.$2');
         s = s.replace(/(\d),(\d{3})(?!\d)/g, '$1.$2');
         s = s.replace(/(\d),(\d{3})(?!\d)/g, '$1.$2');
-        // Porcentajes y signos
         s = s.replace(/%/g, ' por ciento');
         s = s.replace(/\u2212/g, '-');
         s = s.replace(/(^|[\s(])\+/g, '$1más ');
@@ -3331,7 +3345,7 @@
         return s;
     }
 
-    /* ---------- Selección de voz española ---------- */
+    /* ---------- Voz española: Venezuela primero ---------- */
     function pickVoice() {
         var vs = synth.getVoices() || [];
         if (!vs.length) return null;
@@ -3348,7 +3362,7 @@
         return null;
     }
 
-    /* ---------- Extracción de texto con espacios entre bloques ---------- */
+    /* ---------- Texto con espacios entre bloques ---------- */
     function nodeText(node) {
         var clone = node.cloneNode(true);
         var btns = clone.querySelectorAll('.tts-listen');
@@ -3371,10 +3385,40 @@
         return walk(clone);
     }
 
-    /* ---------- Detección de secciones ---------- */
-    function getSections() {
-        var panel = $(PANEL_ID);
-        if (!panel) return [];
+    /* ---------- Troceado en frases cortas ---------- */
+    function chunkText(text, max) {
+        max = max || 200;
+        var out = [], buf = '';
+        var sentences = text.match(/[^.!?;:]+[.!?;:]*/g) || [text];
+        for (var i = 0; i < sentences.length; i++) {
+            var sn = sentences[i].replace(/\s+/g, ' ').trim();
+            if (!sn) continue;
+            if ((buf + ' ' + sn).trim().length <= max) {
+                buf = (buf + ' ' + sn).trim();
+            } else {
+                if (buf) out.push(buf);
+                if (sn.length <= max) {
+                    buf = sn;
+                } else {
+                    var words = sn.split(' '), line = '';
+                    for (var w = 0; w < words.length; w++) {
+                        if ((line + ' ' + words[w]).trim().length > max) {
+                            if (line) out.push(line);
+                            line = words[w];
+                        } else {
+                            line = (line + ' ' + words[w]).trim();
+                        }
+                    }
+                    buf = line;
+                }
+            }
+        }
+        if (buf) out.push(buf);
+        return out;
+    }
+
+    /* ---------- Resolución de secciones ---------- */
+    function ventasSections(panel) {
         var cards = [];
         for (var i = 0; i < panel.children.length; i++) {
             if (panel.children[i].tagName === 'DIV') cards.push(panel.children[i]);
@@ -3420,203 +3464,193 @@
         return out;
     }
 
-    function sectionText(sec) {
-        var parts = [];
-        for (var i = 0; i < sec.nodes.length; i++) parts.push(nodeText(sec.nodes[i]));
-        return norm(parts.join(' '));
-    }
+    function atcSections(panel) {
+        var out = [];
+        var all = panel.querySelectorAll('div');
+        function byBorder(color) {
+            for (var i = 0; i < all.length; i++) {
+                var st = all[i].getAttribute('style') || '';
+                if (st.indexOf('border-top:3px solid ' + color) !== -1) return all[i];
+            }
+            return null;
+        }
+        var cashea = byBorder('#0891b2');
+        var ml = byBorder('#f97316');
+        var cierre = byBorder('#64748b');
+        if (cashea) out.push({ key: 'cashea', label: 'Cashea', host: cashea.firstElementChild || cashea, nodes: [cashea] });
+        if (ml) out.push({ key: 'mercadolibre', label: 'Mercado Libre', host: ml.firstElementChild || ml, nodes: [ml] });
+        if (cierre) out.push({ key: 'cierre', label: 'Cierre enero a octubre', host: cierre.firstElementChild || cierre, nodes: [cierre] });
 
-    /* ---------- Troceado en frases cortas ---------- */
-    function chunkText(text, max) {
-        max = max || 200;
-        var out = [], buf = '';
-        var sentences = text.match(/[^.!?;:]+[.!?;:]*/g) || [text];
-        for (var i = 0; i < sentences.length; i++) {
-            var sn = sentences[i].replace(/\s+/g, ' ').trim();
-            if (!sn) continue;
-            if ((buf + ' ' + sn).trim().length <= max) {
-                buf = (buf + ' ' + sn).trim();
-            } else {
-                if (buf) out.push(buf);
-                if (sn.length <= max) {
-                    buf = sn;
-                } else {
-                    var words = sn.split(' '), line = '';
-                    for (var w = 0; w < words.length; w++) {
-                        if ((line + ' ' + words[w]).trim().length > max) {
-                            if (line) out.push(line);
-                            line = words[w];
-                        } else {
-                            line = (line + ' ' + words[w]).trim();
-                        }
-                    }
-                    buf = line;
-                }
+        var rec = null, recHead = null;
+        for (var r = 0; r < all.length; r++) {
+            var st2 = all[r].getAttribute('style') || '';
+            if (st2.indexOf('margin-top:18px') !== -1 && all[r].textContent.indexOf('Recomendaciones para Atenci') !== -1) {
+                rec = all[r];
+                break;
             }
         }
-        if (buf) out.push(buf);
+        if (rec) {
+            for (var h = 0; h < rec.children.length; h++) {
+                if (rec.children[h].textContent.trim().indexOf('Recomendaciones para Atenci') === 0) { recHead = rec.children[h]; break; }
+            }
+            out.push({ key: 'recomendaciones', label: 'Recomendaciones para Atención al Cliente', host: recHead || rec, nodes: [rec] });
+        }
         return out;
     }
 
-    /* ---------- Estado visual ---------- */
-    function setStatus(msg) { var el = $('tts-status'); if (el) el.textContent = msg; }
-    function setBar(pct) {
-        var el = $('tts-bar');
-        if (el) el.style.width = Math.max(0, Math.min(100, pct)) + '%';
-    }
-    function setActive(btn) {
-        var all = document.querySelectorAll('.tts-listen');
-        for (var i = 0; i < all.length; i++) {
-            all[i].style.background = '#ecfeff';
-            all[i].style.color = '#0e7490';
-            all[i].textContent = '🔊 Escuchar';
-        }
-        if (btn) {
-            btn.style.background = '#0f766e';
-            btn.style.color = '#fff';
-            btn.textContent = '⏹ Detener';
-        }
-    }
+    /* ---------- Fábrica de asistentes ---------- */
+    function createAssistant(cfg) {
+        var panel = $(cfg.panelId);
+        var control = $(cfg.controlId);
+        if (!panel || !control) return null;
 
-    /* ---------- Motor de lectura ---------- */
-    function next() {
-        if (!state.playing) return;
-        if (state.i >= state.queue.length) { finish(); return; }
-        var u = new SpeechSynthesisUtterance(state.queue[state.i]);
-        var v = pickVoice();
-        if (v) u.voice = v;
-        u.lang = (v && v.lang) ? v.lang : 'es-VE';
-        u.rate = state.rate;
-        u.pitch = 1;
-        u.volume = 1;
-        u.onend = function () { state.i++; next(); };
-        u.onerror = function () { state.i++; next(); };
-        state.utter = u;
-        try { synth.speak(u); } catch (e) { setStatus('No se pudo iniciar la lectura en este navegador.'); }
-        state.bar = Math.round(state.i / state.queue.length * 100);
-        setBar(state.bar);
-        setStatus('Leyendo: ' + state.label + ' · tramo ' + (state.i + 1) + ' de ' + state.queue.length);
-    }
-
-    function start(label, text, btn) {
-        stopAll(true);
-        var parts = chunkText(text);
-        if (!parts.length) { setStatus('No hay texto para leer.'); return; }
-        state.queue = parts;
-        state.i = 0;
-        state.label = label;
-        state.playing = true;
-        state.paused = false;
-        state.rate = parseFloat(($('tts-rate') || {}).value || '1') || 1;
-        setActive(btn);
-        setBar(0);
-        setStatus('Preparando lectura…');
-        setTimeout(next, 90);
-    }
-
-    function finish() {
-        state.playing = false;
-        state.paused = false;
-        state.queue = [];
-        state.i = 0;
-        setActive(null);
-        setBar(100);
-        setStatus('Lectura completada · pulsa ▶ para repetir.');
-        setTimeout(function () { if (!state.playing) setBar(0); }, 2500);
-    }
-
-    function pauseResume() {
-        if (!state.playing) { setStatus('No hay lectura activa.'); return; }
-        if (state.paused) {
-            try { synth.resume(); } catch (e) {}
-            state.paused = false;
-            setStatus('Leyendo: ' + state.label + ' · tramo ' + (state.i + 1) + ' de ' + state.queue.length);
-        } else {
-            try { synth.pause(); } catch (e) {}
-            state.paused = true;
-            setStatus('En pausa · ' + state.label);
-        }
-    }
-
-    function stopAll(silent) {
-        state.playing = false;
-        state.paused = false;
-        state.queue = [];
-        state.i = 0;
-        try { synth.cancel(); } catch (e) {}
-        setActive(null);
-        setBar(0);
-        if (!silent) setStatus('Lectura detenida · pulsa ▶ para escuchar.');
-    }
-
-    function speakAll() {
-        var secs = getSections();
-        if (!secs.length) { setStatus('No se encontraron secciones para leer.'); return; }
-        var parts = [];
-        for (var i = 0; i < secs.length; i++) {
-            parts.push('Sección ' + (i + 1) + '. ' + secs[i].label + '.');
-            parts.push(sectionText(secs[i]));
-        }
-        start('Análisis y Recomendaciones', parts.join(' '), null);
-    }
-
-    /* ---------- Botones "Escuchar" por sección ---------- */
-    function injectButtons() {
-        var secs = getSections();
-        for (var i = 0; i < secs.length; i++) {
-            (function (sec) {
-                if (!sec.host || sec.host.querySelector(':scope > .tts-listen')) return;
-                var b = document.createElement('button');
-                b.type = 'button';
-                b.className = 'tts-listen';
-                b.setAttribute('aria-label', 'Escuchar ' + sec.label);
-                b.title = 'Escuchar esta sección';
-                b.textContent = '🔊 Escuchar';
-                b.style.cssText = 'margin-left:8px;background:#ecfeff;border:1px solid #a5f3fc;color:#0e7490;border-radius:999px;padding:2px 9px;font-size:9.5px;font-weight:900;cursor:pointer;vertical-align:middle;line-height:1.6;white-space:nowrap;';
-                b.addEventListener('click', function (ev) {
-                    ev.preventDefault();
-                    ev.stopPropagation();
-                    if (state.playing && state.label === sec.label) { stopAll(false); return; }
-                    start(sec.label, sectionText(sec), b);
-                });
-                sec.host.appendChild(b);
-            })(secs[i]);
-        }
-    }
-
-    /* ---------- Init ---------- */
-    function init() {
-        injectButtons();
-
-        var play = $('tts-play'), pause = $('tts-pause'), stop = $('tts-stop'), rate = $('tts-rate');
-        if (play) play.addEventListener('click', speakAll);
-        if (pause) pause.addEventListener('click', pauseResume);
-        if (stop) stop.addEventListener('click', function () { stopAll(false); });
-        if (rate) rate.addEventListener('change', function () {
-            state.rate = parseFloat(rate.value) || 1;
-            setStatus('Velocidad: ' + (state.rate < 1 ? 'lenta' : state.rate > 1 ? 'rápida' : 'moderada'));
-        });
-
-        // Al cambiar de diapositiva o pestaña, detener la lectura.
-        var navs = document.querySelectorAll('.nav-btn');
-        for (var n = 0; n < navs.length; n++) {
-            navs[n].addEventListener('click', function () { if (state.playing) stopAll(true); });
-        }
-
-        synth.onvoiceschanged = function () {
-            var v = pickVoice();
-            if (!state.playing && v) {
-                var sub = $('tts-status');
-                if (sub && sub.textContent.indexOf('Voz en español no detectada') === 0) {
-                    sub.textContent = 'Lee el análisis en español (Venezuela) · voz moderada';
-                }
-            }
+        var pre = cfg.prefix;
+        var ui = {
+            status: $(pre + '-status'),
+            bar: $(pre + '-bar'),
+            play: $(pre + '-play'),
+            pause: $(pre + '-pause'),
+            stop: $(pre + '-stop'),
+            rate: $(pre + '-rate')
         };
 
-        // API mínima para pruebas / integraciones
-        window.AsistenteVirtual = {
+        var state = { queue: [], i: 0, rate: 1, paused: false, playing: false, label: '', utter: null, bar: 0 };
+
+        function setStatus(msg) { if (ui.status) ui.status.textContent = msg; }
+        function setBar(pct) { if (ui.bar) ui.bar.style.width = Math.max(0, Math.min(100, pct)) + '%'; }
+
+        function setActive(btn) {
+            var all = panel.querySelectorAll('.tts-listen');
+            for (var i = 0; i < all.length; i++) {
+                all[i].style.background = '#ecfeff';
+                all[i].style.color = '#0e7490';
+                all[i].textContent = '🔊 Escuchar';
+            }
+            if (btn) {
+                btn.style.background = '#0f766e';
+                btn.style.color = '#fff';
+                btn.textContent = '⏹ Detener';
+            }
+        }
+
+        function getSections() { return cfg.sections(panel); }
+
+        function sectionText(sec) {
+            var parts = [];
+            for (var i = 0; i < sec.nodes.length; i++) parts.push(nodeText(sec.nodes[i]));
+            return norm(parts.join(' '));
+        }
+
+        function next() {
+            if (!state.playing) return;
+            if (state.i >= state.queue.length) { finish(); return; }
+            var u = new SpeechSynthesisUtterance(state.queue[state.i]);
+            var v = pickVoice();
+            if (v) u.voice = v;
+            u.lang = (v && v.lang) ? v.lang : 'es-VE';
+            u.rate = state.rate;
+            u.pitch = 1;
+            u.volume = 1;
+            u.onend = function () { state.i++; next(); };
+            u.onerror = function () { state.i++; next(); };
+            state.utter = u;
+            try { synth.speak(u); } catch (e) { setStatus('No se pudo iniciar la lectura en este navegador.'); }
+            state.bar = Math.round(state.i / state.queue.length * 100);
+            setBar(state.bar);
+            setStatus('Leyendo: ' + state.label + ' · tramo ' + (state.i + 1) + ' de ' + state.queue.length);
+        }
+
+        function start(label, text, btn) {
+            for (var i = 0; i < registry.length; i++) {
+                if (registry[i] !== api) registry[i].stop(true);
+            }
+            stopAll(true);
+            var parts = chunkText(text);
+            if (!parts.length) { setStatus('No hay texto para leer.'); return; }
+            state.queue = parts;
+            state.i = 0;
+            state.label = label;
+            state.playing = true;
+            state.paused = false;
+            state.rate = parseFloat((ui.rate || {}).value || '1') || 1;
+            setActive(btn);
+            setBar(0);
+            setStatus('Preparando lectura…');
+            setTimeout(next, 90);
+        }
+
+        function finish() {
+            state.playing = false;
+            state.paused = false;
+            state.queue = [];
+            state.i = 0;
+            setActive(null);
+            setBar(100);
+            setStatus('Lectura completada · pulsa ▶ para repetir.');
+            setTimeout(function () { if (!state.playing) setBar(0); }, 2500);
+        }
+
+        function pauseResume() {
+            if (!state.playing) { setStatus('No hay lectura activa.'); return; }
+            if (state.paused) {
+                try { synth.resume(); } catch (e) {}
+                state.paused = false;
+                setStatus('Leyendo: ' + state.label + ' · tramo ' + (state.i + 1) + ' de ' + state.queue.length);
+            } else {
+                try { synth.pause(); } catch (e) {}
+                state.paused = true;
+                setStatus('En pausa · ' + state.label);
+            }
+        }
+
+        function stopAll(silent) {
+            state.playing = false;
+            state.paused = false;
+            state.queue = [];
+            state.i = 0;
+            try { synth.cancel(); } catch (e) {}
+            setActive(null);
+            setBar(0);
+            if (!silent) setStatus('Lectura detenida · pulsa ▶ para escuchar.');
+        }
+
+        function speakAll() {
+            var secs = getSections();
+            if (!secs.length) { setStatus('No se encontraron secciones para leer.'); return; }
+            var parts = [];
+            for (var i = 0; i < secs.length; i++) {
+                parts.push('Sección ' + (i + 1) + '. ' + secs[i].label + '.');
+                parts.push(sectionText(secs[i]));
+            }
+            start(cfg.allLabel || 'Análisis', parts.join(' '), null);
+        }
+
+        function injectButtons() {
+            var secs = getSections();
+            for (var i = 0; i < secs.length; i++) {
+                (function (sec) {
+                    if (!sec.host || sec.host.querySelector(':scope > .tts-listen')) return;
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'tts-listen';
+                    b.setAttribute('aria-label', 'Escuchar ' + sec.label);
+                    b.title = 'Escuchar esta sección';
+                    b.textContent = '🔊 Escuchar';
+                    b.style.cssText = 'margin-left:8px;background:#ecfeff;border:1px solid #a5f3fc;color:#0e7490;border-radius:999px;padding:2px 9px;font-size:9.5px;font-weight:900;cursor:pointer;vertical-align:middle;line-height:1.6;white-space:nowrap;';
+                    b.addEventListener('click', function (ev) {
+                        ev.preventDefault();
+                        ev.stopPropagation();
+                        if (state.playing && state.label === sec.label) { stopAll(false); return; }
+                        start(sec.label, sectionText(sec), b);
+                    });
+                    sec.host.appendChild(b);
+                })(secs[i]);
+            }
+        }
+
+        var api = {
             play: speakAll,
-            stop: function () { stopAll(false); },
+            stop: function (silent) { stopAll(!!silent); },
             pause: pauseResume,
             sections: function () {
                 return getSections().map(function (x) { return { key: x.key, label: x.label, chars: sectionText(x).length }; });
@@ -3626,9 +3660,63 @@
                 for (var i = 0; i < secs.length; i++) if (secs[i].key === key) return sectionText(secs[i]);
                 return '';
             },
-            state: state
+            state: state,
+            panelId: cfg.panelId
         };
 
+        injectButtons();
+
+        if (ui.play) ui.play.addEventListener('click', speakAll);
+        if (ui.pause) ui.pause.addEventListener('click', pauseResume);
+        if (ui.stop) ui.stop.addEventListener('click', function () { stopAll(false); });
+        if (ui.rate) ui.rate.addEventListener('change', function () {
+            state.rate = parseFloat(ui.rate.value) || 1;
+            setStatus('Velocidad: ' + (state.rate < 1 ? 'lenta' : state.rate > 1 ? 'rápida' : 'moderada'));
+        });
+
+        registry.push(api);
+        return api;
+    }
+
+    function init() {
+        var ventas = createAssistant({
+            panelId: 'sub-panel-3-analisis',
+            controlId: 'tts-asistente',
+            prefix: 'tts',
+            sections: ventasSections,
+            allLabel: 'Análisis y Recomendaciones'
+        });
+        var atc = createAssistant({
+            panelId: 'sub-panel-4-analisis',
+            controlId: 'tts-atc',
+            prefix: 'tts-atc',
+            sections: atcSections,
+            allLabel: 'Análisis del período · ATC'
+        });
+
+        // Detener la lectura al cambiar de diapositiva o pestaña.
+        var navs = document.querySelectorAll('.nav-btn');
+        for (var n = 0; n < navs.length; n++) {
+            navs[n].addEventListener('click', function () {
+                for (var i = 0; i < registry.length; i++) {
+                    if (registry[i].state.playing) registry[i].stop(true);
+                }
+            });
+        }
+
+        synth.onvoiceschanged = function () {
+            var v = pickVoice();
+            if (ventas && !ventas.state.playing && v) {
+                var st = $('tts-status');
+                if (st && st.textContent.indexOf('Voz en español no detectada') === 0) {
+                    st.textContent = 'Lee el análisis en español (Venezuela) · voz moderada';
+                }
+            }
+        };
+
+        window.AsistenteVirtual = ventas;
+        window.AsistenteVirtualATC = atc;
+        window.AsistenteVirtualAll = registry;
     }
 
     if (document.readyState === 'loading') {
