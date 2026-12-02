@@ -1908,7 +1908,11 @@
                 </div>
             </div>
 
-            <div class="footer-note">Canales Digitales y Atenci&oacute;n Online &middot; Enero a Octubre 2026</div>
+            <div class="footer-note">Canales Digitales y Atenci&oacute;n Online &middot; Enero a Octubre 2026<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:15px;">
+    <button id="tts-mi-voz" class="tts-listen" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:900;cursor:pointer;vertical-align:middle;line-height:1.6;white-space:nowrap;">
+        🔊 Escuchar mi voz
+    </button>
+</div></div>
         </div>
 
         <div class="slide" id="slide-6">
@@ -3727,5 +3731,16 @@
 })();
 </script>
 
+<script>
+document.getElementById('tts-mi-voz').addEventListener('click', function() {
+    const btn = document.getElementById('tts-mi-voz');
+    btn.disabled = true;
+    const audio = new Audio('C:/Users/administrador/OneDrive/Downloads/mi-voz-toma-1.wav');
+    audio.play();
+    audio.onended = function() {
+        btn.disabled = false;
+    };
+});
+</script>
 </body>
 </html>
