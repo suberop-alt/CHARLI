@@ -1,9 +1,9 @@
 {
-  "total_ventas": 4536105.35,
-  "total_netas": 3880148.93,
-  "total_netas_2025": 2876809.3,
-  "total_pedidos": 29623,
-  "variacion_pct": 34.9,
+  "total_ventas": 4835103.0,
+  "total_netas": 4466481.4,
+  "total_netas_2025": 3208837.6,
+  "total_pedidos": 33075,
+  "variacion_pct": 39.2,
   "mensual": {
     "ENE": 184741.59,
     "FEB": 367956.17,
@@ -14,7 +14,8 @@
     "JUL": 428886.43,
     "AGO": 476291.6,
     "SEP": 503034.19,
-    "OCT": 524754.48
+    "OCT": 524754.48,
+    "NOV": 586332.48
   },
   "mensual_2025": {
     "ENE": 222801.22,
@@ -26,14 +27,15 @@
     "JUL": 267508.26,
     "AGO": 310834.69,
     "SEP": 332528.04,
-    "OCT": 335319.43
+    "OCT": 335319.43,
+    "NOV": 332028.3
   },
   "top_asesor": {
-    "nombre": "Igor Rivas",
-    "ventas": 157325,
-    "ventas_netas": 148150,
-    "pedidos": 631,
-    "tasa_conversion": 70.4,
+    "nombre": "Alejandro Betancourt",
+    "ventas": 174918,
+    "ventas_netas": 165335,
+    "pedidos": 752,
+    "tasa_conversion": 74.2,
     "tasa_conversion_mensual": {
       "ENE": 60.5,
       "FEB": 61.3,
@@ -43,10 +45,11 @@
       "JUN": 64.6,
       "JUL": 68.9,
       "AGO": 67.7,
-      "SEP": 71.0,
-      "OCT": 70.4
+      "SEP": 70.4,
+      "OCT": 70.5,
+      "NOV": 74.2
     },
-    "factura_promedio": 234.95,
+    "factura_promedio": 219.83,
     "factura_promedio_mensual": {
       "ENE": 163.36,
       "FEB": 205.47,
@@ -56,67 +59,68 @@
       "JUN": 195.56,
       "JUL": 193.49,
       "AGO": 203.19,
-      "SEP": 174.9,
-      "OCT": 234.95
+      "SEP": 180.67,
+      "OCT": 234.92,
+      "NOV": 219.83
     }
   },
   "top_asesores": [
     {
-      "nombre": "Igor Rivas",
-      "ventas": 157325,
-      "ventas_netas": 148150,
-      "pedidos": 631,
-      "tasa_conversion": 70.4,
-      "factura_promedio": 234.95
-    },
-    {
-      "nombre": "Yadhira Colmenares",
-      "ventas": 122626,
-      "ventas_netas": 116701,
-      "pedidos": 757,
-      "tasa_conversion": 77.9,
-      "factura_promedio": 154.13
-    },
-    {
       "nombre": "Alejandro Betancourt",
-      "ventas": 121521,
-      "ventas_netas": 114149,
-      "pedidos": 688,
-      "tasa_conversion": 76.1,
-      "factura_promedio": 165.96
+      "ventas": 174918,
+      "ventas_netas": 165335,
+      "pedidos": 752,
+      "tasa_conversion": 74.2,
+      "factura_promedio": 219.83
+    },
+    {
+      "nombre": "Jose Javyer Sanabria",
+      "ventas": 124992,
+      "ventas_netas": 119899,
+      "pedidos": 689,
+      "tasa_conversion": 71.7,
+      "factura_promedio": 173.9
+    },
+    {
+      "nombre": "Igor Rivas",
+      "ventas": 121131,
+      "ventas_netas": 112874,
+      "pedidos": 694,
+      "tasa_conversion": 71.5,
+      "factura_promedio": 162.67
     }
   ],
   "top_asesor_periodo": {
     "nombre": "Alejandro Betancourt",
-    "ventas": 1088607,
-    "ventas_netas": 1001625,
-    "pedidos": 5876,
-    "promedio_mensual": 100162,
+    "ventas": 1263525,
+    "ventas_netas": 1166960,
+    "pedidos": 6628,
+    "promedio_mensual": 106087,
     "tasa_conversion": 75.5,
     "factura_promedio": 168.36
   },
   "top_asesores_periodo": [
     {
       "nombre": "Alejandro Betancourt",
-      "ventas": 1088607,
-      "ventas_netas": 1001625,
-      "pedidos": 5876,
+      "ventas": 1263525,
+      "ventas_netas": 1166960,
+      "pedidos": 6628,
       "tasa_conversion": 75.5,
       "factura_promedio": 168.36
     },
     {
       "nombre": "Igor Rivas",
-      "ventas": 1054600,
-      "ventas_netas": 971330,
-      "pedidos": 5210,
+      "ventas": 1175731,
+      "ventas_netas": 1084204,
+      "pedidos": 5904,
       "tasa_conversion": 65.3,
       "factura_promedio": 185.94
     },
     {
       "nombre": "Yadhira Colmenares",
-      "ventas": 829414,
-      "ventas_netas": 774522,
-      "pedidos": 5760,
+      "ventas": 947153,
+      "ventas_netas": 887065,
+      "pedidos": 6488,
       "tasa_conversion": 75.3,
       "factura_promedio": 132.17
     }
@@ -132,12 +136,13 @@
       "JUL": 441951.64,
       "AGO": 503253.55,
       "SEP": 530860.36,
-      "OCT": 556497.91
+      "OCT": 556497.91,
+      "NOV": 622338.32
     },
     "vendedores": [
       {
         "nombre": "Alejandro Betancourt",
-        "total": 1088606.79,
+        "total": 1263524.81,
         "mensual": {
           "ENE": 52251.08,
           "FEB": 98162.13,
@@ -148,12 +153,13 @@
           "JUL": 119344.18,
           "AGO": 125296.67,
           "SEP": 139379.65,
-          "OCT": 121520.75
+          "OCT": 121520.75,
+          "NOV": 174918.02
         }
       },
       {
         "nombre": "Igor Rivas",
-        "total": 1054600.2,
+        "total": 1175731.03,
         "mensual": {
           "ENE": 76954.06,
           "FEB": 118526.09,
@@ -164,12 +170,13 @@
           "JUL": 100264.78,
           "AGO": 113743.32,
           "SEP": 127458.46,
-          "OCT": 157324.96
+          "OCT": 157324.96,
+          "NOV": 121130.83
         }
       },
       {
         "nombre": "Jose Javyer Sanabria",
-        "total": 742158.38,
+        "total": 867150.63,
         "mensual": {
           "ENE": 36803.47,
           "FEB": 62267.72,
@@ -180,12 +187,13 @@
           "JUL": 90401.92,
           "AGO": 93728.22,
           "SEP": 99327.76,
-          "OCT": 83542.97
+          "OCT": 83542.97,
+          "NOV": 124992.25
         }
       },
       {
         "nombre": "Luis Daboin",
-        "total": 497985.42,
+        "total": 581543.93,
         "mensual": {
           "ENE": 24246.49,
           "FEB": 42947.62,
@@ -196,12 +204,13 @@
           "JUL": 53082.1,
           "AGO": 58124.64,
           "SEP": 70106.44,
-          "OCT": 71483.67
+          "OCT": 71483.67,
+          "NOV": 83558.51
         }
       },
       {
         "nombre": "Yadhira Colmenares",
-        "total": 829413.89,
+        "total": 947152.6,
         "mensual": {
           "ENE": 34780.24,
           "FEB": 78219.94,
@@ -212,11 +221,12 @@
           "JUL": 78858.66,
           "AGO": 112360.7,
           "SEP": 94588.05,
-          "OCT": 122625.56
+          "OCT": 122625.56,
+          "NOV": 117738.71
         }
       }
     ],
     "nota": "Venta total facturada por asesor: Factura fiscal + Nota es Divisa"
   },
-  "periodo": "ENE-OCT 2026"
+  "periodo": "ENE-NOV 2026"
 }
