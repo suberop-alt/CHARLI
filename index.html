@@ -3735,7 +3735,7 @@
 document.getElementById('tts-mi-voz').addEventListener('click', function() {
     const btn = document.getElementById('tts-mi-voz');
     btn.disabled = true;
-    const audio = new Audio('C:/Users/administrador/OneDrive/Downloads/mi-voz-toma-1.wav');
+    const audio = new Audio('mi-voz-toma-1.wav');
     audio.play();
     audio.onended = function() {
         btn.disabled = false;
