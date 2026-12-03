@@ -4,7 +4,7 @@ window.EMBEDDED_DATA = {
   resumen: {
  "comprasInversion": 2972550,
  "indiceExactitud": 98.7,
- "enviosRegistrados": 10964,
+ "enviosRegistrados": 12158,
  "ventasNetas": null
 },
   compras: {
@@ -280,7 +280,7 @@ window.EMBEDDED_DATA = {
   "efectividad": 6.4
 },
   almacen: {
- "operaciones": 105858,
+ "operaciones": 118759,
  "mensual": {
   "ENE": 7804,
   "FEB": 9986,
@@ -291,15 +291,16 @@ window.EMBEDDED_DATA = {
   "JUL": 11035,
   "AGO": 11193,
   "SEP": 11188,
-  "OCT": 12157
+  "OCT": 12157,
+  "NOV": 12901
  },
  "actividades": {
-  "BDP": 35797,
-  "RECP": 6789,
-  "DESP": 26193,
-  "ODA": 10403,
-  "ACT_DIV": 15712,
-  "P_ENVIOS": 10964
+  "BDP": 40352,
+  "RECP": 7645,
+  "DESP": 29576,
+  "ODA": 11804,
+  "ACT_DIV": 17224,
+  "P_ENVIOS": 12158
  },
  "envios_mensual": {
   "ENE": 775,
@@ -311,7 +312,8 @@ window.EMBEDDED_DATA = {
   "JUL": 1224,
   "AGO": 1112,
   "SEP": 1034,
-  "OCT": 1108
+  "OCT": 1108,
+  "NOV": 1194
  },
  "despacho_mensual": {
   "ENE": 1768,
@@ -323,16 +325,17 @@ window.EMBEDDED_DATA = {
   "JUL": 2618,
   "AGO": 2825,
   "SEP": 3113,
-  "OCT": 3096
+  "OCT": 3096,
+  "NOV": 3383
  },
  "top_auxiliar": {
   "nombre": "Luis Gavidia",
-  "operaciones": 24832
+  "operaciones": 28108
  },
  "almacenistas": [
   {
    "nombre": "Luis Gavidia",
-   "total": 24832,
+   "total": 28108,
    "mensual": {
     "ENE": 1707,
     "FEB": 2278,
@@ -343,12 +346,13 @@ window.EMBEDDED_DATA = {
     "JUL": 2674,
     "AGO": 2725,
     "SEP": 2844,
-    "OCT": 2879
+    "OCT": 2879,
+    "NOV": 3276
    }
   },
   {
    "nombre": "Eduardo Bonilla",
-   "total": 20598,
+   "total": 22905,
    "mensual": {
     "ENE": 1974,
     "FEB": 2065,
@@ -359,12 +363,13 @@ window.EMBEDDED_DATA = {
     "JUL": 2014,
     "AGO": 2328,
     "SEP": 2151,
-    "OCT": 2342
+    "OCT": 2342,
+    "NOV": 2307
    }
   },
   {
    "nombre": "Néstor Rodríguez",
-   "total": 18853,
+   "total": 21076,
    "mensual": {
     "ENE": 1574,
     "FEB": 1648,
@@ -375,7 +380,25 @@ window.EMBEDDED_DATA = {
     "JUL": 1880,
     "AGO": 1728,
     "SEP": 2066,
-    "OCT": 2188
+    "OCT": 2188,
+    "NOV": 2223
+   }
+  },
+  {
+   "nombre": "Luis Miguel Miranda",
+   "total": 20278,
+   "mensual": {
+    "ENE": 548,
+    "FEB": 1693,
+    "MAR": 2148,
+    "ABR": 1839,
+    "MAY": 2068,
+    "JUN": 1368,
+    "JUL": 1921,
+    "AGO": 1992,
+    "SEP": 2064,
+    "OCT": 2185,
+    "NOV": 2452
    }
   },
   {
@@ -393,27 +416,12 @@ window.EMBEDDED_DATA = {
    }
   },
   {
-   "nombre": "Luis Miguel Miranda",
-   "total": 17826,
-   "mensual": {
-    "ENE": 548,
-    "FEB": 1693,
-    "MAR": 2148,
-    "ABR": 1839,
-    "MAY": 2068,
-    "JUN": 1368,
-    "JUL": 1921,
-    "AGO": 1992,
-    "SEP": 2064,
-    "OCT": 2185
-   }
-  },
-  {
    "nombre": "Jimmy Vera",
-   "total": 4527,
+   "total": 7170,
    "mensual": {
     "SEP": 2015,
-    "OCT": 2512
+    "OCT": 2512,
+    "NOV": 2643
    }
   }
  ],
@@ -496,9 +504,10 @@ window.EMBEDDED_DATA = {
    "JUL": 5.212,
    "AGO": 5.306,
    "SEP": 5.305,
-   "OCT": 5.765
+   "OCT": 5.765,
+   "NOV": 6.143
   },
-  "pico": "MAR 5.829"
+  "pico": "NOV 6.143"
  }
 },
   envios: {
