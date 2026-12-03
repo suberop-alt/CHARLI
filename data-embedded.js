@@ -675,16 +675,16 @@ window.EMBEDDED_DATA = {
       "MANT TRANSP",
       "ENVIOS COURIER"
     ],
-    "total_ops": 786,
+    "total_ops": 873,
     "detalle": {
-      "ENVIOS D": 194,
-      "BMP": 129,
-      "DELIVERY": 119,
-      "ACT.DIV.": 158,
-      "TRANSP.PERSONAL": 57,
-      "PER.TIENDA": 45,
-      "MANT TRANSP": 22,
-      "ENVIOS COURIER": 62
+      "ENVIOS D": 211,
+      "BMP": 137,
+      "DELIVERY": 134,
+      "ACT.DIV.": 182,
+      "TRANSP.PERSONAL": 63,
+      "PER.TIENDA": 47,
+      "MANT TRANSP": 24,
+      "ENVIOS COURIER": 75
     },
     "horas_por_act": {
       "ENVIOS D": 0.5,
@@ -697,16 +697,16 @@ window.EMBEDDED_DATA = {
       "ENVIOS COURIER": 1
     },
     "gasolina_h_dia": 0.125,
-    "gasolina_total_h": 25.4,
-    "total_horas": 915.1,
-    "dias_habiles_periodo": 203,
-    "promedio_diario_h": 4.51,
+    "gasolina_total_h": 27.9,
+    "total_horas": 999.9,
+    "dias_habiles_periodo": 223,
+    "promedio_diario_h": 4.48,
     "jornada_h": 8,
-    "tiempo_libre_diario_h": 3.49,
-    "pct_ocupado": 56.3
+    "tiempo_libre_diario_h": 3.52,
+    "pct_ocupado": 56.0
   },
   "rene": {
-    "total": 1030,
+    "total": 1152,
     "mensual": {
       "ENE": 58,
       "FEB": 81,
@@ -717,14 +717,15 @@ window.EMBEDDED_DATA = {
       "JUL": 124,
       "AGO": 121,
       "SEP": 120,
-      "OCT": 126
+      "OCT": 126,
+      "NOV": 122
     },
     "actividad_principal": "ENVIOS COURIER",
-    "act_ops": 365,
-    "act_pct": 35.4
+    "act_ops": 402,
+    "act_pct": 34.9
   },
   "juan": {
-    "total": 786,
+    "total": 873,
     "mensual": {
       "ENE": 62,
       "FEB": 79,
@@ -735,11 +736,12 @@ window.EMBEDDED_DATA = {
       "JUL": 88,
       "AGO": 75,
       "SEP": 85,
-      "OCT": 81
+      "OCT": 81,
+      "NOV": 87
     },
     "actividad_principal": "ENVIOS D",
-    "act_ops": 194,
-    "act_pct": 24.7
+    "act_ops": 211,
+    "act_pct": 24.2
   },
   "productividad": {
     "actividades_analizadas": [
@@ -752,16 +754,16 @@ window.EMBEDDED_DATA = {
       "MANT TRANSP",
       "PER.TIENDA"
     ],
-    "total_ops": 1026,
+    "total_ops": 1148,
     "detalle": {
-      "ENVIOS COURIER": 365,
-      "DELIVERY": 157,
-      "REPOS.MERCANCIA": 51,
-      "TRANSP.PERSONAL": 69,
-      "ACT.DIV.": 74,
-      "BMP": 228,
-      "MANT TRANSP": 23,
-      "PER.TIENDA": 59
+      "ENVIOS COURIER": 402,
+      "DELIVERY": 184,
+      "REPOS.MERCANCIA": 61,
+      "TRANSP.PERSONAL": 83,
+      "ACT.DIV.": 79,
+      "BMP": 254,
+      "MANT TRANSP": 25,
+      "PER.TIENDA": 60
     },
     "horas_por_act": {
       "ENVIOS COURIER": 1.5,
@@ -773,67 +775,67 @@ window.EMBEDDED_DATA = {
       "MANT TRANSP": 1,
       "PER.TIENDA": 1.25
     },
-    "total_horas": 1451.3,
-    "dias_habiles_periodo": 203,
-    "promedio_diario_h": 7.15,
+    "total_horas": 1618.0,
+    "dias_habiles_periodo": 223,
+    "promedio_diario_h": 7.26,
     "jornada_h": 8,
-    "tiempo_libre_diario_h": 0.85,
-    "pct_ocupado": 89.4
+    "tiempo_libre_diario_h": 0.74,
+    "pct_ocupado": 90.8
   },
   "actividades": [
     {
       "codigo": "ENVIOS COURIER",
       "descripcion": "Envios de Mercancia Venta Digital",
-      "total": 427,
+      "total": 477,
       "pct": 23.6
     },
     {
       "codigo": "BMP",
       "descripcion": "Busqueda de Mercancia Proveedor",
-      "total": 357,
-      "pct": 19.7
+      "total": 391,
+      "pct": 19.4
     },
     {
       "codigo": "DELIVERY",
       "descripcion": "Delivery Clientes",
-      "total": 276,
-      "pct": 15.2
+      "total": 319,
+      "pct": 15.8
     },
     {
       "codigo": "ACT.DIV.",
       "descripcion": "Actividades Diversas",
-      "total": 232,
-      "pct": 12.8
+      "total": 261,
+      "pct": 12.9
     },
     {
       "codigo": "ENVIOS D",
       "descripcion": "Envios de Documentos",
-      "total": 194,
-      "pct": 10.7
+      "total": 211,
+      "pct": 10.5
     },
     {
       "codigo": "TRANSP.PERSONAL",
       "descripcion": "Transporte de Personal",
-      "total": 126,
+      "total": 142,
       "pct": 7.0
     },
     {
       "codigo": "PER.TIENDA",
       "descripcion": "Permanencia en Tienda",
-      "total": 104,
-      "pct": 5.7
+      "total": 107,
+      "pct": 5.3
     },
     {
       "codigo": "REPOS.MERCANCIA",
       "descripcion": "Reposicion de Mercancia",
-      "total": 51,
-      "pct": 2.8
+      "total": 61,
+      "pct": 3.0
     },
     {
       "codigo": "MANT TRANSP",
       "descripcion": "Mantenimiento Transporte",
-      "total": 45,
-      "pct": 2.5
+      "total": 49,
+      "pct": 2.4
     }
   ]
 },
