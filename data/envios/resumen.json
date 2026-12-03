@@ -1,108 +1,113 @@
 {
- "total_general": 10964,
- "meta": 5000,
- "cashea": {
-  "total": 5118,
-  "porcentaje": 47.9,
-  "color": "#0ea5e9",
-  "analistas": [
-   {
-    "nombre": "Maybeli Rojas",
-    "total": 2618,
-    "mensual": {
-     "ENE": 177,
-     "FEB": 291,
-     "MAR": 298,
-     "ABR": 299,
-     "MAY": 431,
-     "JUN": 276,
-     "JUL": 224,
-     "AGO": 221,
-     "SEP": 172,
-     "OCT": 229
-    }
-   },
-   {
-    "nombre": "Valentina Castillo",
-    "total": 2500,
-    "mensual": {
-     "ENE": 246,
-     "FEB": 268,
-     "MAR": 461,
-     "ABR": 290,
-     "MAY": 195,
-     "JUN": 153,
-     "JUL": 210,
-     "AGO": 214,
-     "SEP": 258,
-     "OCT": 205
-    }
-   }
-  ]
- },
- "mercado_libre": {
-  "total": 5575,
-  "porcentaje": 52.1,
-  "color": "#0284c7",
-  "analistas": [
-   {
-    "nombre": "Maybeli Rojas",
-    "total": 2404,
-    "mensual": {
-     "ENE": 172,
-     "FEB": 188,
-     "MAR": 208,
-     "ABR": 256,
-     "MAY": 276,
-     "JUN": 201,
-     "JUL": 135,
-     "AGO": 359,
-     "SEP": 303,
-     "OCT": 306
-    }
-   },
-   {
-    "nombre": "Valentina Castillo",
-    "total": 3171,
-    "mensual": {
-     "ENE": 251,
-     "FEB": 274,
-     "MAR": 304,
-     "ABR": 374,
-     "MAY": 402,
-     "JUN": 292,
-     "JUL": 300,
-     "AGO": 352,
-     "SEP": 313,
-     "OCT": 309
-    }
-   }
-  ]
- },
- "ml_asesores": {
-  "total": 271,
-  "mensual": {
-   "ENE": 0,
-   "FEB": 0,
-   "MAR": 0,
-   "ABR": 0,
-   "MAY": 0,
-   "JUN": 0,
-   "JUL": 271,
-   "AGO": 0,
-   "SEP": 0,
-   "OCT": 0
+  "total_general": 12175,
+  "meta": 5000,
+  "cashea": {
+    "total": 5592,
+    "porcentaje": 47.0,
+    "color": "#0ea5e9",
+    "analistas": [
+      {
+        "nombre": "Maybeli Rojas",
+        "total": 2908,
+        "mensual": {
+          "ENE": 177,
+          "FEB": 291,
+          "MAR": 298,
+          "ABR": 299,
+          "MAY": 431,
+          "JUN": 276,
+          "JUL": 224,
+          "AGO": 221,
+          "SEP": 172,
+          "OCT": 229,
+          "NOV": 290
+        }
+      },
+      {
+        "nombre": "Valentina Castillo",
+        "total": 2684,
+        "mensual": {
+          "ENE": 246,
+          "FEB": 268,
+          "MAR": 461,
+          "ABR": 290,
+          "MAY": 195,
+          "JUN": 153,
+          "JUL": 210,
+          "AGO": 214,
+          "SEP": 258,
+          "OCT": 205,
+          "NOV": 184
+        }
+      }
+    ]
   },
-  "detalle": {
-   "Alejandro Betancourt": 2,
-   "Igor Rivas": 101,
-   "Jose Javier Sanabria": 168
-  }
- },
- "mejor_analista": {
-  "nombre": "Valentina Castillo",
-  "operaciones": 5671
- },
- "periodo": "ENE-OCT 2026",
- "actualizado": "2026-11-18"
+  "mercado_libre": {
+    "total": 6312,
+    "porcentaje": 53.0,
+    "color": "#0284c7",
+    "analistas": [
+      {
+        "nombre": "Maybeli Rojas",
+        "total": 2769,
+        "mensual": {
+          "ENE": 172,
+          "FEB": 188,
+          "MAR": 208,
+          "ABR": 256,
+          "MAY": 276,
+          "JUN": 201,
+          "JUL": 135,
+          "AGO": 359,
+          "SEP": 303,
+          "OCT": 306,
+          "NOV": 365
+        }
+      },
+      {
+        "nombre": "Valentina Castillo",
+        "total": 3543,
+        "mensual": {
+          "ENE": 251,
+          "FEB": 274,
+          "MAR": 304,
+          "ABR": 374,
+          "MAY": 402,
+          "JUN": 292,
+          "JUL": 300,
+          "AGO": 352,
+          "SEP": 313,
+          "OCT": 309,
+          "NOV": 372
+        }
+      }
+    ]
+  },
+  "ml_asesores": {
+    "total": 271,
+    "mensual": {
+      "ENE": 0,
+      "FEB": 0,
+      "MAR": 0,
+      "ABR": 0,
+      "MAY": 0,
+      "JUN": 0,
+      "JUL": 271,
+      "AGO": 0,
+      "SEP": 0,
+      "OCT": 0,
+      "NOV": 0
+    },
+    "detalle": {
+      "Alejandro Betancourt": 2,
+      "Igor Rivas": 101,
+      "Jose Javier Sanabria": 168
+    }
+  },
+  "mejor_analista": {
+    "nombre": "Valentina Castillo",
+    "operaciones": 3543
+  },
+  "periodo": "ENE-NOV 2026",
+  "actualizado": "2026-12-03"
 }
