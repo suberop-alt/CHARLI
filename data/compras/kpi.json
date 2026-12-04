@@ -3,12 +3,12 @@
   "actualizado": "2026-11-17T12:50:49",
   "total": 2973,
   "operaciones": 805,
-  "mejor_comprador": { "nombre": "Jonathan Suniaga", "operaciones": 667, "odoo_junio": 55 },
+  "mejor_comprador": { "nombre": "Jonathan Suniaga", "operaciones": 719, "odoo_junio": 55 },
   "odoo": {
-    "periodo": "ENE-OCT 2026",
-    "jonathan_suniaga": { "nombre": "J. Suniaga", "total_ord": 667, "total_lineas": 4961, "rol": "Analista de Compras" },
+    "periodo": "ENE-NOV 2026",
+    "jonathan_suniaga": { "nombre": "J. Suniaga", "total_ord": 719, "total_lineas": 5452, "rol": "Analista de Compras" },
     "maria_molina": { "nombre": "M. Molina", "total_ord": 89, "total_lineas": 679, "rol": "Coordinador de Compras" },
-    "samuel_sanchez": { "nombre": "S. Sanchez", "total_ord": 49, "total_lineas": 486, "rol": "Nuevo (desde 22/sep)" }
+    "samuel_sanchez": { "nombre": "S. Sanchez", "total_ord": 92, "total_lineas": 957, "rol": "Nuevo (desde 22/sep)" }
   },
   "noviembre_2026": {
     "periodo": "Noviembre 2026",
