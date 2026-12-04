@@ -1,66 +1,66 @@
 {
-  "mes": "OCTUBRE",
-  "periodo": "2026-10-01 a 2026-10-31",
+  "mes": "NOVIEMBRE",
+  "periodo": "2026-11-01 a 2026-11-30",
   "fuente": "https://pagos.tutecnotienda.site/#/solicitudes",
-  "total_solicitudes": 291,
-  "procesadas_compras": 291,
-  "no_concretadas_ventas": 109,
-  "efectividad_compras": 91.8,
+  "total_solicitudes": 231,
+  "procesadas_compras": 231,
+  "no_concretadas_ventas": 87,
+  "efectividad_compras": 94.4,
   "efectividad_metodologia": "Solicitudes con respuesta del proveedor (Completada + No Concretado + Agotado) / Total",
-  "canceladas": 6,
-  "mensajes_contestados": 719,
-  "usuarios_activos": 7,
+  "canceladas": 0,
+  "mensajes_contestados": 537,
+  "usuarios_activos": 6,
   "supervisor": {
     "nombre": "Armando Muñoz",
     "rol": "Supervisor de Tienda y Ventas",
-    "solicitudes": 3
+    "solicitudes": 1
   },
   "desglose_estados": {
-    "Completada": 30,
-    "Agotado": 128,
-    "No Concretado": 109,
-    "Cancelada": 6,
-    "En Proceso": 18,
+    "Completada": 21,
+    "Agotado": 110,
+    "No Concretado": 87,
+    "Cancelada": 0,
+    "En Proceso": 13,
     "Pendiente": 0
   },
   "top_asesores": [
     {
-      "nombre": "José Sanabria",
-      "email": "j.sanabria@onprotec.com",
-      "solicitudes": 99
-    },
-    {
       "nombre": "Luis Daboin",
       "email": "l.daboin@onprotec.com",
-      "solicitudes": 85
+      "solicitudes": 77
     },
     {
-      "nombre": "Igor Rivas",
-      "email": "i.rivas@onprotec.com",
-      "solicitudes": 43
+      "nombre": "José Sanabria",
+      "email": "j.sanabria@onprotec.com",
+      "solicitudes": 70
+    },
+    {
+      "nombre": "Alejandro Betancourt",
+      "email": "a.betancourt@onprotec.com",
+      "solicitudes": 34
     }
   ],
   "top_asesores_historico": [
     {
       "nombre": "José Sanabria",
       "email": "j.sanabria@onprotec.com",
-      "solicitudes": 1387
+      "solicitudes": 1457
     },
     {
       "nombre": "Luis Daboin",
       "email": "l.daboin@onprotec.com",
-      "solicitudes": 791
+      "solicitudes": 868
     },
     {
       "nombre": "Alejandro Betancourt",
       "email": "a.betancourt@onprotec.com",
-      "solicitudes": 644
+      "solicitudes": 678
     }
   ],
   "analista_destacado": {
     "nombre": "Samuel Sanchez",
     "email": "s.sanchez@onprotec.com",
-    "solicitudes_respondidas": 129,
-    "mensajes": 395
+    "solicitudes_respondidas": 132,
+    "mensajes": 328
   }
 }
