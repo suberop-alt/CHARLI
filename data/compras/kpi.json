@@ -10,6 +10,20 @@
     "maria_molina": { "nombre": "M. Molina", "total_ord": 89, "total_lineas": 679, "rol": "Coordinador de Compras" },
     "samuel_sanchez": { "nombre": "S. Sanchez", "total_ord": 49, "total_lineas": 486, "rol": "Nuevo (desde 22/sep)" }
   },
+  "noviembre_2026": {
+    "periodo": "Noviembre 2026",
+    "actualizado": "2026-12-04",
+    "emitidas": 98,
+    "canceladas": 3,
+    "ordenes": 95,
+    "lineas": 962,
+    "monto": 453973.65,
+    "usuarios": [
+      { "clave": "jonathan", "nombre": "Jonathan Suniaga", "rol": "Analista de Compras", "ordenes": 52, "lineas": 491, "monto": 199453.24 },
+      { "clave": "samuel", "nombre": "Samuel Sánchez", "rol": "Analista de Compras", "ordenes": 43, "lineas": 471, "monto": 254520.41 },
+      { "clave": "maria", "nombre": "María Molina", "rol": "Coordinador de Compras", "ordenes": 0, "lineas": 0, "monto": 0 }
+    ]
+  },
   "proveedores": [
     { "nombre": "SEINTEC", "monto": 677, "color": "#3b82f6" },
     { "nombre": "Haovision", "monto": 628, "color": "#0891b2" },

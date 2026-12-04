@@ -543,6 +543,43 @@
                     </div>
                 </div>
             </div>
+            <div id="compras-noviembre" style="margin-top:18px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:15px 17px;box-shadow:0 1px 2px rgba(15,23,42,.04);">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                    <div style="font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--text-sub);">🧾 Cargos por usuario · Noviembre 2026</div>
+                    <span style="background:#dcfce7;border:1px solid #bbf7d0;color:#15803d;border-radius:999px;padding:3px 10px;font-size:9.5px;font-weight:900;letter-spacing:.3px;">95 OC confirmadas · 962 líneas</span>
+                </div>
+                <div style="display:grid;grid-template-columns:2.4fr .8fr .8fr 1.3fr;gap:10px;padding:0 0 5px;border-bottom:1px solid #e2e8f0;font-size:9px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--text-sub);">
+                    <div>Usuario</div>
+                    <div style="text-align:right;">OC</div>
+                    <div style="text-align:right;">Líneas</div>
+                    <div style="text-align:right;">Monto USD</div>
+                </div>
+                <div style="display:grid;grid-template-columns:2.4fr .8fr .8fr 1.3fr;gap:10px;padding:7px 0;border-bottom:1px solid #f1f5f9;align-items:center;">
+                    <div style="font-size:11.5px;font-weight:800;color:#16a34a;">Jonathan Suniaga<br><span style="font-size:9px;font-weight:700;color:var(--text-sub);">Analista de Compras</span></div>
+                    <div id="nov-jonathan-ops" style="text-align:right;font-size:13px;font-weight:900;color:var(--text-main);">52</div>
+                    <div id="nov-jonathan-lineas" style="text-align:right;font-size:12px;font-weight:700;color:#475569;">491</div>
+                    <div id="nov-jonathan-monto" style="text-align:right;font-size:12px;font-weight:900;color:#15803d;">$199,453.24</div>
+                </div>
+                <div style="display:grid;grid-template-columns:2.4fr .8fr .8fr 1.3fr;gap:10px;padding:7px 0;border-bottom:1px solid #f1f5f9;align-items:center;">
+                    <div style="font-size:11.5px;font-weight:800;color:#0891b2;">Samuel Sánchez<br><span style="font-size:9px;font-weight:700;color:var(--text-sub);">Analista de Compras</span></div>
+                    <div id="nov-samuel-ops" style="text-align:right;font-size:13px;font-weight:900;color:var(--text-main);">43</div>
+                    <div id="nov-samuel-lineas" style="text-align:right;font-size:12px;font-weight:700;color:#475569;">471</div>
+                    <div id="nov-samuel-monto" style="text-align:right;font-size:12px;font-weight:900;color:#15803d;">$254,520.41</div>
+                </div>
+                <div style="display:grid;grid-template-columns:2.4fr .8fr .8fr 1.3fr;gap:10px;padding:7px 0;border-bottom:1px solid #f1f5f9;align-items:center;">
+                    <div style="font-size:11.5px;font-weight:800;color:#d946ef;">María Molina<br><span style="font-size:9px;font-weight:700;color:var(--text-sub);">Coordinador de Compras</span></div>
+                    <div id="nov-maria-ops" style="text-align:right;font-size:13px;font-weight:900;color:#94a3b8;">0</div>
+                    <div id="nov-maria-lineas" style="text-align:right;font-size:12px;font-weight:700;color:#94a3b8;">0</div>
+                    <div id="nov-maria-monto" style="text-align:right;font-size:12px;font-weight:900;color:#94a3b8;">$0.00</div>
+                </div>
+                <div style="display:grid;grid-template-columns:2.4fr .8fr .8fr 1.3fr;gap:10px;padding:8px 0 0;align-items:center;">
+                    <div style="font-size:11px;font-weight:900;color:var(--text-main);">Total del mes</div>
+                    <div id="nov-total-ops" style="text-align:right;font-size:13px;font-weight:900;color:var(--text-main);">95</div>
+                    <div id="nov-total-lineas" style="text-align:right;font-size:12px;font-weight:900;color:var(--text-main);">962</div>
+                    <div id="nov-total-monto" style="text-align:right;font-size:12.5px;font-weight:900;color:#0f172a;">$453,973.65</div>
+                </div>
+                <div style="margin-top:9px;font-size:9.5px;color:var(--text-sub);line-height:1.45;">Fuente: Odoo · órdenes confirmadas (Compra/Finalizada) asignadas al comprador. Se emitieron 98 OC en el mes; las 3 canceladas no se incluyen.</div>
+            </div>
                 <div style="margin-top:18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(15,23,42,.04);">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
                         <div style="font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--text-sub);">🚧 Objetivos del Área de Compras · en desarrollo</div>
@@ -2460,6 +2497,20 @@
         if (d.odoo && d.odoo.maria_molina && e('odoo-maria-lineas')) e('odoo-maria-lineas').textContent = nf(d.odoo.maria_molina.total_lineas || 0);
         if (d.odoo && d.odoo.samuel_sanchez && e('odoo-samuel-ops')) e('odoo-samuel-ops').textContent = nf(d.odoo.samuel_sanchez.total_ord != null ? d.odoo.samuel_sanchez.total_ord : 0);
         if (d.odoo && d.odoo.samuel_sanchez && e('odoo-samuel-lineas')) e('odoo-samuel-lineas').textContent = nf(d.odoo.samuel_sanchez.total_lineas || 0);
+        const nov = d.noviembre_2026;
+        if (nov) {
+            const money = v => '$' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            (nov.usuarios || []).forEach(u => {
+                const k = u.clave;
+                if (!k) return;
+                if (e('nov-' + k + '-ops')) e('nov-' + k + '-ops').textContent = nf(u.ordenes || 0);
+                if (e('nov-' + k + '-lineas')) e('nov-' + k + '-lineas').textContent = nf(u.lineas || 0);
+                if (e('nov-' + k + '-monto')) e('nov-' + k + '-monto').textContent = money(u.monto);
+            });
+            if (e('nov-total-ops')) e('nov-total-ops').textContent = nf(nov.ordenes || 0);
+            if (e('nov-total-lineas')) e('nov-total-lineas').textContent = nf(nov.lineas || 0);
+            if (e('nov-total-monto')) e('nov-total-monto').textContent = money(nov.monto);
+        }
     }
 
     function actualizarComprasChat(d) {
