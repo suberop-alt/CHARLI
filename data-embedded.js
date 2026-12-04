@@ -911,6 +911,15 @@ window.EMBEDDED_DATA = {
     "email": "s.sanchez@onprotec.com",
     "solicitudes_respondidas": 132,
     "mensajes": 328
+  },
+  "mes_anterior": {
+    "mes": "OCTUBRE",
+    "periodo": "2026-10-01 a 2026-10-31",
+    "total_solicitudes": 291
+  },
+  "variacion_solicitudes": {
+    "absoluta": -60,
+    "porcentual": -20.6
   }
 }
 };

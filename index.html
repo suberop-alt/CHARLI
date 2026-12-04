@@ -586,6 +586,10 @@
                             <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px; text-align:center;">CANTIDAD DE SOLICITUDES</div>
                             <div style="font-size:40px; font-weight:900; color:var(--accent);" id="sol-cantidad">231</div>
                             <div style="font-size:10px; color:#64748b;">Mes de noviembre</div>
+                            <div style="margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; font-size:10px; font-weight:700;">
+                                <span style="color:#64748b;">Oct: <span id="sol-cantidad-prev">291</span></span>
+                                <span id="sol-cantidad-var" style="background:#fee2e2; color:#b91c1c; border-radius:999px; padding:2px 8px;">▼ -60 · -20.6%</span>
+                            </div>
                         </div>
                         <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:center; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
                             <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px; text-align:center;">% EFECTIVIDAD COMPRAS</div>
@@ -2491,6 +2495,19 @@
             if (e('sol-supervisor')) e('sol-supervisor').textContent = sup.nombre ? (sup.rol + ': ' + sup.nombre) : '—';
             if (e('sol-total')) e('sol-total').textContent = nf(d.total_solicitudes || 0);
             if (e('sol-cantidad')) e('sol-cantidad').textContent = nf(d.total_solicitudes || 0);
+            const prevMes = d.mes_anterior || {};
+            if (e('sol-cantidad-prev')) e('sol-cantidad-prev').textContent = nf(prevMes.total_solicitudes != null ? prevMes.total_solicitudes : 0);
+            if (e('sol-cantidad-var')) {
+                const curSol = d.total_solicitudes || 0;
+                const prevSol = prevMes.total_solicitudes;
+                if (prevSol) {
+                    const difSol = curSol - prevSol;
+                    const pctSol = difSol / prevSol * 100;
+                    e('sol-cantidad-var').textContent = (difSol >= 0 ? '▲ +' : '▼ ') + nf(difSol) + ' · ' + (pctSol >= 0 ? '+' : '') + pctSol.toFixed(1) + '%';
+                    e('sol-cantidad-var').style.background = difSol >= 0 ? '#dcfce7' : '#fee2e2';
+                    e('sol-cantidad-var').style.color = difSol >= 0 ? '#15803d' : '#b91c1c';
+                }
+            }
             if (e('sol-efectividad')) e('sol-efectividad').textContent = (d.efectividad_compras != null ? d.efectividad_compras : d.efectividad) + '%';
             if (e('sol-no-concretadas')) e('sol-no-concretadas').textContent = nf(d.no_concretadas_ventas || 0);
             if (e('sol-no-concretadas-pct')) e('sol-no-concretadas-pct').textContent = ((d.no_concretadas_ventas || 0) / (d.total_solicitudes || 1) * 100).toFixed(1) + '%';
