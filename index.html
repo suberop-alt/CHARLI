@@ -703,6 +703,29 @@
                 </div>
             </div>
             <div id="sub-panel-2-solicitudes" class="sub-panel">
+
+                <div id="tts-sol" style="background:linear-gradient(135deg,#0f766e 0%,#0e7490 100%);border-radius:14px;padding:14px 16px;margin:20px 0 0;box-shadow:0 6px 18px rgba(13,148,136,.18);">
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <div style="flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;">🎙️</div>
+                        <div style="flex:1 1 200px;min-width:0;">
+                            <div style="font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#fff;">Asistente Virtual</div>
+                            <div id="tts-sol-status" style="font-size:10.5px;color:#ccfbf1;line-height:1.4;margin-top:2px;">Lee el canal de solicitudes en español (Venezuela) · voz moderada</div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <button type="button" id="tts-sol-play" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">▶ Escuchar todo</button>
+                            <button type="button" id="tts-sol-pause" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">⏸ Pausar</button>
+                            <button type="button" id="tts-sol-stop" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">⏹ Detener</button>
+                            <select id="tts-sol-rate" aria-label="Velocidad de lectura" style="background:#fff;border:1px solid rgba(255,255,255,.32);color:#0f172a;border-radius:8px;padding:6px 8px;font-size:10.5px;font-weight:800;cursor:pointer;">
+                                <option value="0.85">Lenta</option>
+                                <option value="1" selected>Moderada</option>
+                                <option value="1.15">Rápida</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="height:4px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:10px;overflow:hidden;">
+                        <div id="tts-sol-bar" style="height:100%;width:0%;background:#99f6e4;border-radius:99px;transition:width .25s ease;"></div>
+                    </div>
+                </div>
             <div style="margin-top:20px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px;">
                 <div class="kpi-sub" style="font-weight:800; font-size:14px; margin-bottom:4px;">CANAL DE SOLICITUDES Y EFECTIVIDAD</div>
                 <div style="font-size:11px; color:var(--text-sub); margin-bottom:14px;">Aplicacion-Compras-Ventas · Solo <strong>Noviembre 2026</strong> · <span style="color:var(--accent);">fuente: pagos.tutecnotienda.site/solicitudes</span></div>
@@ -3626,12 +3649,13 @@
         if (!t) return '';
         var s = String(t).replace(/\u00a0/g, ' ');
         s = s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu, ' ');
-        s = s.replace(/[•▪▸►●○]/g, ' ');
+        s = s.replace(/[•▪▸►●○▲▼▲]/g, ' ');
         s = s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
         s = s.replace(/\$\s?(\d+(?:[.,]\d+)?)\s?K\b/gi, '$1 mil dólares');
         s = s.replace(/\$\s?(\d[\d.,]*)/g, '$1 dólares');
         /* cifra seguida de '$' => moneda dólares */
         s = s.replace(/(\d[\d.,]*)\s?\$/g, '$1 dólares');
+        s = s.replace(/(^|[\s(·])%\s*(?=[A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, '$1porcentaje de ');
         s = s.replace(/%/g, ' por ciento');
         s = s.replace(/\u2212/g, '-');
         s = s.replace(/(^|[\s(])\+/g, '$1más ');
@@ -3646,6 +3670,8 @@
         s = s.replace(/\bPP\b/g, 'presupuestos');
         s = s.replace(/\bTC\b/g, 'tasa de cierre');
         s = s.replace(/\bFP\b/g, 'factura promedio');
+        s = s.replace(/\bsols\b/gi, 'solicitudes');
+        s = s.replace(/\bOct\b\.?/gi, 'octubre');
         s = s.replace(/\s+/g, ' ').trim();
         return s;
     }
@@ -3675,14 +3701,20 @@
 
         function walk(el) {
             var out = '';
+            function addPiece(piece) {
+                if (!piece) return;
+                var last = out.slice(-1);
+                if (out && /[0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñ]$/.test(out) && /^[0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(piece)) out += ' ';
+                out += piece;
+            }
             for (var i = 0; i < el.childNodes.length; i++) {
                 var ch = el.childNodes[i];
                 if (ch.nodeType === 3) {
-                    out += ch.nodeValue;
+                    addPiece(ch.nodeValue);
                 } else if (ch.nodeType === 1) {
                     var blk = /^(DIV|P|LI|UL|OL|H[1-6]|SECTION|ARTICLE|TR|TD|TH)$/.test(ch.tagName);
                     var inner = walk(ch);
-                    out += blk ? (' ' + inner + ' ') : inner;
+                    addPiece(blk ? (' ' + inner + ' ') : inner);
                 }
             }
             return out;
@@ -3814,6 +3846,29 @@
         }
         var titleEl = panel.querySelector('.slide-title-text') || panel;
         return [{ key: 'diagnostico', label: 'Diagnóstico operativo del almacén', host: titleEl, nodes: nodes }];
+    }
+
+    function solicitudesSections(panel) {
+        var holder = panel.querySelector('div[style*="grid-template-columns:1.4fr"]');
+        if (!holder) {
+            var first = panel.firstElementChild || panel;
+            return [{ key: 'canal', label: 'Canal de solicitudes y efectividad', host: first, nodes: [panel] }];
+        }
+        var cols = [];
+        for (var i = 0; i < holder.children.length; i++) cols.push(holder.children[i]);
+        var out = [];
+        var left = cols[0], mid = cols[1], right = cols[2];
+        if (left) {
+            out.push({ key: 'vendedores', label: 'Solicitudes por vendedor', host: left.firstElementChild || left, nodes: [left] });
+        }
+        if (mid) {
+            var midHead = mid.firstElementChild ? (mid.firstElementChild.firstElementChild || mid.firstElementChild) : mid;
+            out.push({ key: 'efectividad', label: 'Efectividad y estado de las solicitudes', host: midHead, nodes: [mid] });
+        }
+        if (right) {
+            out.push({ key: 'gestion', label: 'Gestión del mes', host: right.firstElementChild || right, nodes: [right] });
+        }
+        return out;
     }
 
     /* ---------- Fábrica de asistentes ---------- */
@@ -4020,6 +4075,15 @@
             allLabel: 'Diagnóstico operativo del almacén'
         });
         window.AsistenteVirtualAlmacen = almacen;
+
+        var solicitudes = createAssistant({
+            panelId: 'sub-panel-2-solicitudes',
+            controlId: 'tts-sol',
+            prefix: 'tts-sol',
+            sections: solicitudesSections,
+            allLabel: 'Canal de solicitudes y efectividad'
+        });
+        window.AsistenteVirtualSolicitudes = solicitudes;
 
         // Detener la lectura al cambiar de diapositiva o pestaña.
         var navs = document.querySelectorAll('.nav-btn');
