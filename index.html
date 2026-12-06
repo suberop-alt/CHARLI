@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -238,6 +238,12 @@
         .nov-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
         @media (max-width:820px) { .nov-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
         @media (max-width:560px) { .nov-grid { grid-template-columns:1fr; } }
+        
+        
+        .rec-layout { position:relative; padding-right:232px; }
+        @media (max-width:820px) { .rec-layout { padding-right:0; } .rec-layout img { position:static; width:100%; max-width:100%; height:220px; margin-top:10px; } }
+        .prod3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; align-items:start; } .prod3 > div { justify-content:flex-start; }
+        @media (max-width:820px) { .prod3 { grid-template-columns:1fr; } }
         .imp-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:16px; align-items:center; margin-bottom:16px; }
         @media (max-width:820px) { .imp-hero { grid-template-columns:1fr; } }
         .imp-hero-media { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -245,7 +251,32 @@
         .imp-hero-card img { display:block; width:100%; height:138px; object-fit:cover; border-radius:10px; }
         .imp-hero-tag { position:absolute; left:9px; bottom:9px; background:rgba(15,23,42,.74); color:#fff; font-size:9px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; padding:3px 8px; border-radius:999px; }
 
-    </style>
+    
+        
+</style>
+<style id="tport-legend-tight">
+        /* LEYENDA DE ACTIVIDADES OPERACIONALES DE TRANSPORTE — más compacta y pulida */
+        #transporte-leyenda { font-size:10px; }
+        #transporte-leyenda > div {
+            grid-template-columns:24px 96px minmax(70px,1fr) 46px 96px !important;
+            gap:8px !important; padding:5px 10px !important; align-items:center;
+        }
+        #transporte-leyenda > div > div:first-child {
+            width:18px !important; height:18px !important; min-width:18px !important;
+            font-size:9px !important; border-radius:5px !important;
+        }
+        #transporte-leyenda > div > div:nth-child(2) { font-size:9.5px !important; letter-spacing:0.1px !important; }
+        #transporte-leyenda > div > div:nth-child(3) { font-size:9.5px !important; }
+        #transporte-leyenda > div > div:nth-child(4) { font-size:10.5px !important; }
+        #transporte-leyenda > div > div:nth-child(5) { gap:5px !important; }
+        #transporte-leyenda > div > div:nth-child(5) > div:first-child { height:4px !important; }
+        #transporte-leyenda > div > div:nth-child(5) > span { font-size:9px !important; width:30px !important; }
+        /* cabecera de la tabla */
+        #sub-panel-6-actividades div[style*="background:#fbfcfe"] {
+            grid-template-columns:24px 96px minmax(70px,1fr) 46px 96px !important;
+            gap:8px !important; padding:5px 10px !important; font-size:8px !important;
+        }
+        </style>
 </head>
 <body>
 
@@ -1569,7 +1600,7 @@
             </div>
             </div>
 
-            <div id="sub-panel-5-diagnostico" class="sub-panel">
+            <div id="sub-panel-5-diagnostico" class="sub-panel"><div id="tts-almacen" style="background:linear-gradient(135deg,#0f766e 0%,#0e7490 100%);border-radius:14px;padding:14px 16px;margin-top:16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(13,148,136,.18);"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><div style="flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;">🎙️</div><div style="flex:1 1 200px;min-width:0;"><div style="font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#fff;">Asistente Virtual</div><div id="tts-alm-status" style="font-size:10.5px;color:#ccfbf1;line-height:1.4;margin-top:2px;">Lee el diagnóstico operativo en español (Venezuela) · respeta puntuación, comas y números · voz moderada</div></div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><button type="button" id="tts-alm-play" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">▶ Escuchar todo</button><button type="button" id="tts-alm-pause" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">⏸ Pausar</button><button type="button" id="tts-alm-stop" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">⏹ Detener</button><select id="tts-alm-rate" aria-label="Velocidad de lectura" style="background:#fff;border:1px solid rgba(255,255,255,.32);color:#0f172a;border-radius:8px;padding:6px 8px;font-size:10.5px;font-weight:800;cursor:pointer;"><option value="0.85">Lenta</option><option value="1" selected>Moderada</option><option value="1.15">Rápida</option></select></div></div><div style="height:4px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:10px;overflow:hidden;"><div id="tts-alm-bar" style="height:100%;width:0%;background:#99f6e4;border-radius:99px;transition:width .25s ease;"></div></div></div>
                 <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.04);">
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
                         <div>
@@ -1605,16 +1636,16 @@
                 <div style="margin-top:16px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.04);">
                     <div style="font-weight:900;color:var(--text-main);font-size:14px;">Diagnóstico de productividad</div>
                     <div style="font-size:10.5px;color:var(--text-sub);margin-top:2px;">Qué dicen los números antes de decidir si hace falta más gente</div>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:13px;">
-                        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #0e7490;border-radius:10px;padding:13px 14px;">
+                    <div class="prod3" style="margin-top:13px;">
+                        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #0e7490;border-radius:10px;padding:13px 14px;;display:flex;flex-direction:column;">
                             <div style="font-size:11.5px;font-weight:900;color:#0e7490;margin-bottom:5px;">📈 Volumen y estacionalidad</div>
-<div style="font-size:11px;color:#475569;line-height:1.6;">El almacén pasó de <strong style="color:var(--text-main);">7,736 ops en enero</strong> a <strong style="color:var(--text-main);">12,901 en noviembre</strong> (+66.8%) con la misma dotación de 5 auxiliares. Noviembre registró el mayor volumen del año (12,901) y superó a marzo (12,241) en <strong style="color:var(--text-main);">660 ops</strong>, pero es un <strong style="color:var(--text-main);">pico atípico</strong>, no necesariamente un «mejor mes» repetible. Los últimos tres meses (sep–nov) concentran <strong style="color:var(--text-main);">≈36.1K ops, el 30.6% del año</strong>. En nuestro modelo —tecnología, cámaras y dispositivos— diciembre no suele ser el mes más fuerte, y el noviembre de 2026 fue atípico: la presión no viene de una temporada alta de fin de año, sino de sostener el ritmo ya alcanzado y absorber repuntes puntuales de campaña o reposición. En nuestro nicho, <strong style="color:var(--text-main);">noviembre casi nunca es el mejor mes por el tipo de productos que vendemos</strong>; este noviembre fue excepcional en volumen. <strong style="color:var(--text-main);">Las operaciones de almacén cierran el 23 de diciembre de 2026</strong>: diciembre corre del 1 al 23 (mes corto, con menor denominador de ops/día), no hay actividad posterior, y los ajustes y conteos finales de inventario y la trazabilidad deben quedar listos antes del cierre; las cifras de diciembre no son comparables con meses completos.</div>
+<div style="font-size:11px;color:#475569;line-height:1.6;">El almacén pasó de <strong style="color:var(--text-main);">7,736 ops en enero</strong> a <strong style="color:var(--text-main);">12,901 en noviembre</strong> (+66.8%) con la misma dotación de 5 auxiliares. Noviembre es el mayor volumen del año (superó a marzo 12,241 por 660 ops), pero es un <strong style="color:var(--text-main);">pico atípico</strong>, no un «mejor mes» repetible. En nuestro nicho (tecnología, cámaras, dispositivos) <strong style="color:var(--text-main);">noviembre no suele ser el mejor mes por tipo de producto</strong>. <strong style="color:var(--text-main);">Cierre de operaciones el 23 de diciembre 2026</strong>: diciembre es mes corto (1–23); los conteos finales de inventario y la trazabilidad deben quedar listos antes, y sus cifras no son comparables con meses completos.</div>
                         </div>
-                        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #0284c7;border-radius:10px;padding:13px 14px;">
+                        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #0284c7;border-radius:10px;padding:13px 14px;;display:flex;flex-direction:column;">
                             <div style="font-size:11.5px;font-weight:900;color:#0284c7;margin-bottom:5px;">⚙️ Carga real por auxiliar</div>
 <div style="font-size:11px;color:#475569;line-height:1.6;">La carga por auxiliar subió de <strong style="color:var(--text-main);">97.4 ops/día</strong> (ene–ago) a <strong style="color:var(--text-main);">114.7 ops/día</strong> (sep–nov), un <strong style="color:var(--text-main);">+17.8%</strong> tras la salida de Mauricio Sevilla y el ingreso de Jimmy Vera. En noviembre el equipo trabajó a <strong style="color:var(--text-main);">122.9 ops/día por persona</strong>, superando el pico previo de marzo (116.6). No hay holgura: el volumen ya se está absorbiendo con más ritmo individual, no con más capacidad.</div>
                         </div>
-                        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #d97706;border-radius:10px;padding:13px 14px;">
+                        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #d97706;border-radius:10px;padding:13px 14px;;display:flex;flex-direction:column;">
                             <div style="font-size:11.5px;font-weight:900;color:#b45309;margin-bottom:5px;">⚖️ Concentración y equidad</div>
 <div style="font-size:11px;color:#475569;line-height:1.6;">El top 2 (Luis Gavidia y Eduardo Bonilla) concentra el <strong style="color:var(--text-main);">43.2%</strong> de las operaciones imputadas y el top 3 el <strong style="color:var(--text-main);">61.1%</strong>. La brecha entre el mayor y el menor rendimiento es de <strong style="color:var(--text-main);">1.39x</strong> (121.7 vs 87.8 ops/día). Parte de la diferencia es antigüedad y curva de aprendizaje, pero también revela que las tareas críticas siguen dependiendo de pocas personas.</div>
                         </div>
@@ -1742,11 +1773,11 @@
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
                         <div>
                             <div style="font-size:9.5px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#15803d;">Decisión de capacidad</div>
-                            <div style="font-size:16px;font-weight:900;color:var(--text-main);margin-top:3px;">Ante un posible escenario de crecimiento, conviene ponderar la opción de incorporar a un 6.º auxiliar de almacén</div>
+                            <div style="font-size:16px;font-weight:900;color:var(--text-main);margin-top:3px;">Ante un posible escenario de crecimiento, conviene ponderar la opción de incorporar a un 6.º auxiliar de almacén <span style="font-size:11px;font-weight:800;color:#15803d;">(opción para el año próximo)</span></div>
                         </div>
-                        <span style="background:#16a34a;color:#fff;border-radius:999px;padding:5px 12px;font-size:10px;font-weight:900;letter-spacing:.4px;">PONDERAR LA OPCIÓN · ANTES DEL CIERRE 23 DIC</span>
+                        <span style="background:#16a34a;color:#fff;border-radius:999px;padding:5px 12px;font-size:10px;font-weight:900;letter-spacing:.4px;">OPCIÓN PARA EL AÑO PRÓXIMO</span>
                     </div>
-                    <div style="font-size:11.5px;color:#334155;line-height:1.65;margin-top:9px;">Conviene ponderar la incorporación si se planifica con anticipación a cualquier repunte de demanda (sin depender de que noviembre sea el «mejor mes»; en nuestro nicho normalmente no lo es) y antes del cierre de operaciones el 23 de diciembre y con un perfil <strong style="color:var(--text-main);">integral</strong>: recepción, identificación, organización, búsqueda, despacho, procesamiento de envíos, conteos cíclicos, traslados y apoyo de deliverys. No se trata de sumar un buscador más, sino de recuperar holgura en todo el proceso.</div>
+                    <div style="font-size:11.5px;color:#334155;line-height:1.65;margin-top:9px;">Conviene ponderar la incorporación <strong style="color:var(--text-main);">como opción para el año próximo</strong>, planificándola con anticipación a cualquier repunte de demanda (sin depender de que noviembre sea el «mejor mes»; en nuestro nicho normalmente no lo es) y con un perfil <strong style="color:var(--text-main);">integral</strong>: recepción, identificación, organización, búsqueda, despacho, procesamiento de envíos, conteos cíclicos, traslados y apoyo de deliverys. No se trata de sumar un buscador más, sino de recuperar holgura en todo el proceso.</div>
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px;">
                         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:11px 12px;">
                             <div style="font-size:10px;font-weight:900;color:#15803d;text-transform:uppercase;letter-spacing:.8px;">Capacidad al límite</div>
@@ -1763,7 +1794,7 @@
                     </div>
                 </div>
 
-                <div style="margin-top:16px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.04);">
+                <div style="margin-top:16px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.04);"><div class="rec-layout"><img src="assets/img/warehouse.jpg" alt="Almacén" style="position:absolute;top:0;right:0;bottom:0;width:200px;height:100%;object-fit:cover;border-radius:10px;border:1px solid #e2e8f0;box-shadow:0 1px 2px rgba(15,23,42,.06);">
                     <div style="font-weight:900;color:var(--text-main);font-size:14px;">Recomendaciones para Almacén y Despacho</div>
                     <div style="font-size:10.5px;color:var(--text-sub);margin-top:2px;">Ocho acciones priorizadas para sostener el volumen y profesionalizar la supervisión</div>
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;margin-top:13px;">
@@ -1800,7 +1831,7 @@
                             <div style="font-size:11px;color:#475569;line-height:1.55;">📊 <strong>Medir productividad por proceso, no solo el total:</strong> ops/hora por búsqueda, recepción y despacho; tiempo de ciclo de búsqueda; cumplimiento de corte; exactitud de despacho; horas extra. Revisión mensual en el tablero con el supervisor.</div>
                         </div>
                     </div>
-                    <div style="margin-top:12px;background:#eef2ff;border-left:3px solid #6366f1;border-radius:8px;padding:10px 12px;font-size:10.5px;color:#3730a3;line-height:1.6;"><strong>En síntesis:</strong> las operaciones muestran un crecimiento sostenido —el volumen subió 66.8% con la misma dotación— y el personal nominal de almacén y despacho está dando su mejor esfuerzo para cumplir las metas que impone la circunstancia, sosteniendo un IRA de 98.79%. El punto crítico no es el esfuerzo individual, sino mantener de manera integral la visión y ejecución de las actividades complementarias —recepción, identificación, organización, inventarios cíclicos, traslados y deliverys— que dan equilibrio y control a la operación. Por eso conviene ponderar un 6.º auxiliar integral para dar holgura a esos frentes y asegurar que la supervisión se mantenga como conducción y visualización de los puntos de control, con Julio retomando su foco cuando concluya el apoyo temporal.</div>
+                    </div><div style="margin-top:12px;background:#eef2ff;border-left:3px solid #6366f1;border-radius:8px;padding:10px 12px;font-size:10.5px;color:#3730a3;line-height:1.6;"><strong>En síntesis:</strong> las operaciones muestran un crecimiento sostenido —el volumen subió 66.8% con la misma dotación— y el personal nominal de almacén y despacho está dando su mejor esfuerzo para cumplir las metas que impone la circunstancia, sosteniendo un IRA de 98.79%. El punto crítico no es el esfuerzo individual, sino mantener de manera integral la visión y ejecución de las actividades complementarias —recepción, identificación, organización, inventarios cíclicos, traslados y deliverys— que dan equilibrio y control a la operación. Por eso conviene ponderar un 6.º auxiliar integral para dar holgura a esos frentes y asegurar que la supervisión se mantenga como conducción y visualización de los puntos de control, con Julio retomando su foco cuando concluya el apoyo temporal.</div>
                 </div>
             </div>
 
@@ -3495,6 +3526,84 @@
 
     function $(id) { return document.getElementById(id); }
 
+    
+    /* ---------- Números a palabras (español correcto) ---------- */
+    var UNITS = ['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'];
+    var SPECIAL = {10:'diez',11:'once',12:'doce',13:'trece',14:'catorce',15:'quince',16:'dieciséis',17:'diecisiete',18:'dieciocho',19:'diecinueve',20:'veinte',21:'veintiuno',22:'veintidós',23:'veintitrés',24:'veinticuatro',25:'veinticinco',26:'veintiséis',27:'veintisiete',28:'veintiocho',29:'veintinueve'};
+    var TENS = ['','','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+    var HUNDREDS = ['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+    function threeDigits(n){
+        if (n === 0) return '';
+        var out = '';
+        if (n === 100) return 'cien';
+        var h = Math.floor(n / 100); var r = n % 100;
+        if (h > 0) out += HUNDREDS[h];
+        if (r > 0){
+            var t = '';
+            if (SPECIAL[r]) t = SPECIAL[r];
+            else if (r < 10) t = UNITS[r];
+            else { var d = Math.floor(r / 10); var u = r % 10; var base = TENS[d]; t = u ? (base + ' y ' + UNITS[u]) : base; }
+            out += (out ? ' ' : '') + t;
+        }
+        return out;
+    }
+    function numToWordsEs(numStr){
+        numStr = String(numStr);
+        var neg = false;
+        if (numStr.charAt(0) === '-') { neg = true; numStr = numStr.slice(1); }
+        var parts0 = numStr.split('.');
+        var intPart = parts0[0] || '0';
+        var fracPart = parts0.length > 1 ? parts0[1] : '';
+        var num = parseInt(intPart, 10);
+        if (isNaN(num)) num = 0;
+        var words = [];
+        if (num === 0 && fracPart === '') { words.push('cero'); }
+        else {
+            var millions = Math.floor(num / 1000000); num = num % 1000000;
+            var thousands = Math.floor(num / 1000); num = num % 1000;
+            var rest = num;
+            if (millions > 0) words.push((millions === 1 ? 'un' : numToWordsEs(String(millions))) + (millions === 1 ? ' millón' : ' millones'));
+            if (thousands > 0) words.push(thousands === 1 ? 'mil' : (numToWordsEs(String(thousands)) + ' mil'));
+            if (rest > 0) words.push(threeDigits(rest));
+        }
+        if (words.length === 0) words.push('cero');
+        var out = words.join(' ');
+        if (fracPart !== ''){
+            fracPart = fracPart.replace(/0+$/, '');
+            if (fracPart !== ''){
+                var fracWords;
+                if (fracPart.length <= 2){
+                    var f = parseInt(fracPart, 10); fracWords = threeDigits(f);
+                } else {
+                    /* dígitos uno a uno para decimales largos */
+                    var digs = fracPart.split('').map(function(ch){ return UNITS[+ch] || 'cero'; });
+                    fracWords = digs.join(' ').replace(/\bcero\b/g,'cero');
+                }
+                out = (out ? out + ' ' : '') + 'coma ' + (fracWords || 'cero');
+            }
+        }
+        if (neg) out = 'menos ' + out;
+        return out;
+    }
+    /* aplica a todas las métricas numéricas, respetando la puntuación */
+    function numWordsApply(s){
+        if (!s) return s;
+        /* unir separadores de miles (coma o punto) ANTES de convertir */
+        var reComma = /(\d{1,3}),(\d{3})(?!\d)/g;
+        var reDot   = /(\d{1,3})\.(\d{3})(?!\d)/g;
+        var prev;
+        do { prev = s; s = s.replace(reComma, '$1$2'); } while (s !== prev);
+        do { prev = s; s = s.replace(reDot, '$1$2'); } while (s !== prev);
+        /* coma decimal -> punto decimal (solo entre dígitos) */
+        s = s.replace(/(\d),(\d+)/g, '$1.$2');
+        /* convertir cada número a palabras */
+        s = s.replace(/\d+(?:\.\d+)?/g, function(tok){ return numToWordsEs(tok); });
+        /* 'uno' antes de mil/millón -> 'un' */
+        s = s.replace(/\buno mil\b/g, 'mil');
+        s = s.replace(/\buno millón\b/g, 'un millón');
+        return s;
+    }
+
     /* ---------- Normalización para que la voz lea bien ---------- */
     function norm(t) {
         if (!t) return '';
@@ -3504,10 +3613,8 @@
         s = s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
         s = s.replace(/\$\s?(\d+(?:[.,]\d+)?)\s?K\b/gi, '$1 mil dólares');
         s = s.replace(/\$\s?(\d[\d.,]*)/g, '$1 dólares');
-        s = s.replace(/(\d)\.(\d+)/g, '$1,$2');
-        s = s.replace(/(\d),(\d{3})(?!\d)/g, '$1.$2');
-        s = s.replace(/(\d),(\d{3})(?!\d)/g, '$1.$2');
-        s = s.replace(/(\d),(\d{3})(?!\d)/g, '$1.$2');
+        /* cifra seguida de '$' => moneda dólares */
+        s = s.replace(/(\d[\d.,]*)\s?\$/g, '$1 dólares');
         s = s.replace(/%/g, ' por ciento');
         s = s.replace(/\u2212/g, '-');
         s = s.replace(/(^|[\s(])\+/g, '$1más ');
@@ -3679,6 +3786,19 @@
         return out;
     }
 
+    
+    function almacenSections(panel) {
+        var nodes = [];
+        for (var i = 0; i < panel.children.length; i++) {
+            var c = panel.children[i];
+            if (c.id === 'tts-almacen') continue;
+            if (c.classList && c.classList.contains('tts-listen')) continue;
+            nodes.push(c);
+        }
+        var titleEl = panel.querySelector('.slide-title-text') || panel;
+        return [{ key: 'diagnostico', label: 'Diagnóstico operativo del almacén', host: titleEl, nodes: nodes }];
+    }
+
     /* ---------- Fábrica de asistentes ---------- */
     function createAssistant(cfg) {
         var panel = $(cfg.panelId);
@@ -3719,7 +3839,7 @@
         function sectionText(sec) {
             var parts = [];
             for (var i = 0; i < sec.nodes.length; i++) parts.push(nodeText(sec.nodes[i]));
-            return norm(parts.join(' '));
+            return numWordsApply(norm(parts.join(' ')));
         }
 
         function next() {
@@ -3875,6 +3995,15 @@
             allLabel: 'Análisis del período · ATC'
         });
 
+        var almacen = createAssistant({
+            panelId: 'sub-panel-5-diagnostico',
+            controlId: 'tts-almacen',
+            prefix: 'tts-alm',
+            sections: almacenSections,
+            allLabel: 'Diagnóstico operativo del almacén'
+        });
+        window.AsistenteVirtualAlmacen = almacen;
+
         // Detener la lectura al cambiar de diapositiva o pestaña.
         var navs = document.querySelectorAll('.nav-btn');
         for (var n = 0; n < navs.length; n++) {
@@ -3921,3 +4050,4 @@ document.getElementById('tts-mi-voz').addEventListener('click', function() {
 </script>
 </body>
 </html>
+
