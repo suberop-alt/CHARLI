@@ -2,16 +2,16 @@
 // Ejecutar: powershell -ExecutionPolicy Bypass .\build.ps1
 window.EMBEDDED_DATA = {
   resumen: {
- "comprasInversion": 2972550,
+ "comprasInversion": 3340708,
  "indiceExactitud": 98.7,
  "enviosRegistrados": 12158,
  "ventasNetas": null
 },
   compras: {
-  "periodo": "ENE-OCT 2026",
-  "actualizado": "2026-11-17T12:50:49",
-  "total": 2973,
-  "operaciones": 805,
+  "periodo": "ENE-NOV 2026",
+  "actualizado": "2026-12-07",
+  "total": 3341,
+  "operaciones": 900,
   "mejor_comprador": { "nombre": "Jonathan Suniaga", "operaciones": 719, "odoo_junio": 55 },
   "odoo": {
     "periodo": "ENE-NOV 2026",
@@ -34,11 +34,11 @@ window.EMBEDDED_DATA = {
     ]
   },
   "proveedores": [
-    { "nombre": "SEINTEC", "monto": 677, "color": "#3b82f6" },
-    { "nombre": "Haovision", "monto": 628, "color": "#0891b2" },
-    { "nombre": "Nexusm2", "monto": 586, "color": "#8b5cf6" },
-    { "nombre": "Venepac", "monto": 315, "color": "#0d9488" },
-    { "nombre": "Grupo Plus", "monto": 169, "color": "#f59e0b" }
+    { "nombre": "Nexusm2", "monto": 779, "color": "#8b5cf6" },
+    { "nombre": "Haovision", "monto": 741, "color": "#0891b2" },
+    { "nombre": "SEINTEC", "monto": 693, "color": "#3b82f6" },
+    { "nombre": "Venepac", "monto": 285, "color": "#0d9488" },
+    { "nombre": "Global Sarpi", "monto": 185, "color": "#f59e0b" }
   ]
 },
   ventas: {
