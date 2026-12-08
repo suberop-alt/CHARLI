@@ -495,6 +495,26 @@
                 <button class="sub-tab-btn" onclick="mostrarSubTab(2, 'importaciones')">Importaciones</button>
             </div>
             <div id="sub-panel-2-compras" class="sub-panel active">
+                <div id="tts-compras" style="background:linear-gradient(135deg,#0f766e 0%,#0e7490 100%);border-radius:14px;padding:14px 16px;margin-top:16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(13,148,136,.18);">
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <div style="flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;">🎙️</div>
+                        <div style="flex:1 1 200px;min-width:0;">
+                            <div style="font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#fff;">Asistente Virtual</div>
+                            <div id="tts-compras-status" style="font-size:10.5px;color:#ccfbf1;line-height:1.4;margin-top:2px;">Lee la sección de compras en español (Venezuela) · respeta puntuación, comas y números · voz moderada</div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <button type="button" id="tts-compras-play" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">▶ Escuchar todo</button>
+                            <button type="button" id="tts-compras-pause" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">⏸ Pausar</button>
+                            <button type="button" id="tts-compras-stop" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">⏹ Detener</button>
+                            <select id="tts-compras-rate" aria-label="Velocidad de lectura" style="background:#fff;border:1px solid rgba(255,255,255,.32);color:#0f172a;border-radius:8px;padding:6px 8px;font-size:10.5px;font-weight:800;cursor:pointer;">
+                                <option value="0.85">Lenta</option>
+                                <option value="1" selected>Moderada</option>
+                                <option value="1.15">Rápida</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="height:4px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:10px;overflow:hidden;"><div id="tts-compras-bar" style="height:100%;width:0%;background:#99f6e4;border-radius:99px;transition:width .25s ease;"></div></div>
+                </div>
             
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px;">
                 <div style="font-size:11px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:var(--text-sub);">🏅 Líder del período</div>
@@ -3702,18 +3722,18 @@
         s = s.replace(/\bun\s*\+\s*(\d+(?:[.,]\d+)?)\s*%/gi, 'un incremento de $1 por ciento');
         s = s.replace(/\+\s*1\s+persona\b/gi, 'una persona adicional');
         s = s.replace(/\bincl\.\s*/gi, 'incluyendo ');
-        s = s.replace(/\bEne\b/gi, 'enero');
-        s = s.replace(/\bFeb\b/gi, 'febrero');
-        s = s.replace(/\bMar\b/gi, 'marzo');
-        s = s.replace(/\bAbr\b/gi, 'abril');
-        s = s.replace(/\bMay\b/gi, 'mayo');
-        s = s.replace(/\bJun\b/gi, 'junio');
-        s = s.replace(/\bJul\b/gi, 'julio');
-        s = s.replace(/\bAgo\b/gi, 'agosto');
-        s = s.replace(/\bSep\b/gi, 'septiembre');
-        s = s.replace(/\bOct\b/gi, 'octubre');
-        s = s.replace(/\bNov\b/gi, 'noviembre');
-        s = s.replace(/\bDic\b/gi, 'diciembre');
+        s = s.replace(/\bEne(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'enero');
+        s = s.replace(/\bFeb(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'febrero');
+        s = s.replace(/\bMar(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'marzo');
+        s = s.replace(/\bAbr(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'abril');
+        s = s.replace(/\bMay(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'mayo');
+        s = s.replace(/\bJun(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'junio');
+        s = s.replace(/\bJul(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'julio');
+        s = s.replace(/\bAgo(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'agosto');
+        s = s.replace(/\bSep(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'septiembre');
+        s = s.replace(/\bOct(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'octubre');
+        s = s.replace(/\bNov(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'noviembre');
+        s = s.replace(/\bDic(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi, 'diciembre');
         s = s.replace(/\bML\b/g, 'Mercado Libre');
         /* año tras el mes: "noviembre 2026" -> "noviembre de 2026" */
         s = s.replace(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+(\d{4})\b/gi, '$1 de $2');
@@ -3723,7 +3743,7 @@
         /* separadores de tarjetas: pausa corta */
         s = s.replace(/\s*·\s*/g, '. ');
         s = s.replace(/\$\s?(\d+(?:[.,]\d+)?)\s?K\b/gi, '$1 mil dólares');
-        s = s.replace(/\$\s?(\d[\d.,]*)/g, '$1 dólares');
+        s = s.replace(/\$\s?(\d(?:[\d.,]*\d)?)/g, '$1 dólares');
         /* cifra seguida de '$' => moneda dólares */
         s = s.replace(/(\d[\d.,]*)\s?\$/g, '$1 dólares');
         s = s.replace(/(^|[\s(·])%\s*(?=[A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, '$1porcentaje de ');
@@ -3993,6 +4013,58 @@
         return out;
     }
 
+    /* nombres con dígitos (p. ej. Nexusm2) se leen sin contaminar el número */
+    function readableClone(el) {
+        var clone = el.cloneNode(true);
+        var tw = document.createTreeWalker(clone, NodeFilter.SHOW_TEXT, null);
+        var n;
+        while ((n = tw.nextNode())) { n.nodeValue = n.nodeValue.replace(/Nexusm2/g, 'Nexusm dos'); }
+        return clone;
+    }
+
+    /* limpieza propia de Compras: iniciales decorativas, abreviaturas y siglas */
+    function comprasPrepareText(t) {
+        if (!t) return '';
+        var s = t;
+        /* iniciales de avatar (JS, SS, MM) que no deben leerse */
+        s = s.replace(/\b(JS|SS|MM)\b\.?\s+(?=(Jonathan|Samuel|María|Maria)\b)/g, '');
+        /* nombres abreviados -> nombre completo */
+        s = s.replace(/\bJ\.\s*Suniaga\b/g, 'Jonathan Suniaga');
+        s = s.replace(/\bM\.\s*Molina\b/g, 'María Molina');
+        s = s.replace(/\bS\.\s*S[áa]nchez\b/g, 'Samuel Sánchez');
+        s = s.replace(/\bMaria\b/g, 'María');
+        /* proveedor y etiqueta redundante */
+        s = s.replace(/\bSEINTEC\b/g, 'Seintec');
+        s = s.replace(/\bTOP\s*5\b\.?/gi, ' ');
+        /* fecha abreviada */
+        s = s.replace(/\b22\s*\/\s*sep\b/gi, '22 de septiembre');
+        /* siglas y unidades que la voz leería cortadas */
+        s = s.replace(/\bIA\b/g, 'inteligencia artificial');
+        s = s.replace(/(\d[\d.,]*)\.\s*ord\b\.?/gi, '$1 órdenes');
+        s = s.replace(/\bord\b\.?/gi, 'órdenes');
+        s = s.replace(/(\d[\d.,]*)\.\s*líneas\b\.?/gi, '$1 líneas.');
+        s = s.replace(/(\d[\d.,]*)\.\s*OC\b\.?/g, '$1 órdenes de compra. ');
+        s = s.replace(/\bOC\b/g, 'órdenes de compra');
+        /* pausa antes de los montos para no encadenar cifras */
+        s = s.replace(/(\b(?:líneas|órdenes de compra|dólares))\s+(\$)/gi, '$1. $2');
+        /* limpieza de espacios y puntos duplicados */
+        s = s.replace(/\.\s*\./g, '.');
+        s = s.replace(/\s+\./g, '.');
+        s = s.replace(/\s{2,}/g, ' ').trim();
+        return s;
+    }
+
+    function comprasSections(panel) {
+        var nodes = [];
+        for (var i = 0; i < panel.children.length; i++) {
+            var c = panel.children[i];
+            if (c.id === 'tts-compras') continue;
+            if (c.classList && c.classList.contains('tts-listen')) continue;
+            nodes.push(readableClone(c));
+        }
+        return [{ key: 'compras', label: 'Compras e Inversión', host: panel, nodes: nodes }];
+    }
+
     /* ---------- Fábrica de asistentes ---------- */
     function createAssistant(cfg) {
         var panel = $(cfg.panelId);
@@ -4033,7 +4105,9 @@
         function sectionText(sec) {
             var parts = [];
             for (var i = 0; i < sec.nodes.length; i++) parts.push(nodeText(sec.nodes[i]));
-            return numWordsApply(norm(parts.join(' ')));
+            var raw = parts.join(' ');
+            if (cfg.prepareText) raw = cfg.prepareText(raw);
+            return numWordsApply(norm(raw));
         }
 
         function next() {
@@ -4224,6 +4298,16 @@
             allLabel: 'Diagnóstico operativo del almacén'
         });
         window.AsistenteVirtualAlmacen = almacen;
+
+        var compras = createAssistant({
+            panelId: 'sub-panel-2-compras',
+            controlId: 'tts-compras',
+            prefix: 'tts-compras',
+            sections: comprasSections,
+            prepareText: comprasPrepareText,
+            allLabel: 'Compras e Inversión'
+        });
+        window.AsistenteVirtualCompras = compras;
 
         var solicitudes = createAssistant({
             panelId: 'sub-panel-2-solicitudes',
