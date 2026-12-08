@@ -632,7 +632,7 @@ window.EMBEDDED_DATA = {
   },
   "mejor_analista": {
     "nombre": "Valentina Castillo",
-    "operaciones": 3543
+    "operaciones": 6227
   },
   "periodo": "ENE-NOV 2026",
   "actualizado": "2026-12-03"
