@@ -2080,7 +2080,6 @@
                                 <option value="1" selected>Moderada</option>
                                 <option value="1.15">Rápida</option>
                             </select>
-                            <button type="button" id="tts-mi-voz" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">🔊 Mi voz</button>
                         </div>
                     </div>
                     <div style="height:4px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:10px;overflow:hidden;">
@@ -4351,17 +4350,6 @@
 })();
 </script>
 
-<script>
-document.getElementById('tts-mi-voz').addEventListener('click', function() {
-    const btn = document.getElementById('tts-mi-voz');
-    btn.disabled = true;
-    const audio = new Audio('mi-voz-toma-1.wav');
-    audio.play();
-    audio.onended = function() {
-        btn.disabled = false;
-    };
-});
-</script>
 </body>
 </html>
 
