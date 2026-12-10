@@ -332,6 +332,37 @@
         #sub-panel-3-analisis .rec-grid-semanal > :nth-child(3) { order: 1; }
 
     </style>
+<style id="slide4-grid-polish">
+        /* Slide 4 · tarjetas: texto justificado + mayor → menor por grupo; sin mezclar niveles. */
+        #slide-4 div[style*="display:grid"] { align-items: start; }
+        #sub-panel-4-analisis [style*="line-height"],
+        #sub-panel-4-analisis li,
+        #sub-panel-4-analisis p {
+            text-align: justify;
+            text-align-last: left;
+            text-wrap: pretty;
+            overflow-wrap: break-word;
+        }
+        #sub-panel-4-analisis div[style*="display:flex;gap:9px"] > span:last-child {
+            text-align: justify;
+            text-align-last: left;
+            text-wrap: pretty;
+            overflow-wrap: break-word;
+        }
+        /* Análisis original 1=Cashea,2=ML,3=Cierre; salida 1,3,2 */
+        #sub-panel-4-analisis .slide4-grid-analisis > :nth-child(1) { order: 0; }
+        #sub-panel-4-analisis .slide4-grid-analisis > :nth-child(2) { order: 2; }
+        #sub-panel-4-analisis .slide4-grid-analisis > :nth-child(3) { order: 1; }
+        /* Recomendaciones original 1..8; salida 2,4,1,3,5,7,6,8 */
+        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(1) { order: 2; }
+        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(2) { order: 0; }
+        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(3) { order: 3; }
+        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(4) { order: 1; }
+        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(5) { order: 4; }
+        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(6) { order: 6; }
+        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(7) { order: 5; }
+        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(8) { order: 7; }
+    </style>
 </head>
 <body>
 
@@ -2092,7 +2123,7 @@
                 <div id="mix-bar-cashea" style="width:47.0%;background:linear-gradient(90deg,#0891b2,#22d3ee);"></div>
                 <div id="mix-bar-ml" style="width:53.0%;background:linear-gradient(90deg,#fb923c,#f97316);"></div>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:20px;">
+            <div class="slide4-grid-mix" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:20px;">
                 <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 14px 15px;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04);">
                     <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#0891b2,#22d3ee);"></div>
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-left:4px;">
@@ -2232,7 +2263,7 @@
                             <span style="background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;border-radius:999px;padding:4px 10px;font-size:10px;font-weight:800;">Noviembre &middot; 1,211</span>
                         </div>
                     </div>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:15px;">
+                    <div class="slide4-grid-analisis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:15px;">
                         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #0891b2;border-radius:12px;padding:14px 15px;">
                             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
                                 <div style="font-size:12px;font-weight:900;color:#0e7490;letter-spacing:.6px;">CASHEA</div>
@@ -2257,7 +2288,7 @@
                     </div>
                     <div style="margin-top:18px;border-top:1px solid #e2e8f0;padding-top:15px;">
                         <div style="font-weight:900;color:var(--text-main);font-size:13.5px;margin-bottom:10px;">Recomendaciones para Atenci&oacute;n al Cliente</div>
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:9px;">
+                        <div class="slide4-grid-recomendaciones" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:9px;">
                             <div style="display:flex;gap:9px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#78350f;"><span style="flex:0 0 auto;">&#x1f3c6;</span><span>Mercado Libre cierra noviembre con 737 ops (nuevo m&aacute;ximo del a&ntilde;o): mantener la distribuci&oacute;n documentada entre Valentina y Maybeli y reforzar el registro por asesor, sin reasignar pedidos hist&oacute;ricos excluidos.</span></div>
                             <div style="display:flex;gap:9px;background:#fef2f2;border:1px solid #fecaca;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#7f1d1d;"><span style="flex:0 0 auto;">&#x1f4c9;</span><span>Consolidar el repunte de Cashea en noviembre (474 ops, +40 vs octubre) y reducir el 37.5% de volumen que a&uacute;n la separa de su pico de marzo (759): lanzar promociones y aprovechar que la brecha cambiaria ya est&aacute; por debajo del 14%.</span></div>
                             <div style="display:flex;gap:9px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#075985;"><span style="flex:0 0 auto;">&#x1f465;</span><span>Formalizar el registro &uacute;nico y la trazabilidad por asesor en Mercado Libre, sin reasignar pedidos hist&oacute;ricos excluidos; mantener separados los pedidos propios atribuidos de Valentina y Maybeli.</span></div>
