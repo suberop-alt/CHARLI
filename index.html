@@ -317,6 +317,20 @@
             margin-top: 4px;
         }
         #sub-panel-3-analisis .rec-list + .rec-note { margin-top: 7px; }
+        /* Dentro de cada nivel: mayor → menor altura renderizada, izquierda a derecha. */
+        /* Alta original 1,2,3; salida 3,1,2 */
+        #sub-panel-3-analisis .rec-grid-alta > :nth-child(1) { order: 1; }
+        #sub-panel-3-analisis .rec-grid-alta > :nth-child(2) { order: 2; }
+        #sub-panel-3-analisis .rec-grid-alta > :nth-child(3) { order: 0; }
+        /* Media original 4,5,6; salida 5,6,4 */
+        #sub-panel-3-analisis .rec-grid-media > :nth-child(1) { order: 2; }
+        #sub-panel-3-analisis .rec-grid-media > :nth-child(2) { order: 0; }
+        #sub-panel-3-analisis .rec-grid-media > :nth-child(3) { order: 1; }
+        /* Semanal original 7,8,9; salida 7,9,8 */
+        #sub-panel-3-analisis .rec-grid-semanal > :nth-child(1) { order: 0; }
+        #sub-panel-3-analisis .rec-grid-semanal > :nth-child(2) { order: 2; }
+        #sub-panel-3-analisis .rec-grid-semanal > :nth-child(3) { order: 1; }
+
     </style>
 </head>
 <body>
@@ -1337,7 +1351,7 @@
                     <span style="font-size:9.5px;color:#64748b;font-weight:700;">Ejecución inmediata</span>
                     <span style="flex:1 1 40px;height:1px;background:#e2e8f0;"></span>
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;">
+                <div class="rec-grid rec-grid-alta" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;">
                     <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #dc2626;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(15,23,42,.04);">
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;">
                             <span style="font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#b91c1c;">Alta</span>
@@ -1386,7 +1400,7 @@
                     <span style="font-size:9.5px;color:#64748b;font-weight:700;">Gestión de equipo y rentabilidad</span>
                     <span style="flex:1 1 40px;height:1px;background:#e2e8f0;"></span>
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;">
+                <div class="rec-grid rec-grid-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;">
                     <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #b45309;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(15,23,42,.04);">
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;">
                             <span style="font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#b45309;">Media</span>
@@ -1432,7 +1446,7 @@
                     <span style="font-size:9.5px;color:#64748b;font-weight:700;">Control preventivo</span>
                     <span style="flex:1 1 40px;height:1px;background:#e2e8f0;"></span>
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;">
+                <div class="rec-grid rec-grid-semanal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;">
                     <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #0891b2;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(15,23,42,.04);">
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;">
                             <span style="font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#0e7490;">Semanal</span>
