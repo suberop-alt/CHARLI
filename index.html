@@ -1677,7 +1677,7 @@
                     <div style="flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;">🎙️</div>
                     <div style="flex:1 1 200px;min-width:0;">
                         <div style="font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#fff;">Asistente Virtual</div>
-                        <div id="tts-almacen-equipo-status" style="font-size:10.5px;color:#ccfbf1;line-height:1.4;margin-top:2px;">Lee el equipo de almacén y despacho en español (Venezuela) · respeta nombres, puntuación, comas y números · voz rápida</div>
+                        <div id="tts-almacen-equipo-status" style="font-size:10.5px;color:#ccfbf1;line-height:1.4;margin-top:2px;">Lee el resumen: promedios, todos los top y los mejores meses · voz rápida</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                         <button type="button" id="tts-almacen-equipo-play" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">▶ Escuchar todo</button>
@@ -4413,31 +4413,28 @@
     }
 
     function equipoAlmacenSections(panel) {
-        var slide = panel.closest ? (panel.closest('.slide') || panel) : panel;
-        var header = null;
-        var divs = slide.querySelectorAll('div');
-        for (var i = 0; i < divs.length; i++) {
-            var text = (divs[i].textContent || '').trim();
-            if (!header && text.indexOf('Equipo de almacén y despacho') !== -1) header = divs[i];
-        }
-
-        /* 1) Equipo de almacén y despacho (encabezado + fichas del equipo) */
-        var nodes = [];
-        if (header) {
-            nodes.push(readableClone(header));
-            var grid = header.nextElementSibling;
-            if (grid && grid.nodeType === 1) nodes.push(readableClone(grid));
-        }
-
-        /* 2) Toda la pestaña "Actividad Logística por Operación" */
-        for (var j = 0; j < panel.children.length; j++) {
-            var c = panel.children[j];
-            if (c.id === 'tts-almacen-equipo') continue;
-            if (c.classList && c.classList.contains('tts-listen')) continue;
-            nodes.push(readableClone(c));
-        }
-
-        return [{ key: 'equipo', label: 'Equipo de almacén y despacho', host: panel, nodes: nodes }];
+        /* Resumen narrado: promedios, todos los top y los mejores meses */
+        return [{
+            key: 'equipo',
+            label: 'Resumen de almacén y despacho',
+            host: panel,
+            nodes: [],
+            text: function () {
+                return 'Enero a noviembre de 2026. Cinco auxiliares y un supervisor. ' +
+                    '118,759 operaciones procesadas y 12,158 envíos despachados a empresas. ' +
+                    'Promedios: 54.5 envíos por día hábil, equivalente a 12,158 entre 223 días hábiles; ' +
+                    '132.6 operaciones de despacho por día hábil, equivalente a 29,576 entre 223 días hábiles; ' +
+                    'y 1,105 envíos por mes en promedio. ' +
+                    'El promedio más alto por almacenista fue en noviembre, con 6.1 operaciones por día por almacenista. ' +
+                    'Top de auxiliares: Luis Gavidia, 28,108 operaciones; ' +
+                    'Eduardo Bonilla, 22,905 operaciones; y Néstor Rodríguez, 21,076 operaciones. ' +
+                    'Mejores meses en operaciones: noviembre, con 12,901 operaciones; ' +
+                    'marzo, con 12,336 operaciones; y octubre, con 12,157 operaciones. ' +
+                    'En envíos: mayo, con 1,383 envíos; abril, con 1,287 envíos; y marzo, con 1,237 envíos. ' +
+                    'En despachos: noviembre, con 3,383 despachos; septiembre, con 3,113 despachos; y octubre, con 3,096 despachos. ' +
+                    'Noviembre fue el mes de mayor actividad general y de despachos; mayo, el de mayor volumen de envíos.';
+            }
+        }];
     }
 
     function almacenSections(panel) {
@@ -4785,7 +4782,7 @@
             controlId: 'tts-almacen-equipo',
             prefix: 'tts-almacen-equipo',
             sections: equipoAlmacenSections,
-            allLabel: 'Equipo de almacén y despacho'
+            allLabel: 'Resumen de almacén y despacho'
         });
         window.AsistenteVirtualEquipoAlmacen = almacenEquipo;
 
