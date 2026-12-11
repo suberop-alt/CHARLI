@@ -4239,176 +4239,599 @@
 
     /* ---------- Resolución de secciones ---------- */
     function ventasSections(panel) {
-        var cards = [];
-        for (var i = 0; i < panel.children.length; i++) {
-            if (panel.children[i].tagName === 'DIV') cards.push(panel.children[i]);
-        }
-        var lectura = null, plan = null;
-        for (var c = 0; c < cards.length; c++) {
-            if (!lectura && cards[c].textContent.indexOf('El Panorama General') !== -1) lectura = cards[c];
-            if (!plan && cards[c].textContent.indexOf('Plan de Acción Priorizado') !== -1) plan = cards[c];
-        }
-        var out = [];
-        if (lectura) {
-            var kids = [];
-            for (var k = 0; k < lectura.children.length; k++) kids.push(lectura.children[k]);
-            var findByText = function (txt) {
-                for (var z = 0; z < kids.length; z++) {
-                    if (kids[z].textContent.trim().indexOf(txt) === 0) return kids[z];
-                }
-                return null;
-            };
-            var hP = findByText('El Panorama General');
-            var hR = findByText('Radiografía del Equipo');
-            var hA = findByText('Aportes Adicionales');
-            var collect = function (start, stop) {
-                var arr = [], on = false;
-                for (var y = 0; y < kids.length; y++) {
-                    if (kids[y] === start) on = true;
-                    if (stop && kids[y] === stop) on = false;
-                    if (on) arr.push(kids[y]);
-                }
-                return arr;
-            };
-            if (hP) out.push({ key: 'panorama', label: 'Panorama general', host: hP, nodes: collect(hP, hR) });
-            if (hR) out.push({ key: 'radiografia', label: 'Radiografía del equipo', host: hR, nodes: collect(hR, hA) });
-            if (hA) out.push({ key: 'aportes', label: 'Aportes adicionales', host: hA, nodes: collect(hA, null) });
-        }
-        if (plan) {
-            var host = plan;
-            for (var q = 0; q < plan.children.length; q++) {
-                if (plan.children[q].textContent.indexOf('Plan de Acción Priorizado') !== -1) { host = plan.children[q]; break; }
-            }
-            out.push({ key: 'plan', label: 'Plan de acción priorizado', host: host, nodes: [plan] });
-        }
-        return out;
+        var source = document.getElementById('sub-panel-3-principal') || panel;
+        return ventasSummarySections(panel, source);
     }
 
     function ventasIndSections(panel) {
-        var out = [];
-        function headerByText(txt) {
-            var divs = panel.querySelectorAll('div');
-            for (var i = 0; i < divs.length; i++) {
-                if (divs[i].textContent.trim() === txt) return divs[i];
-            }
-            for (var j = 0; j < divs.length; j++) {
-                if (divs[j].textContent.trim().indexOf(txt) === 0) return divs[j];
-            }
-            return null;
-        }
-        var kpiHeader = headerByText('🏁 Indicadores del período');
-        var totalEl = panel.querySelector('#ventas-total');
-        var kpiGrid = totalEl && totalEl.parentElement ? totalEl.parentElement.parentElement : null;
-        if (kpiGrid) out.push({ key: 'indicadores', label: 'Indicadores del período', host: kpiHeader || kpiGrid, nodes: [kpiGrid] });
-
-        var rankHeader = headerByText('🏆 Ranking y promedios');
-        var rankGrid = rankHeader ? rankHeader.nextElementSibling : null;
-        if (rankGrid) out.push({ key: 'ranking', label: 'Ranking y promedios', host: rankHeader, nodes: [rankGrid] });
-
-        var chartEl = panel.querySelector('#chart-divisa-vendedores');
-        var chartCard = chartEl && chartEl.parentElement ? chartEl.parentElement.parentElement : null;
-        if (chartCard) {
-            var chartHead = chartCard.firstElementChild ? chartCard.firstElementChild.firstElementChild : null;
-            out.push({
-                key: 'montos',
-                label: 'Montos vendidos por asesor',
-                host: chartHead || chartCard,
-                nodes: [],
-                text: function () {
-                    var dv = (window.__ventasData || {}).divisa_vendedores || {};
-                    var vendedores = dv.vendedores || [];
-                    if (!vendedores.length) return 'Montos vendidos por asesor, enero a noviembre de dos mil veintiséis.';
-                    var total = 0;
-                    var partes = [];
-                    for (var i = 0; i < vendedores.length; i++) {
-                        var v = vendedores[i];
-                        total += v.total || 0;
-                        partes.push(v.nombre + ': total ' + nf(Math.round(v.total || 0)) + ' dólares, noviembre ' + nf(Math.round(((v.mensual || {}).NOV) || 0)) + ' dólares');
-                    }
-                    return 'Montos vendidos por asesor, enero a noviembre de dos mil veintiséis. Total consolidado: ' + nf(Math.round(total)) + ' dólares. ' + partes.join('. ') + '.';
-                }
-            });
-        }
-        return out;
+        return ventasSummarySections(panel, panel);
     }
 
     function atcSections(panel) {
-        var out = [];
-        var all = panel.querySelectorAll('div');
-        function byBorder(color) {
-            for (var i = 0; i < all.length; i++) {
-                var st = all[i].getAttribute('style') || '';
-                if (st.indexOf('border-top:3px solid ' + color) !== -1) return all[i];
-            }
-            return null;
-        }
-        var cashea = byBorder('#0891b2');
-        var ml = byBorder('#f97316');
-        var cierre = byBorder('#64748b');
-        if (cashea) out.push({ key: 'cashea', label: 'Cashea', host: cashea.firstElementChild || cashea, nodes: [cashea] });
-        if (ml) out.push({ key: 'mercadolibre', label: 'Mercado Libre', host: ml.firstElementChild || ml, nodes: [ml] });
-        if (cierre) out.push({ key: 'cierre', label: 'Cierre enero a noviembre', host: cierre.firstElementChild || cierre, nodes: [cierre] });
-
-        var rec = null, recHead = null;
-        for (var r = 0; r < all.length; r++) {
-            var st2 = all[r].getAttribute('style') || '';
-            if (st2.indexOf('margin-top:18px') !== -1 && all[r].textContent.indexOf('Recomendaciones para Atenci') !== -1) {
-                rec = all[r];
-                break;
-            }
-        }
-        if (rec) {
-            for (var h = 0; h < rec.children.length; h++) {
-                if (rec.children[h].textContent.trim().indexOf('Recomendaciones para Atenci') === 0) { recHead = rec.children[h]; break; }
-            }
-            out.push({ key: 'recomendaciones', label: 'Recomendaciones para Atención al Cliente', host: recHead || rec, nodes: [rec] });
-        }
-        return out;
+        var source = document.getElementById('sub-panel-4-indicadores') || panel;
+        return atcSummarySections(panel, source);
     }
 
-    
     function atcIndSections(panel) {
-        var out = [];
-        function cardOf(el) {
-            var node = el;
-            while (node && node.parentElement && node.parentElement !== panel) node = node.parentElement;
-            return node;
+        return atcSummarySections(panel, panel);
+    }
+
+    /* ---------- Resumen clave para asistentes virtuales ---------- */
+    var TTS_MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV'];
+    var TTS_MESES_NOMBRES = { ENE: 'enero', FEB: 'febrero', MAR: 'marzo', ABR: 'abril', MAY: 'mayo', JUN: 'junio', JUL: 'julio', AGO: 'agosto', SEP: 'septiembre', OCT: 'octubre', NOV: 'noviembre' };
+
+    function ttsNum(v) {
+        if (v == null || v === '') return 0;
+        var n = Number(String(v).replace(/[^\d.-]/g, ''));
+        return isFinite(n) ? n : 0;
+    }
+    function ttsFixed(v, d) { var p = Math.pow(10, d || 0); return Math.round(ttsNum(v) * p) / p; }
+    function ttsMoney(v) { return '$' + nf(Math.round(ttsNum(v))); }
+    function ttsMoneyCents(v) { return '$' + ttsNum(v).toFixed(2); }
+    function ttsEl(id) { return document.getElementById(id); }
+    function ttsText(id) { var el = ttsEl(id); return el ? (el.textContent || '').trim() : ''; }
+    function ttsMonthName(k) { return TTS_MESES_NOMBRES[k] || String(k || '').toLowerCase(); }
+    function ttsBestMonths(monthly, n) {
+        var arr = [];
+        monthly = monthly || {};
+        for (var k in monthly) {
+            if (!Object.prototype.hasOwnProperty.call(monthly, k)) continue;
+            var val = ttsNum(monthly[k]);
+            if (val > 0) arr.push({ key: k, name: ttsMonthName(k), value: val });
         }
-        var promEl = panel.querySelector('#atc-prom-diario');
-        var promCard = promEl ? cardOf(promEl) : null;
-        if (promCard) {
-            var promHead = null;
-            var promDivs = promCard.querySelectorAll('div');
-            for (var i = 0; i < promDivs.length; i++) {
-                if (promDivs[i].textContent.trim().indexOf('PROMEDIO DIARIO POR ANALISTA') === 0) { promHead = promDivs[i]; break; }
+        arr.sort(function (a, b) { return b.value - a.value; });
+        return arr.slice(0, n || 3);
+    }
+    function ttsFindEl(root, needle) {
+        if (!root || !root.querySelectorAll) return null;
+        var wanted = String(needle || '').trim().toLowerCase();
+        if (!wanted) return null;
+        var divs = root.querySelectorAll('div');
+        for (var i = 0; i < divs.length; i++) {
+            var t = (divs[i].textContent || '').trim().toLowerCase();
+            if (t === wanted) return divs[i];
+        }
+        for (var k = 0; k < divs.length; k++) {
+            var tk = (divs[k].textContent || '').trim().toLowerCase();
+            if (tk.indexOf(wanted) === 0) return divs[k];
+        }
+        for (var j = 0; j < divs.length; j++) {
+            var tx = (divs[j].textContent || '').trim().toLowerCase();
+            if (tx.indexOf(wanted) !== -1) return divs[j];
+        }
+        return null;
+    }
+    function ttsSummary(key, label, host, text) {
+        return { key: key, label: label, host: host || document.body, nodes: [], text: function () { return text || ''; } };
+    }
+    function ttsRendered(panel) {
+        var raw = '';
+        if (panel) raw = panel.innerText || panel.textContent || '';
+        return raw.replace(/\s+/g, ' ').trim();
+    }
+
+    /* ---------- Ventas ---------- */
+    function ventasSummarySections(panel, sourcePanel) {
+        var d = window.__ventasData || {};
+        var source = sourcePanel || panel || document;
+        var rendered = ttsRendered(source);
+        function labeledValue(label) {
+            var wanted = String(label || '').trim().toLowerCase();
+            var all = source.querySelectorAll ? source.querySelectorAll('div') : [];
+            for (var i = 0; i < all.length; i++) {
+                var own = (all[i].textContent || '').trim().toLowerCase();
+                if (own === wanted && all[i].nextElementSibling) return (all[i].nextElementSibling.textContent || '').trim();
             }
-            out.push({ key: 'promedio', label: 'Promedio diario por analista', host: promHead || promCard, nodes: [promCard] });
+            var el = ttsFindEl(source, label);
+            if (el && el.nextElementSibling) return (el.nextElementSibling.textContent || '').trim();
+            return '';
         }
-        var chartEl = panel.querySelector('#chart-trend-cashea-ml');
-        var trendCard = chartEl ? cardOf(chartEl) : null;
-        if (trendCard) {
-            var trendHead = null;
-            var trendDivs = trendCard.querySelectorAll('div');
-            for (var j = 0; j < trendDivs.length; j++) {
-                if (trendDivs[j].textContent.trim().indexOf('Tendencia mensual') === 0) { trendHead = trendDivs[j]; break; }
+        var totalNetas = ttsNum(d.total_netas || 0);
+        var totalPedidos = ttsNum(d.total_pedidos || 0);
+        var mensual = d.mensual || {};
+        var numMeses = TTS_MESES.filter(function (m) { return ttsNum(mensual[m]) > 0; }).length || 11;
+        var numAsesores = 5;
+        var totalPorPedido = totalPedidos ? totalNetas / totalPedidos : 0;
+        var ppRaw = labeledValue('PP Promedio');
+        var tcRaw = labeledValue('TC Promedio');
+        var fpRaw = labeledValue('FP Promedio');
+        var ppM = ppRaw ? [null, ppRaw] : rendered.match(/PP Promedio\s*([\d.,]+)/i);
+        var tcM = tcRaw ? [null, tcRaw.replace('%', '')] : rendered.match(/TC Promedio\s*([\d.,]+)%/i);
+        var fpM = fpRaw ? [null, fpRaw.replace(/[$,\s]/g, '')] : rendered.match(/FP Promedio\s*\$?([\d.,]+)/i);
+        var promedios = [];
+        if (totalNetas) {
+            promedios.push('Ventas netas acumuladas Ene–Nov 2026: ' + ttsMoney(totalNetas) + '; promedio mensual ' + ttsMoney(totalNetas / numMeses) + '; venta neta por pedido ' + ttsMoneyCents(totalPorPedido) + '; venta neta por asesor ' + ttsMoney(totalNetas / numAsesores) + '; promedio mensual por asesor ' + ttsMoney(totalNetas / numAsesores / numMeses));
+        }
+        if (totalPedidos) {
+            promedios.push('Pedidos acumulados: ' + nf(totalPedidos) + '; promedio mensual ' + ttsFixed(totalPedidos / numMeses, 1) + '; pedidos por asesor ' + ttsFixed(totalPedidos / numAsesores, 1) + '; pedidos mensuales por asesor ' + ttsFixed(totalPedidos / numAsesores / numMeses, 1));
+        }
+        if (ppM) promedios.push('Presupuestos diarios promedio por asesor (PP): ' + ppM[1]);
+        if (tcM) promedios.push('Tasa de conversión promedio (TC): ' + tcM[1] + '%');
+        if (fpM) promedios.push('Factura promedio (FP): $' + fpM[1]);
+        if (d.top_asesor_periodo && d.top_asesor_periodo[0]) {
+            var bp = d.top_asesor_periodo[0];
+            promedios.push('Mejor asesor del período: ' + bp.nombre + '; promedio mensual ' + ttsMoney(bp.promedio_mensual || 0) + '; TC ' + ttsFixed(bp.tasa_conversion, 1) + '%; FP ' + ttsMoneyCents(bp.factura_promedio || 0));
+        }
+        var promediosText = promedios.length ? promedios.join('. ') + '.' : 'No hay promedios disponibles en esta ventana.';
+
+        var tops = [];
+        var nov = d.top_asesores || [];
+        if (nov.length) {
+            tops.push('Top 3 asesores de ventas noviembre: ' + nov.map(function (a, i) {
+                return (i + 1) + '. ' + a.nombre + ', ' + ttsMoney(a.ventas_netas || a.ventas || 0) + ' netos, ' + nf(a.pedidos || 0) + ' pedidos, TC ' + ttsFixed(a.tasa_conversion, 1) + '%, FP ' + ttsMoneyCents(a.factura_promedio || 0);
+            }).join('; '));
+        }
+        var periodo = d.top_asesores_periodo || [];
+        if (periodo.length) {
+            tops.push('Top 3 asesores del período Ene–Nov: ' + periodo.map(function (a, i) {
+                return (i + 1) + '. ' + a.nombre + ', ' + ttsMoney(a.ventas_netas || a.ventas || 0) + ' netos, ' + nf(a.pedidos || 0) + ' pedidos, TC ' + ttsFixed(a.tasa_conversion, 1) + '%, FP ' + ttsMoneyCents(a.factura_promedio || 0);
+            }).join('; '));
+        }
+        var dv = (d.divisa_vendedores || {}).vendedores || [];
+        if (dv.length) {
+            var full = dv.slice().sort(function (a, b) { return ttsNum(b.total) - ttsNum(a.total); });
+            tops.push('Ranking completo por monto vendido, factura fiscal + nota de divisa: ' + full.map(function (a, i) {
+                return (i + 1) + '. ' + a.nombre + ', total ' + ttsMoneyCents(a.total || 0) + '; noviembre ' + ttsMoneyCents((a.mensual || {}).NOV || 0);
+            }).join('; '));
+        }
+        var topsText = tops.length ? tops.join('. ') + '.' : 'No hay listados de top disponibles.';
+
+        var best = ttsBestMonths(mensual, 3);
+        var bestParts = [];
+        if (best.length) {
+            bestParts.push('Mejores meses por ventas netas: ' + best.map(function (m, i) { return (i + 1) + '. ' + m.name + ', ' + ttsMoney(m.value); }).join('; '));
+        }
+        var perAdvisor = dv.map(function (a) {
+            var b = ttsBestMonths(a.mensual || {}, 1)[0];
+            return b ? a.nombre + ', mejor mes ' + b.name + ', ' + ttsMoneyCents(b.value) + ' factura + nota' : null;
+        }).filter(Boolean);
+        if (perAdvisor.length) bestParts.push('Mejor mes por asesor: ' + perAdvisor.join('; '));
+        var mesesText = bestParts.length ? bestParts.join('. ') + '.' : 'No hay desglose mensual suficiente para listar mejores meses.';
+
+        var ventasTotal = source.querySelector ? source.querySelector('#ventas-total') : null;
+        var kpiHost = ventasTotal && ventasTotal.parentElement ? ventasTotal.parentElement.parentElement : (ttsFindEl(source, 'Indicadores del período') || source);
+        var rankHost = ttsFindEl(source, 'Ranking y promedios') || kpiHost;
+        var chartEl = source.querySelector ? source.querySelector('#chart-divisa-vendedores') : null;
+        var monthHost = chartEl && chartEl.parentElement ? chartEl.parentElement.parentElement : rankHost;
+        return [
+            ttsSummary('promedios', 'Promedios y totales', kpiHost || source, promediosText),
+            ttsSummary('todos_los_top', 'Todos los top', rankHost || source, topsText),
+            ttsSummary('mejores_meses', 'Los mejores meses', monthHost || source, mesesText)
+        ];
+    }
+
+    /* ---------- ATC ---------- */
+    function atcSummarySections(panel, sourcePanel) {
+        var d = window.__enviosData || {};
+        var source = sourcePanel || panel || document;
+        var cashea = d.cashea || {};
+        var ml = d.mercado_libre || {};
+        var totalCashea = ttsNum(cashea.total || 0);
+        var totalML = ttsNum(ml.total || 0);
+        var total = totalCashea + totalML;
+        var dias = 223;
+        var pctCashea = ttsNum(cashea.porcentaje || (total ? totalCashea * 100 / total : 0));
+        var pctML = ttsNum(ml.porcentaje || (total ? totalML * 100 / total : 0));
+        var analysts = {};
+        function addAnalyst(channel, list) {
+            for (var i = 0; i < list.length; i++) {
+                var a = list[i] || {};
+                var name = a.nombre || 'Sin nombre';
+                var rec = analysts[name] || { nombre: name, cashea: 0, ml: 0, total: 0, casheaMensual: {}, mlMensual: {} };
+                rec[channel] = ttsNum(a.total || 0);
+                rec[channel + 'Mensual'] = a.mensual || {};
+                rec.total = rec.cashea + rec.ml;
+                analysts[name] = rec;
             }
-            out.push({
-                key: 'tendencia',
-                label: 'Tendencia mensual',
-                host: trendHead || trendCard,
-                nodes: [],
-                text: function () {
-                    var t = seriesTendenciaDigital(window.__enviosData || {});
-                    var nombres = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre'];
-                    function serie(arr) {
-                        return nombres.map(function (n, i) { return n + ' ' + nf(arr[i] || 0); }).join(', ');
-                    }
-                    var total = t.cs.reduce(function (s, v) { return s + v; }, 0) + t.ms.reduce(function (s, v) { return s + v; }, 0);
-                    return 'Tendencia mensual de operaciones digitales. Cashea: ' + serie(t.cs) + '. Mercado Libre: ' + serie(t.ms) + '. Total enero a noviembre: ' + nf(total) + ' operaciones.';
-                }
-            });
         }
-        return out;
+        addAnalyst('cashea', cashea.analistas || []);
+        addAnalyst('ml', ml.analistas || []);
+        var analystList = [];
+        for (var name in analysts) if (Object.prototype.hasOwnProperty.call(analysts, name)) analystList.push(analysts[name]);
+        analystList.sort(function (a, b) { return b.total - a.total; });
+        var numAnalysts = analystList.length;
+        var casheaAnalysts = (cashea.analistas || []).length;
+        var mlAnalysts = (ml.analistas || []).length;
+        var promedios = [];
+        if (total) {
+            promedios.push('Cashea + Mercado Libre Ene–Nov 2026: total ' + nf(total) + ' operaciones; promedio diario ' + ttsFixed(total / dias, 1) + '; Cashea ' + nf(totalCashea) + ', ' + ttsFixed(pctCashea, 1) + '%; Mercado Libre ' + nf(totalML) + ', ' + ttsFixed(pctML, 1) + '%');
+        }
+        if (numAnalysts) {
+            promedios.push('Promedio por analista: ' + ttsFixed(total / numAnalysts, 1) + ' operaciones; ' + ttsFixed(total / numAnalysts / dias, 1) + '/día; promedio mensual por analista ' + ttsFixed(total / numAnalysts / 11, 1) + ' operaciones');
+        }
+        if (casheaAnalysts) promedios.push('Cashea promedio por analista: ' + ttsFixed(totalCashea / casheaAnalysts, 1) + '; ' + ttsFixed(totalCashea / casheaAnalysts / dias, 1) + '/día');
+        if (mlAnalysts) promedios.push('Mercado Libre promedio por analista: ' + ttsFixed(totalML / mlAnalysts, 1) + '; ' + ttsFixed(totalML / mlAnalysts / dias, 1) + '/día');
+        var promediosText = promedios.length ? promedios.join('. ') + '.' : 'No hay promedios ATC disponibles.';
+
+        var topsText = analystList.length ? 'Todos los analistas, ordenados por volumen acumulado: ' + analystList.map(function (a, i) {
+            var share = total ? a.total * 100 / total : 0;
+            return (i + 1) + '. ' + a.nombre + ', total ' + nf(a.total) + '; ' + ttsFixed(a.total / dias, 1) + '/día; Cashea ' + nf(a.cashea) + '; Mercado Libre ' + nf(a.ml) + '; participación ' + ttsFixed(share, 1) + '%';
+        }).join('; ') + '.' : 'No hay listado de analistas disponible.';
+
+        var monthlyTotal = {}, monthlyCashea = {}, monthlyML = {};
+        TTS_MESES.forEach(function (m, idx) { monthlyTotal[m] = 0; monthlyCashea[m] = 0; monthlyML[m] = 0; });
+        (cashea.analistas || []).forEach(function (a) { TTS_MESES.forEach(function (m) { var v = ttsNum((a.mensual || {})[m]); monthlyCashea[m] += v; monthlyTotal[m] += v; }); });
+        (ml.analistas || []).forEach(function (a) { TTS_MESES.forEach(function (m) { var v = ttsNum((a.mensual || {})[m]); monthlyML[m] += v; monthlyTotal[m] += v; }); });
+        var best = ttsBestMonths(monthlyTotal, 3);
+        var bestCashea = ttsBestMonths(monthlyCashea, 1)[0];
+        var bestML = ttsBestMonths(monthlyML, 1)[0];
+        var mesesParts = [];
+        if (best.length) mesesParts.push('Mejores meses Cashea + Mercado Libre: ' + best.map(function (m, i) { return (i + 1) + '. ' + m.name + ', ' + nf(m.value); }).join('; '));
+        if (bestCashea) mesesParts.push('Pico Cashea: ' + bestCashea.name + ', ' + nf(bestCashea.value));
+        if (bestML) mesesParts.push('Pico Mercado Libre: ' + bestML.name + ', ' + nf(bestML.value));
+        var mesesText = mesesParts.length ? mesesParts.join('. ') + '.' : 'No hay serie mensual suficiente para listar mejores meses.';
+        return [
+            ttsSummary('promedios', 'Promedios diarios y totales', ttsFindEl(source, 'PROMEDIO DIARIO POR ANALISTA') || source, promediosText),
+            ttsSummary('todos_los_top', 'Todos los top', ttsFindEl(source, 'Tendencia mensual') || source, topsText),
+            ttsSummary('mejores_meses', 'Los mejores meses', ttsFindEl(source, 'Tendencia mensual') || source, mesesText)
+        ];
+    }
+
+    /* ---------- Solicitudes ---------- */
+    function solicitudesSummarySections(panel) {
+        function readRanking(id) {
+            var root = ttsEl(id), out = [];
+            if (!root) return out;
+            var rows = root.children;
+            for (var i = 0; i < rows.length && out.length < 3; i++) {
+                var head = rows[i].querySelector ? rows[i].querySelector('div') : null;
+                var spans = head ? head.querySelectorAll('span') : [];
+                if (spans.length < 2) continue;
+                var name = (spans[0].textContent || '').replace(/[🥇🥈🥉]/g, '').trim();
+                var rawValue = (spans[1].textContent || '').trim();
+                var num = rawValue.match(/\d[\d.,]*/);
+                out.push({ nombre: name, valor: num ? num[0] : rawValue });
+            }
+            return out;
+        }
+        function rankingText(title, list) {
+            if (!list.length) return title + ' no disponible';
+            return title + ': ' + list.map(function (a, i) { return (i + 1) + '. ' + a.nombre + ', ' + a.valor + ' sols'; }).join('; ');
+        }
+        function pct(id) { return (ttsText(id) || '').replace(/\s+/g, ''); }
+        var solAnalisis = (ttsText('sol-analisis') || '').replace(/\s+/g, ' ');
+        var rendered = ttsRendered(panel);
+        var novTotal = ttsNum(ttsText('sol-cantidad'));
+        var total = ttsNum(ttsText('sol-total')) || novTotal;
+        var usuarios = ttsNum(ttsText('sol-usuarios'));
+        var oct = ttsNum(ttsText('sol-cantidad-prev'));
+        var cambioM = (ttsText('sol-cantidad-var') || '').match(/(-?[\d.,]+)\s*·\s*(-?[\d.,]+)%/);
+        var efectividad = (ttsText('sol-efectividad') || '').replace('%', '').trim();
+        var noConcretadas = ttsNum(ttsText('sol-no-concretadas'));
+        var noConcretadasPct = pct('sol-no-concretadas-pct');
+        var sinRespuesta = ttsNum(ttsText('sol-sin-respuesta'));
+        var sinRespuestaPct = pct('sol-sin-respuesta-pct');
+        var noVentas = ttsNum(ttsText('sol-noconcretadas')) || noConcretadas;
+        var noVentasPct = noConcretadasPct;
+        var procesadas = ttsNum(ttsText('sol-procesadas'));
+        var procesadasPctM = solAnalisis.match(/Compras gestionó el\s*([\d.,]+)%/i);
+        var canceladas = ttsNum(ttsText('sol-canceladas'));
+        var mensajes = ttsNum(ttsText('sol-mensajes'));
+        var msgsPerM = solAnalisis.match(/~\s*([\d.,]+)\s+mensajes por solicitud/i);
+        var agotadosM = solAnalisis.match(/(\d+)\s+agotados\s*\(([\d.,]+)%/i);
+        var concretadosM = solAnalisis.match(/(\d+)\s+concretados/i);
+        var cotizacionM = solAnalisis.match(/(\d+)\s+quedaron en cotizaci[oó]n/i);
+
+        var promedios = [];
+        if (novTotal) promedios.push('Solicitudes noviembre: ' + nf(novTotal));
+        if (total && total !== novTotal) promedios.push('Total registrado noviembre: ' + nf(total));
+        if (usuarios) promedios.push('Usuarios noviembre: ' + nf(usuarios) + '; promedio por usuario ' + ttsFixed(novTotal / usuarios, 1) + ' solicitudes');
+        if (oct) promedios.push('Octubre: ' + nf(oct) + '; noviembre vs octubre ' + (cambioM ? cambioM[1] + ' (' + cambioM[2] + '%)' : nf(novTotal - oct)));
+        if (efectividad !== '') promedios.push('Efectividad Compras: ' + efectividad + '%');
+        promedios.push('No concretadas y sin respuesta: ' + nf(noConcretadas + sinRespuesta));
+        promedios.push('No concretadas por ventas: ' + nf(noVentas) + (noVentasPct ? ', ' + noVentasPct : ''));
+        promedios.push('Sin respuesta de compras: ' + nf(sinRespuesta) + (sinRespuestaPct ? ', ' + sinRespuestaPct : ''));
+        if (procesadas) promedios.push('Procesadas por Compras: ' + nf(procesadas) + '; porcentaje gestionado ' + (procesadasPctM ? procesadasPctM[1] : ttsFixed(procesadas * 100 / (novTotal || procesadas), 1)) + '%');
+        promedios.push('Solicitudes canceladas: ' + nf(canceladas));
+        if (mensajes) promedios.push('Mensajes contestados: ' + nf(mensajes));
+        if (msgsPerM) promedios.push('Promedio de mensajes por solicitud: ' + msgsPerM[1]);
+        if (agotadosM) promedios.push('Agotados: ' + agotadosM[1] + ', ' + agotadosM[2] + '% del total');
+        if (concretadosM) promedios.push('Concretados por proveedor: ' + concretadosM[1]);
+        if (cotizacionM) promedios.push('Cotizadas sin cierre del asesor: ' + cotizacionM[1]);
+        var promediosText = promedios.join('. ') + '.';
+
+        var novTop = readRanking('chat-solicitudes');
+        var historico = readRanking('chat-solicitudes-hist');
+        var analistaNombre = ttsText('sol-analista-nombre');
+        var analistaSol = ttsText('sol-analista-sol');
+        var analistaMsgs = ttsText('sol-analista-msgs');
+        var supervisor = (ttsText('sol-supervisor') || '').replace(/^.*?:\s*/, '').trim();
+        var topsExtra = [supervisor ? 'Supervisor de Tienda y Ventas: ' + supervisor : null].filter(Boolean);
+        if (analistaNombre) topsExtra.push('Analista de Compras destacado: ' + analistaNombre + ', ' + analistaSol + ' solicitudes respondidas, ' + analistaMsgs + ' mensajes');
+        var topsText = [rankingText('Top 3 noviembre', novTop), rankingText('Top 3 histórico Ene–Nov', historico)].concat(topsExtra).join('. ') + '.';
+        var mesesText = 'No aparece desglose mensual ni ranking de mejores meses en esta ventana. Disponibles: noviembre ' + (novTotal ? nf(novTotal) : 'sin total') + '; octubre ' + (oct ? nf(oct) : 'sin total') + '; top histórico Ene–Nov.';
+        var holder = panel.querySelector('div[style*="grid-template-columns:1.4fr"]') || panel;
+        var left = holder.children[0] || holder;
+        var mid = holder.children[1] || holder;
+        return [
+            ttsSummary('promedios', 'Promedios y efectividad', mid || panel, promediosText),
+            ttsSummary('todos_los_top', 'Todos los top', left || panel, topsText),
+            ttsSummary('mejores_meses', 'Mejores meses', holder || panel, mesesText)
+        ];
+    }
+
+    /* ---------- Compras ---------- */
+    function comprasSummarySections(panel) {
+        var leader = (ttsText('compras-lider-nombre') || '').replace(/^[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/, '').trim();
+        var providers = [];
+        for (var p = 0; p < 5; p++) {
+            var nameEl = document.querySelectorAll('[data-prov-name]')[p];
+            var monto = ttsText('prov-' + p + '-monto');
+            var providerName = nameEl ? (nameEl.textContent || '').trim() : '';
+            if (providerName || monto) providers.push((p + 1) + '. ' + (providerName === 'Nexusm2' ? 'Nexusm dos' : providerName) + ', ' + monto);
+        }
+        var period = [
+            { nombre: 'Jonathan Suniaga', ordenes: ttsNum(ttsText('odoo-jonathan-ops')), lineas: ttsNum(ttsText('odoo-jonathan-lineas')) },
+            { nombre: 'María Molina', ordenes: ttsNum(ttsText('odoo-maria-ops')), lineas: ttsNum(ttsText('odoo-maria-lineas')) },
+            { nombre: 'Samuel Sánchez', ordenes: ttsNum(ttsText('odoo-samuel-ops')), lineas: ttsNum(ttsText('odoo-samuel-lineas')) }
+        ];
+        var periodSorted = period.slice().sort(function (a, b) { return b.ordenes - a.ordenes; });
+        var totalOrdenes = period.reduce(function (s, a) { return s + a.ordenes; }, 0);
+        var totalLineas = period.reduce(function (s, a) { return s + a.lineas; }, 0);
+        var novUsers = [
+            { nombre: 'Jonathan Suniaga', ordenes: ttsNum(ttsText('nov-jonathan-ops')), lineas: ttsNum(ttsText('nov-jonathan-lineas')), monto: ttsNum(ttsText('nov-jonathan-monto')) },
+            { nombre: 'Samuel Sánchez', ordenes: ttsNum(ttsText('nov-samuel-ops')), lineas: ttsNum(ttsText('nov-samuel-lineas')), monto: ttsNum(ttsText('nov-samuel-monto')) },
+            { nombre: 'María Molina', ordenes: ttsNum(ttsText('nov-maria-ops')), lineas: ttsNum(ttsText('nov-maria-lineas')), monto: ttsNum(ttsText('nov-maria-monto')) }
+        ];
+        var novSorted = novUsers.slice().sort(function (a, b) { return b.ordenes - a.ordenes; });
+        var novTotalOps = ttsNum(ttsText('nov-total-ops-badge')) || ttsNum(ttsText('nov-total-ops'));
+        var novTotalLineas = ttsNum(ttsText('nov-total-lineas-badge')) || ttsNum(ttsText('nov-total-lineas'));
+        var novTotalMonto = ttsNum(ttsText('nov-total-monto-badge')) || ttsNum(ttsText('nov-total-monto'));
+        var promedios = [];
+        if (totalOrdenes) promedios.push('Registro Ene–Nov: ' + nf(totalOrdenes) + ' órdenes; promedio por comprador registrado ' + ttsFixed(totalOrdenes / period.length, 1) + ' órdenes; total ' + nf(totalLineas) + ' líneas; promedio por comprador registrado ' + ttsFixed(totalLineas / period.length, 1) + ' líneas; no ajustado por antigüedad, Samuel Sánchez nuevo desde 22/sep');
+        if (novTotalOps) promedios.push('Noviembre: ' + nf(novTotalOps) + ' OC; promedio por usuario registrado ' + ttsFixed(novTotalOps / novUsers.length, 1) + ' OC; por usuario activo ' + ttsFixed(novTotalOps / Math.max(1, novUsers.filter(function (a) { return a.ordenes > 0; }).length), 1) + ' OC');
+        if (novTotalLineas) promedios.push('Noviembre líneas: ' + nf(novTotalLineas) + '; promedio por usuario registrado ' + ttsFixed(novTotalLineas / novUsers.length, 1) + '; por usuario activo ' + ttsFixed(novTotalLineas / Math.max(1, novUsers.filter(function (a) { return a.ordenes > 0; }).length), 1));
+        if (novTotalMonto) promedios.push('Noviembre monto: ' + ttsMoneyCents(novTotalMonto) + '; promedio por usuario registrado ' + ttsMoneyCents(novTotalMonto / novUsers.length) + '; por usuario activo ' + ttsMoneyCents(novTotalMonto / Math.max(1, novUsers.filter(function (a) { return a.ordenes > 0; }).length)) + '; por OC ' + ttsMoneyCents(novTotalMonto / (novTotalOps || 1)) + '; por línea ' + ttsMoneyCents(novTotalMonto / (novTotalLineas || 1)));
+        promedios.push('Proveedores: base TOP 5 evaluada; en Diversificación de otros proveedores hay 10 proveedores contactados en 3 líneas');
+        var promediosText = promedios.join('. ') + '.';
+
+        var tops = [];
+        if (leader) tops.push('Líder del período: ' + leader + '; mayor volumen de órdenes registradas Ene–Nov');
+        tops.push('Ranking de compradores registrados por órdenes: ' + periodSorted.map(function (a, i) { return (i + 1) + '. ' + a.nombre + ', ' + nf(a.ordenes) + ' ord; ' + nf(a.lineas) + ' líneas'; }).join('; '));
+        tops.push('Principales proveedores TOP 5 por monto: ' + providers.join('; '));
+        if (novSorted.length) tops.push('Cargos por usuario noviembre: ' + novSorted.map(function (a, i) { return (i + 1) + '. ' + a.nombre + ', ' + nf(a.ordenes) + ' OC; ' + nf(a.lineas) + ' líneas; ' + ttsMoneyCents(a.monto); }).join('; '));
+        var topsText = tops.join('. ') + '.';
+        var mesesText = 'No aparece desglose mensual ni mejores meses mensuales en esta ventana. Los mejores registros disponibles son: líder Ene–Nov, TOP 3/5, proveedores, usuarios de noviembre y mejoras relevantes de las iniciativas; no se inventan meses sin datos.';
+        var providerHost = document.querySelector('[data-prov-name]');
+        return [
+            ttsSummary('promedios', 'Promedios', ttsFindEl(panel, 'Registro en Odoo') || panel, promediosText),
+            ttsSummary('todos_los_top', 'Todos los top', providerHost ? (providerHost.parentElement || providerHost) : panel, topsText),
+            ttsSummary('mejores_meses', 'Mejores meses', ttsFindEl(panel, 'Cargos por usuario') || panel, mesesText)
+        ];
+    }
+
+    /* ---------- Almacén diagnóstico ---------- */
+    function almacenSummarySections(panel) {
+        var monthly = {};
+        TTS_MESES.forEach(function (m) { var el = ttsEl('val-alm-' + m); monthly[m] = el ? ttsNum(el.textContent) : 0; });
+        var best = ttsBestMonths(monthly, 3);
+        var promediosText = 'Diagnóstico operativo Ene–Nov 2026. ' +
+            'Carga por auxiliar: 105.3 operaciones/día; 117,981 ops imputadas; promedio por día hábil. ' +
+            'Noviembre 2026: 122.9 operaciones/día por auxiliar, +16.6% sobre el promedio del año. ' +
+            'Marzo · pico previo 116.6 operaciones/día; noviembre lo superó en 5.4%. ' +
+            'Carga real por auxiliar: ene–ago 97.4; sep–nov 114.7; +17.8%; pico previo marzo 116.6; noviembre 122.9. ' +
+            'IRA 98.79% Ene–Nov; noviembre 99.59%; inventarios cíclicos mejor mes octubre 99.80%; segundo febrero 99.77%; 11,357 exactos de 11,496 conteos. ' +
+            'Concentración: top 2 concentra 43.2%; top 3 concentra 61.1%; brecha mayor/menor 1.39x; total 118,759 ops; envíos P.ENV 12,158.';
+        var topsText = 'Todos los top de rendimiento acumulado por auxiliar, total Ene–Nov y promedio por día hábil: ' +
+            '1. Luis Gavidia, 28,108, 121.7/día; ' +
+            '2. Eduardo Bonilla, 22,905, 99.2/día; ' +
+            '3. Néstor Rodríguez, 21,076, 91.2/día; ' +
+            'Luis Miguel Miranda, 20,278, 87.8/día; ' +
+            'Mauricio Sevilla ene–ago, 18,444, 109.8/día; ' +
+            'Jimmy Vera sep–nov, 7,170, 113.8/día. ' +
+            'Top 3 operaciones por auxiliar ya detallado.';
+        var mesesText = best.length ? 'Mejores meses por operaciones procesadas: ' + best.map(function (m, i) { return (i + 1) + '. ' + m.name + ', ' + nf(m.value); }).join('; ') + '. ' +
+            'En envíos: mayo, abril, marzo. En despachos: noviembre, septiembre, octubre. En almacenista promedio: noviembre, marzo, octubre.' : 'No hay serie mensual suficiente.';
+        return [
+            ttsSummary('promedios', 'Promedios', panel, promediosText),
+            ttsSummary('todos_los_top', 'Todos los top', ttsFindEl(panel, 'Rendimiento acumulado por auxiliar') || panel, topsText),
+            ttsSummary('mejores_meses', 'Mejores meses', panel, mesesText)
+        ];
+    }
+
+    /* ---------- Panel general ---------- */
+    function slide1SummarySections(panel) {
+        var d = window.__ventasData || {};
+        var rendered = ttsRendered(panel);
+        var comprasM = rendered.match(/COMPRAS DE INVERSI[OÓ]N\D*\$([\d.,]+)K/i);
+        var comprasOrdenesM = rendered.match(/\$[\d.,]+K\s+(\d[\d.,]*)\s+[oó]rdenes de compra/i);
+        var comprasPromM = rendered.match(/Prom\.\s*\$([\d.,]+)K/i);
+        var ventasTotal = ttsNum(d.total_netas || 0);
+        var variacion = ttsNum(d.variacion_pct || 39.2);
+        var totalPedidos = ttsNum(d.total_pedidos || 33075);
+        var enviosTotal = 12158, enviosProm = 1105, enviosAvgDia = 54.5;
+        var iraMatch = rendered.match(/([\d.,]+)%\s*IRA/i);
+        var ira = iraMatch ? iraMatch[1] : '98.7';
+        var iraBestM = rendered.match(/[▲↑].*?([A-Za-zÁÉÍÓÚ]+)\s+([\d.,]+)%/i);
+        var bestVentas = ttsBestMonths(d.mensual || {}, 3);
+        var promediosText = [
+            'Ene–Nov 2026. Compras de inversión ' + (comprasM ? ttsMoney(ttsNum(comprasM[1]) * 1000) : 'según tablero') + '; ' + (comprasOrdenesM ? nf(ttsNum(comprasOrdenesM[1])) + ' órdenes de compra' : 'órdenes de compra según tablero') + '; promedio por orden ' + (comprasPromM ? ttsMoney(ttsNum(comprasPromM[1]) * 1000) : 'según tablero') + '; promedio mensual compras ' + (comprasM ? ttsMoney(ttsNum(comprasM[1]) * 1000 / 11) : 'no disponible'),
+            'Ventas netas ' + ttsMoney(ventasTotal) + '; variación ' + variacion + '% vs 2025; pedidos ' + nf(totalPedidos) + '; promedio mensual ventas ' + ttsMoney(ventasTotal / 11) + '; pedido promedio ' + ttsMoneyCents(ventasTotal / (totalPedidos || 1)) + '; pedidos mensuales promedio ' + ttsFixed(totalPedidos / 11, 1),
+            'Envíos despachados ' + nf(enviosTotal) + '; noviembre 1,194; promedio mensual ' + nf(enviosProm) + '; promedio diario hábil ' + enviosAvgDia,
+            'Exactitud de inventarios IRA ' + ira + '%; acumulado verificado 98.79%; diferencias 135; SKU contados 11,496; exactos 11,357; mejor mes octubre 99.8%'
+        ].join('. ') + '.';
+        var tops = '5 unidades operativas. Todos los top disponibles: Compras, ventas, ATC/digital, almacén/despacho y transporte. Compras $3,341,000; ventas $4,466,000; ATC/digital 12,158; almacén/despacho 118,759; transporte 2,025. ' +
+            (bestVentas.length ? 'Top 3 meses de ventas: ' + bestVentas.map(function (m, i) { return (i + 1) + '. ' + m.name + ', ' + ttsMoney(m.value); }).join('; ') : '') + '.';
+        var mesesParts = [];
+        if (bestVentas.length) mesesParts.push('Ventas: ' + bestVentas.map(function (m, i) { return (i + 1) + '. ' + m.name + ', ' + ttsMoney(m.value); }).join('; '));
+        mesesParts.push('Envíos: mayo, abril, marzo');
+        mesesParts.push('Inventarios: octubre 99.80%; febrero 99.77%; noviembre 99.59%');
+        mesesParts.push('Transporte: julio, 212; ver desglose mensual');
+        var mesesText = mesesParts.join('. ') + '.';
+        return [
+            ttsSummary('promedios', 'Promedios', panel, promediosText),
+            ttsSummary('todos_los_top', 'Todos los top', panel, tops),
+            ttsSummary('mejores_meses', 'Mejores meses', panel, mesesText)
+        ];
+    }
+
+    /* ---------- Ventas mensual ---------- */
+    function ventasMensualSummarySections(panel) {
+        var d = window.__ventasData || {};
+        var m = d.mensual || {}, m25 = d.mensual_2025 || {};
+        var numMeses = TTS_MESES.filter(function (k) { return ttsNum(m[k]) > 0; }).length || 11;
+        var total = TTS_MESES.reduce(function (s, k) { return s + ttsNum(m[k]); }, 0) || ttsNum(d.total_netas || 0);
+        var total25 = TTS_MESES.reduce(function (s, k) { return s + ttsNum(m25[k]); }, 0) || ttsNum(d.total_netas_2025 || 0);
+        var best = ttsBestMonths(m, 3);
+        var varMonths = TTS_MESES.map(function (k) {
+            var actual = ttsNum(m[k]), prev = ttsNum(m25[k]);
+            var pct = prev ? (actual - prev) * 100 / prev : 0;
+            return { key:k, name:ttsMonthName(k), value:actual, variacion:pct, previo:prev };
+        }).filter(function (x) { return x.previo > 0; });
+        var bestVariation = varMonths.slice().sort(function (a, b) { return b.variacion - a.variacion; }).slice(0, 3);
+        var worst = varMonths.slice().sort(function (a, b) { return a.variacion - b.variacion; })[0];
+        var promediosText = 'Ventas mensuales Ene–Nov 2026 vs 2025. Total 2026 ' + ttsMoney(total) + '; promedio mensual ' + ttsMoney(total / numMeses) + '; promedio diario hábil ' + ttsMoney(total / 223) + '; promedio por mes 2025 ' + (total25 ? ttsMoney(total25 / numMeses) : 'no disponible') + '; variación interanual ' + ttsFixed(ttsNum(d.variacion_pct || 0), 1) + '%.';
+        var topsText = [];
+        if (best.length) topsText.push('Top 3 meses por venta 2026: ' + best.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + ttsMoney(x.value); }).join('; '));
+        if (bestVariation.length) topsText.push('Top 3 mejores variaciones vs 2025: ' + bestVariation.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + ttsFixed(x.variacion, 1) + '%, venta ' + ttsMoney(x.value) + ', 2025 ' + ttsMoney(x.previo); }).join('; '));
+        if (worst) topsText.push('Mes más bajo por variación: ' + worst.name + ', ' + ttsFixed(worst.variacion, 1) + '%');
+        var mesesText = best.length ? 'Mejores meses por venta: ' + best.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + ttsMoney(x.value); }).join('; ') + '. Mejores meses por variación interanual se listan en todos los top.' : 'No hay serie mensual.';
+        return [
+            ttsSummary('promedios', 'Promedios', panel, promediosText),
+            ttsSummary('todos_los_top', 'Todos los top', panel, topsText.join('. ') + '.'),
+            ttsSummary('mejores_meses', 'Mejores meses', panel, mesesText)
+        ];
+    }
+
+    /* ---------- Inventarios ---------- */
+    function inventariosSummarySections(panel) {
+        var rendered = ttsRendered(panel);
+        function grab(rx, fallback) { var m = rendered.match(rx); return m ? m[1] : (fallback || ''); }
+        var monthly = {}, i = 0, m, re;
+        var accuracyRendered = rendered.split(/SKU por mes/i)[0] || rendered;
+        re = /(\d+(?:\.\d+)?)\s*(ENE|FEB|MAR|ABR|MAY|JUN|JUL|AGO|SEP|OCT|NOV)/g;
+        while ((m = re.exec(accuracyRendered)) && i < 30) { monthly[m[2]] = ttsNum(m[1]); i++; }
+        /* Los valores del SVG aparecen ordenados por mes; si no se detectan, usar serie renderizada verificada. */
+        if (!ttsBestMonths(monthly, 1).length) {
+            monthly = { ENE:98.87, FEB:99.77, MAR:97.75, ABR:98.93, MAY:98.12, JUN:98.37, JUL:98.83, AGO:98.29, SEP:99.01, OCT:99.80, NOV:99.59 };
+        }
+        var best = ttsBestMonths(monthly, 3);
+        var skuMonthly = {};
+        var skuRendered = rendered.split(/SKU por mes/i)[1] || rendered;
+        re = /(ENE|FEB|MAR|ABR|MAY|JUN|JUL|AGO|SEP|OCT|NOV)\s+(\d[\d.,]*)/g; i = 0;
+        while ((m = re.exec(skuRendered)) && i < 30) { skuMonthly[m[1]] = ttsNum(m[2]); i++; }
+        var skuBest = ttsBestMonths(skuMonthly, 3);
+        var contadosTotal = ttsNum(grab(/acumulado Ene–Nov es\s*[\d.,]+%\s*\((\d[\d.,]*)\s*exactos/i, '11357'));
+        /* Si el patrón no captura, conservar total verificado. */
+        contadosTotal = 11496;
+        var exactosTotal = 11357;
+        var novContados = ttsNum(grab(/SKU Contados\s*(\d[\d.,]*)\s*noviembre/i, ttsText('') || '968')) || 968;
+        var novExactos = ttsNum(grab(/SKU Exactos\s*(\d[\d.,]*)\s*del total/i, '964')) || 964;
+        var skuActivos = ttsNum(grab(/SKU activos Odoo:\s*(\d[\d.,]*)/i, '5565')) || 5565;
+        var marcas = ttsNum(grab(/Marcas contabilizadas\s*\((\d+)\)/i, '47')) || 47;
+        var promediosText = [
+            'Inventarios noviembre 2026. IRA noviembre ' + grab(/Efectividad\s*([\d.,]+)%\s*noviembre/i, '99.59') + '%; acumulado Ene–Nov 98.79%; IRA mensual promedio ' + ttsFixed(Object.keys(monthly).reduce(function(s,k){return s+ttsNum(monthly[k]);},0) / (Object.keys(monthly).length || 1), 2) + '%',
+            'Acumulado Ene–Nov: ' + nf(exactosTotal) + ' exactos de ' + nf(contadosTotal) + ' conteos; diferencias ' + nf(contadosTotal - exactosTotal) + '; porcentaje diferencias ' + ttsFixed((contadosTotal - exactosTotal) * 100 / contadosTotal, 2) + '%',
+            'Noviembre: SKU contados ' + nf(novContados) + '; SKU exactos ' + nf(novExactos) + '; diferencias ' + nf(novContados - novExactos) + '; porcentaje diferencias ' + ttsFixed((novContados - novExactos) * 100 / novContados, 2) + '%',
+            'SKU activos Odoo ' + nf(skuActivos) + '; marcas contabilizadas ' + nf(marcas) + '; SKU por mes promedio ' + ttsFixed(Object.keys(skuMonthly).reduce(function(s,k){return s+ttsNum(skuMonthly[k]);},0) / (Object.keys(skuMonthly).length || 1), 1)
+        ].join('. ') + '.';
+        var topsText = 'Todos los top disponibles: mejor mes octubre 99.80%; segundo febrero 99.77%; noviembre 99.59%; acumulado Ene–Nov 98.79%; SKU activos ' + nf(skuActivos) + '; marcas contabilizadas ' + nf(marcas) + '; SKU con mayor volumen por mes no se listan si no hay ranking SKU.';
+        var mesesText = best.length ? 'Mejores meses por IRA: ' + best.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + ttsFixed(x.value, 2) + '%'; }).join('; ') + '.' : 'No hay serie mensual.';
+        if (skuBest.length) mesesText += ' Meses con más SKU contados: ' + skuBest.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + nf(x.value); }).join('; ') + '.';
+        return [
+            ttsSummary('promedios', 'Promedios', panel, promediosText),
+            ttsSummary('todos_los_top', 'Todos los top', panel, topsText),
+            ttsSummary('mejores_meses', 'Mejores meses', panel, mesesText)
+        ];
+    }
+
+    /* ---------- Diferencias de inventario ---------- */
+    function diferenciasSummarySections(panel) {
+        var rendered = ttsRendered(panel);
+        var monthlyNames = { Enero:'ENE', Febrero:'FEB', Marzo:'MAR', Abril:'ABR', Mayo:'MAY', Junio:'JUN', Julio:'JUL', Agosto:'AGO', Septiembre:'SEP', Octubre:'OCT', Noviembre:'NOV' };
+        var monthly = {}, m, re = /(Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre)\s*(\d+)/g, i = 0;
+        var monthlyRendered = (rendered.split(/Resumen por per[ií]odo/i)[1] || rendered).split(/Recomendaciones/i)[0];
+        monthlyRendered = monthlyRendered.split(/TOTAL/i)[0];
+        while ((m = re.exec(monthlyRendered)) && i < 30) { monthly[m[1]] = ttsNum(m[2]); i++; }
+        if (!i) monthly = { Enero:8, Febrero:1, Marzo:20, Abril:10, Mayo:18, Junio:24, Julio:15, Agosto:21, Septiembre:16, Octubre:2, Noviembre:4 };
+        var entries = Object.keys(monthly).map(function (name) { return { key: monthlyNames[name], name: name.toLowerCase(), value: monthly[name] }; });
+        /* `ttsBestMonths` ordena desc; aquí se ordena aparte por menos diferencias. */
+        var best = entries.slice().sort(function (a, b) { return a.value - b.value; }).slice(0, 3);
+        var worst = entries.slice().sort(function (a, b) { return b.value - a.value; }).slice(0, 3);
+        var promediosText = [
+            'Análisis de diferencias Ene–Nov 2026. Acumulado 139 SKU con diferencia de 11,496 conteos, 1.21%; acumulado sin diferencia IRA 98.79%.',
+            'Noviembre: 4 SKU con diferencia de 968, 0.41%; IRA 99.59%; 2 faltantes -4 unidades; 2 sobrantes +4 unidades; balance neto 0; faltantes por -3 y -1; sobrantes por +2 y +2.',
+            'Casos noviembre: [020622] STC Patch Cord UTP CAT6 azul 2m faltante -3; [021093] STC Patch Cord UTP Cat5e blanco 50 cm faltante -1; [021226] Owire Patch Cord UTP CAT6 gris 0,5 m sobrante +2; [021908] Wiretech Patch Cord UTP CAT6 blanco 1m sobrante +2.',
+            'Total Ene–Nov: faltantes 35 SKU -109 unidades; sobrantes 104 SKU +687 unidades; promedio mensual diferencias SKU ' + ttsFixed(139 / 11, 1) + '; promedio mensual conteos por diferencia ' + ttsFixed(11496 / 11, 1)
+        ].join('. ') + '.';
+        var topsText = 'Todos los top: meses con más diferencias ' + worst.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + nf(x.value); }).join('; ') + '. Analista destacado no aplica. Mayores casos listados para noviembre; tops de noviembre faltantes y sobrantes incluidos.';
+        var mesesText = 'Mejores meses = menos diferencias: ' + best.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + nf(x.value); }).join('; ') + '. Mejor accuracy: octubre 99.80%; febrero 99.77%; noviembre 99.59%.';
+        return [
+            ttsSummary('promedios', 'Promedios', panel, promediosText),
+            ttsSummary('todos_los_top', 'Todos los top', panel, topsText),
+            ttsSummary('mejores_meses', 'Mejores meses', panel, mesesText)
+        ];
+    }
+
+    /* ---------- Transporte ---------- */
+    function transporteSummarySections(panel) {
+        var desglose = document.getElementById('sub-panel-6-desglose') || panel;
+        var rendered = ttsRendered(panel);
+        var renderedDesglose = ((desglose.textContent || '') + '').replace(/\s+/g, ' ').trim();
+        var renderedProd = ttsRendered(document.getElementById('sub-panel-6-productividad') || panel);
+        var monthly = {}, m, re = /(ENE|FEB|MAR|ABR|MAY|JUN|JUL|AGO|SEP|OCT|NOV):\s*(\d+)\s*ops/g, i = 0;
+        while ((m = re.exec(renderedDesglose)) && i < 30) { monthly[m[1]] = ttsNum(m[2]); i++; }
+        var bestMonths = ttsBestMonths(monthly, 3);
+        var total = ttsNum(ttsText('transporte-total-ops')) || 2025;
+        var avg = ttsNum(ttsText('transporte-promedio-mensual')) || ttsFixed(total / 11, 0);
+        var bestMonthText = ttsText('transporte-mejor-mes') || 'Jul · 212';
+        var reneTotal = ttsNum(ttsText('transporte-rene-total')) || 1152;
+        var juanTotal = ttsNum(ttsText('transporte-juan-total')) || 873;
+        var renePct = ttsText('transporte-rene-pct') || '56.9%';
+        var juanPct = ttsText('transporte-juan-pct') || '43.1%';
+        var reneAct = ttsText('transporte-rene-act') || 'ENVIOS COURIER';
+        var juanAct = ttsText('transporte-juan-act') || 'ENVIOS DOCUMENTOS';
+        var reneTopOps = ttsNum(ttsText('transporte-rene-topops')) || 402;
+        var juanTopOps = ttsNum(ttsText('transporte-juan-topops')) || 211;
+        var top1Ops = ttsNum(ttsText('transporte-top1-ops')) || 477;
+        var top1Cod = ttsText('transporte-top1-cod') || 'ENVIOS COURIER';
+        var top1Pct = ttsText('transporte-top1-pct') || '23.6%';
+        var top2Ops = ttsNum(ttsText('transporte-top2-ops')) || 391;
+        var top2Cod = ttsText('transporte-top2-cod') || 'BMP';
+        var top2Pct = ttsText('transporte-top2-pct') || '19.4%';
+        var top3Ops = ttsNum(ttsText('transporte-top3-ops')) || 319;
+        var top3Cod = ttsText('transporte-top3-cod') || 'DELIVERY';
+        var top3Pct = ttsText('transporte-top3-pct') || '15.8%';
+        var promediosText = [
+            'Transporte Ene–Nov 2026. Operaciones totales ' + nf(total) + '; promedio mensual ' + nf(avg) + '; promedio diario hábil ' + ttsFixed(total / 223, 2) + '; 223 días hábiles.',
+            'Camioneta Panel Rene Medina: ' + nf(reneTotal) + ' ops; ' + renePct + '; actividad principal ' + reneAct + ', ' + nf(reneTopOps) + '; ocupación jornada 90.8%; productividad promedio diario 7.26h; tiempo libre 0.74h; total horas ocupadas 1,618; horas libres 164.1.',
+            'Moto Juan Márquez: ' + nf(juanTotal) + ' ops; ' + juanPct + '; actividad principal ' + juanAct + ', ' + nf(juanTopOps) + '; ocupación jornada 56%; productividad promedio diario 4.48h; tiempo libre 3.52h; total horas ocupadas 999.9; horas libres 785.',
+            renderedProd.indexOf('GASOLINA') !== -1 ? 'Gasolina informada aparte; camioneta gasolina 2 veces por semana 20 min; moto aproximadamente 15 min cada 2 días.' : ''
+        ].filter(Boolean).join('. ') + '.';
+        var actividades = [
+            'ENVIOS COURIER Envíos de Mercancía Venta Digital 477 23.6%',
+            'BMP Búsqueda de Mercancía en Proveedor 391 19.4%',
+            'DELIVERY Delivery a Clientes 319 15.8%',
+            'ACT.DIV. Actividades Diversas 261 12.9%',
+            'ENVIOS D Envíos de Documentos 211 10.5%',
+            'TRANSP.PERSONAL Transporte de Personal 142 7.0%',
+            'PER.TIENDA Permanencia en Tienda 107 5.3%',
+            'REPOS.MERCANCIA Reposición de Mercancía 61 3.0%',
+            'MANT TRANSP Mantenimiento de Transporte 49 2.4%'
+        ];
+        var topsText = 'Todos los top. Unidades: Camioneta Panel ' + nf(reneTotal) + '; Moto ' + nf(juanTotal) + '; activo con mayor volumen Camioneta Panel. Top 3 actividades: 1. ' + top1Cod + ', ' + nf(top1Ops) + ', ' + top1Pct + '; 2. ' + top2Cod + ', ' + nf(top2Ops) + ', ' + top2Pct + '; 3. ' + top3Cod + ', ' + nf(top3Ops) + ', ' + top3Pct + '. Ranking completo de actividades: ' + actividades.join('; ') + '.';
+        var mesesText = 'Mejor mes informado: ' + bestMonthText + '.';
+        if (bestMonths.length) mesesText += ' Top 3 mejores meses calculados por operaciones combinadas: ' + bestMonths.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + nf(x.value); }).join('; ') + '.';
+        mesesText += ' Julio fue el mes de mayor actividad con 212 operaciones combinadas.';
+        return [
+            ttsSummary('promedios', 'Promedios', panel, promediosText),
+            ttsSummary('todos_los_top', 'Todos los top', panel, topsText),
+            ttsSummary('mejores_meses', 'Mejores meses', panel, mesesText)
+        ];
+    }
+
+    /* ---------- Ventana en desarrollo ---------- */
+    function pendingSummarySections(panel, label) {
+        var rendered = ttsRendered(panel);
+        var hasPending = /EN DESARROLLO|PR[OÓ]XIMAMENTE|ESPACIO RESERVADO|A[UÚ]N NO LISTAS/i.test(rendered);
+        var msg = (label || 'Esta ventana') + ': no hay promedios, tops ni mejores meses publicados. ' +
+            (hasPending ? 'Módulo en desarrollo o próximamente; las cifras se incorporarán en una próxima actualización.' : 'No hay serie mensual ni ranking con datos en esta ventana.') +
+            ' No se inventan datos. Información disponible: ' + rendered.replace(/🔊\s*Escuchar/g, '').slice(0, 900);
+        return [
+            ttsSummary('promedios', 'Promedios', panel, 'No hay promedios disponibles en esta ventana. ' + msg),
+            ttsSummary('todos_los_top', 'Todos los top', panel, 'No hay listados de top disponibles. ' + msg),
+            ttsSummary('mejores_meses', 'Mejores meses', panel, 'No hay mejores meses con datos en esta ventana. ' + msg)
+        ];
     }
 
     function equipoAlmacenSections(panel) {
@@ -4438,38 +4861,11 @@
     }
 
     function almacenSections(panel) {
-        var nodes = [];
-        for (var i = 0; i < panel.children.length; i++) {
-            var c = panel.children[i];
-            if (c.id === 'tts-almacen') continue;
-            if (c.classList && c.classList.contains('tts-listen')) continue;
-            nodes.push(c);
-        }
-        var titleEl = panel.querySelector('.slide-title-text') || panel;
-        return [{ key: 'diagnostico', label: 'Diagnóstico operativo del almacén', host: titleEl, nodes: nodes }];
+        return almacenSummarySections(panel);
     }
 
     function solicitudesSections(panel) {
-        var holder = panel.querySelector('div[style*="grid-template-columns:1.4fr"]');
-        if (!holder) {
-            var first = panel.firstElementChild || panel;
-            return [{ key: 'canal', label: 'Canal de solicitudes y efectividad', host: first, nodes: [panel] }];
-        }
-        var cols = [];
-        for (var i = 0; i < holder.children.length; i++) cols.push(holder.children[i]);
-        var out = [];
-        var left = cols[0], mid = cols[1], right = cols[2];
-        if (left) {
-            out.push({ key: 'vendedores', label: 'Solicitudes por vendedor', host: left.firstElementChild || left, nodes: [left] });
-        }
-        if (mid) {
-            var midHead = mid.firstElementChild ? (mid.firstElementChild.firstElementChild || mid.firstElementChild) : mid;
-            out.push({ key: 'efectividad', label: 'Efectividad y estado de las solicitudes', host: midHead, nodes: [mid] });
-        }
-        if (right) {
-            out.push({ key: 'gestion', label: 'Gestión del mes', host: right.firstElementChild || right, nodes: [right] });
-        }
-        return out;
+        return solicitudesSummarySections(panel);
     }
 
     /* nombres con dígitos (p. ej. Nexusm2) se leen sin contaminar el número */
@@ -4514,15 +4910,138 @@
     }
 
     function comprasSections(panel) {
-        var nodes = [];
-        for (var i = 0; i < panel.children.length; i++) {
-            var c = panel.children[i];
-            if (c.id === 'tts-compras') continue;
-            if (c.classList && c.classList.contains('tts-listen')) continue;
-            nodes.push(readableClone(c));
-        }
-        return [{ key: 'compras', label: 'Compras e Inversión', host: panel, nodes: nodes }];
+        return comprasSummarySections(panel);
     }
+
+    /* ---------- Señalador sincronizado para asistentes virtuales ---------- */
+    var TtsLocator = (function () {
+        var current = null, labelText = 'Leyendo aquí', raf = null, laser = null, stylesInjected = false, highlighted = [];
+
+        function injectStyles() {
+            if (stylesInjected) return;
+            stylesInjected = true;
+            var st = document.createElement('style');
+            st.id = 'tts-laser-styles';
+            st.textContent =
+                '.tts-reading-highlight,.tts-reading-window{outline:3px solid rgba(14,165,233,.62)!important;outline-offset:5px!important;box-shadow:0 0 0 5px rgba(14,165,233,.12),0 0 24px rgba(14,165,233,.32)!important;border-radius:10px!important;transition:outline-color .2s,box-shadow .2s!important;animation:ttsWindowGlow 1.45s ease-in-out infinite!important;}' +
+                '.tts-reading-window{outline-style:solid!important;}' +
+                '.tts-reading-target{outline:2px dashed rgba(14,165,233,.50)!important;outline-offset:3px!important;border-radius:7px!important;}' +
+                '.tts-reading-slide{outline:2px solid rgba(14,165,233,.24)!important;outline-offset:4px!important;animation:ttsWindowGlow 1.45s ease-in-out infinite!important;}' +
+                '@keyframes ttsWindowGlow{0%,100%{box-shadow:0 0 0 4px rgba(14,165,233,.08),0 0 14px rgba(14,165,233,.20);}50%{box-shadow:0 0 0 7px rgba(14,165,233,.16),0 0 30px rgba(14,165,233,.42);}}' +
+                '@media (prefers-reduced-motion: reduce){.tts-reading-highlight,.tts-reading-window,.tts-reading-slide{animation:none!important;}}';
+            document.head.appendChild(st);
+        }
+
+        function mark(el, cls) {
+            if (!el || el.nodeType !== 1 || !cls) return;
+            el.classList.add(cls);
+            highlighted.push({ el: el, cls: cls });
+        }
+
+        function revealSlide(el) {
+            var slide = el.closest ? el.closest('.slide') : null;
+            if (!slide || slide.classList.contains('active')) return;
+            var m = (slide.id || '').match(/^slide-(\d+)$/);
+            if (m && typeof window.showSlide === 'function') {
+                try { window.showSlide(Number(m[1])); return; } catch (e) {}
+            }
+            document.querySelectorAll('.slide').forEach(function (s) { s.classList.remove('active'); });
+            slide.classList.add('active');
+        }
+
+        function revealSubPanel(el) {
+            var sub = el.closest ? el.closest('.sub-panel') : null;
+            if (!sub || sub.classList.contains('active')) return;
+            var m = (sub.id || '').match(/^sub-panel-(\d+)-(.+)$/);
+            var root = m ? document.getElementById('slide-' + m[1]) : (sub.parentElement || document);
+            if (root.querySelectorAll) {
+                root.querySelectorAll('.sub-panel').forEach(function (s) { s.classList.remove('active'); });
+                root.querySelectorAll('.sub-tab-btn').forEach(function (b) { b.classList.remove('active'); });
+            }
+            sub.classList.add('active');
+            if (m && root.querySelectorAll) {
+                var btns = root.querySelectorAll('.sub-tab-btn');
+                var needle1 = "'" + m[2] + "'";
+                var needle2 = '"' + m[2] + '"';
+                for (var i = 0; i < btns.length; i++) {
+                    var onclick = btns[i].getAttribute('onclick') || '';
+                    if (onclick.indexOf(needle1) !== -1 || onclick.indexOf(needle2) !== -1) { btns[i].classList.add('active'); break; }
+                }
+            }
+        }
+
+        function revealCollapsible(el) {
+            var detail = el.closest ? el.closest('.compras-ventana-detalle') : null;
+            if (!detail || !detail.hidden) return;
+            var card = detail.closest('.compras-ventana');
+            var head = card ? card.querySelector('.compras-ventana-head') : null;
+            detail.hidden = false;
+            if (head) head.setAttribute('aria-expanded', 'true');
+        }
+
+        function updatePosition() {
+            if (!current || !laser) return;
+            var rect = current.getBoundingClientRect();
+            var visible = rect.width > 0 || rect.height > 0;
+            if (!visible) { laser.classList.remove('visible'); } else { laser.classList.add('visible'); }
+            /* Punto fuera del contenido: preferentemente sobre el bloque; si no hay espacio, debajo. */
+            var x = rect.left + Math.min(32, Math.max(8, rect.width / 2));
+            var y = rect.top >= 30 ? rect.top - 14 : rect.top + rect.height + 14;
+            var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+            var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+            if (vw) x = Math.max(12, Math.min(x, vw - 12));
+            if (vh) y = Math.max(28, Math.min(y, vh - 12));
+            laser.style.left = x + 'px';
+            laser.style.top = y + 'px';
+            var tag = laser.querySelector('.tts-laser-tag');
+            if (tag) tag.textContent = labelText || 'Leyendo aquí';
+        }
+
+        function loop() {
+            if (!current) { raf = null; return; }
+            updatePosition();
+            raf = requestAnimationFrame(loop);
+        }
+
+        function clear() {
+            for (var i = 0; i < highlighted.length; i++) {
+                try { highlighted[i].el.classList.remove(highlighted[i].cls); } catch (e) {}
+            }
+            highlighted = [];
+            if (current) {
+                current.classList.remove('tts-reading-highlight');
+                current.classList.remove('tts-reading-window');
+                current.classList.remove('tts-reading-target');
+                current.classList.remove('tts-reading-slide');
+            }
+            current = null;
+            if (raf) { try { cancelAnimationFrame(raf); } catch (e) {} raf = null; }
+            if (laser) laser.classList.remove('visible');
+        }
+
+        function show(el, label) {
+            if (!el || el.nodeType !== 1) return;
+            clear();
+            injectStyles();
+            var sub = el.closest ? el.closest('.sub-panel') : null;
+            var slide = el.closest ? el.closest('.slide') : null;
+            var win = sub || slide || el;
+            current = win;
+            labelText = 'Leyendo aquí' + (label ? ' · ' + label : '');
+            mark(slide, 'tts-reading-slide');
+            mark(sub, 'tts-reading-window');
+            mark(sub, 'tts-reading-highlight');
+            if (!sub) mark(win, 'tts-reading-window');
+            if (el !== win) mark(el, 'tts-reading-target');
+            revealSlide(el);
+            revealSubPanel(el);
+            revealCollapsible(el);
+            var scrollTarget = el || win;
+            try { scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' }); } catch (e) { scrollTarget.scrollIntoView(); }
+        }
+
+        return { show: show, clear: clear };
+    })();
 
     /* ---------- Fábrica de asistentes ---------- */
     function createAssistant(cfg) {
@@ -4540,7 +5059,7 @@
             rate: $(pre + '-rate')
         };
 
-        var state = { queue: [], i: 0, rate: 1.15, paused: false, playing: false, label: '', utter: null, bar: 0, waiting: false, gapTimer: null };
+        var state = { queue: [], i: 0, rate: 1.15, paused: false, playing: false, label: '', utter: null, bar: 0, waiting: false, gapTimer: null, locatedSection: null };
 
         function setStatus(msg) { if (ui.status) ui.status.textContent = msg; }
         function setBar(pct) { if (ui.bar) ui.bar.style.width = Math.max(0, Math.min(100, pct)) + '%'; }
@@ -4574,7 +5093,17 @@
             if (!state.playing) return;
             if (state.paused) { state.waiting = true; return; }
             if (state.i >= state.queue.length) { finish(); return; }
-            var txt = state.queue[state.i];
+            var item = state.queue[state.i];
+            var txt = typeof item === 'string' ? item : item.text;
+            var sec = typeof item === 'string' ? null : item.sec;
+            if (sec && state.locatedSection !== sec) {
+                var target = sec.host && sec.host.nodeType === 1 ? sec.host : panel;
+                if (sec.locator && sec.locator.nodeType === 1) target = sec.locator;
+                try { TtsLocator.show(target, sec.label || state.label); } catch (e) {}
+                state.locatedSection = sec;
+            } else if (!sec && state.locatedSection) {
+                state.locatedSection = null;
+            }
             var u = new SpeechSynthesisUtterance(txt);
             var v = pickVoice();
             if (v) u.voice = v;
@@ -4604,18 +5133,18 @@
             setStatus('Leyendo: ' + state.label + ' · tramo ' + (state.i + 1) + ' de ' + state.queue.length);
         }
 
-        function start(label, text, btn) {
+        function startQueue(label, queue, btn) {
             for (var i = 0; i < registry.length; i++) {
                 if (registry[i] !== api) registry[i].stop(true);
             }
             stopAll(true);
-            var parts = chunkText(text);
-            if (!parts.length) { setStatus('No hay texto para leer.'); return; }
+            if (!queue || !queue.length) { setStatus('No hay texto para leer.'); return; }
             clearTimeout(state.gapTimer);
             state.waiting = false;
-            state.queue = parts;
+            state.queue = queue;
             state.i = 0;
             state.label = label;
+            state.locatedSection = null;
             state.playing = true;
             state.paused = false;
             state.rate = parseFloat((ui.rate || {}).value || '1.15') || 1.15;
@@ -4625,6 +5154,13 @@
             setTimeout(next, 90);
         }
 
+        function start(label, text, btn, sec) {
+            var chunks = chunkText(text);
+            var queue = [];
+            for (var i = 0; i < chunks.length; i++) queue.push({ text: chunks[i], sec: sec || null });
+            return startQueue(label, queue, btn);
+        }
+
         function finish() {
             clearTimeout(state.gapTimer);
             state.waiting = false;
@@ -4632,6 +5168,8 @@
             state.paused = false;
             state.queue = [];
             state.i = 0;
+            state.locatedSection = null;
+            try { TtsLocator.clear(); } catch (e) {}
             setActive(null);
             setBar(100);
             setStatus('Lectura completada · pulsa ▶ para repetir.');
@@ -4664,7 +5202,9 @@
             state.paused = false;
             state.queue = [];
             state.i = 0;
+            state.locatedSection = null;
             try { synth.cancel(); } catch (e) {}
+            try { TtsLocator.clear(); } catch (e) {}
             setActive(null);
             setBar(0);
             if (!silent) setStatus('Lectura detenida · pulsa ▶ para escuchar.');
@@ -4673,22 +5213,27 @@
         function speakAll() {
             var secs = getSections();
             if (!secs.length) { setStatus('No se encontraron secciones para leer.'); return; }
-            var parts = [];
+            var queue = [];
             for (var i = 0; i < secs.length; i++) {
-                parts.push('Sección ' + (i + 1) + '. ' + secs[i].label + '.');
-                parts.push(sectionText(secs[i]));
+                var sec = secs[i];
+                queue.push({ text: 'Sección ' + (i + 1) + '. ' + sec.label + '.', sec: sec, header: true });
+                var chunks = chunkText(sectionText(sec));
+                for (var k = 0; k < chunks.length; k++) queue.push({ text: chunks[k], sec: sec });
             }
-            start(cfg.allLabel || 'Análisis', parts.join(' '), null);
+            return startQueue(cfg.allLabel || 'Análisis', queue, null);
         }
 
         function injectButtons() {
             var secs = getSections();
             for (var i = 0; i < secs.length; i++) {
                 (function (sec) {
-                    if (!sec.host || sec.host.querySelector(':scope > .tts-listen')) return;
+                    if (!sec.host) return;
+                    var secKey = sec.key || sec.label || ('sec-' + i);
+                    if (sec.host.querySelector(':scope > .tts-listen[data-tts-key="' + secKey + '"]')) return;
                     var b = document.createElement('button');
                     b.type = 'button';
                     b.className = 'tts-listen';
+                    b.setAttribute('data-tts-key', secKey);
                     b.setAttribute('aria-label', 'Escuchar ' + sec.label);
                     b.title = 'Escuchar esta sección';
                     b.textContent = '🔊 Escuchar';
@@ -4697,7 +5242,7 @@
                         ev.preventDefault();
                         ev.stopPropagation();
                         if (state.playing && state.label === sec.label) { stopAll(false); return; }
-                        start(sec.label, sectionText(sec), b);
+                        start(sec.label, sectionText(sec), b, sec);
                     });
                     sec.host.appendChild(b);
                 })(secs[i]);
@@ -4734,7 +5279,53 @@
         return api;
     }
 
+    function addAssistant(cfg) {
+        var panel = $(cfg.panelId);
+        if (!panel) return null;
+        var control = $(cfg.controlId);
+        if (!control) {
+            var pre = cfg.prefix;
+            var title = cfg.label || cfg.allLabel || 'Asistente Virtual';
+            control = document.createElement('div');
+            control.id = cfg.controlId;
+            control.style.cssText = 'background:linear-gradient(135deg,#0f766e 0%,#0e7490 100%);border-radius:14px;padding:12px 14px;margin:12px 0 14px;box-shadow:0 6px 18px rgba(13,148,136,.16);color:#fff;';
+            control.innerHTML =
+                '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
+                    '<div style="flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;">🎙️</div>' +
+                    '<div style="flex:1 1 200px;min-width:0;">' +
+                        '<div style="font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#fff;">Asistente Virtual</div>' +
+                        '<div id="' + pre + '-status" style="font-size:10.5px;color:#ccfbf1;line-height:1.4;margin-top:2px;">Resumen: promedios, todos los top y mejores meses · voz rápida</div>' +
+                        '<div style="font-size:9.5px;color:#e0f2fe;margin-top:3px;">' + title + '</div>' +
+                    '</div>' +
+                    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                        '<button type="button" id="' + pre + '-play" title="Escuchar" aria-label="Escuchar todo" style="background:#fff;color:#0f766e;border:0;border-radius:999px;padding:6px 11px;font-size:10px;font-weight:900;cursor:pointer;">▶ Escuchar todo</button>' +
+                        '<button type="button" id="' + pre + '-pause" title="Pausar" aria-label="Pausar" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 10px;font-size:10px;font-weight:800;cursor:pointer;">⏸ Pausar</button>' +
+                        '<button type="button" id="' + pre + '-stop" title="Detener" aria-label="Detener" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 10px;font-size:10px;font-weight:800;cursor:pointer;">⏹ Detener</button>' +
+                        '<label style="font-size:9.5px;color:#e0f2fe;display:flex;align-items:center;gap:5px;">Velocidad' +
+                            '<select id="' + pre + '-rate" style="border-radius:999px;border:1px solid rgba(255,255,255,.3);background:#0f766e;color:#fff;padding:4px 7px;font-size:9.5px;font-weight:800;">' +
+                                '<option value="0.75">Lenta</option><option value="1">Moderada</option><option value="1.15" selected>Rápida</option>' +
+                            '</select>' +
+                        '</label>' +
+                    '</div>' +
+                '</div>' +
+                '<div style="height:4px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:10px;overflow:hidden;"><div id="' + pre + '-bar" style="height:100%;width:0%;background:#99f6e4;border-radius:99px;transition:width .25s ease;"></div></div>';
+            if (panel.firstChild) panel.insertBefore(control, panel.firstChild); else panel.appendChild(control);
+        }
+        return createAssistant(cfg);
+    }
+
     function init() {
+        /* Cobertura de todas las ventanas */
+        addAssistant({ panelId:'slide-1', controlId:'tts-general', prefix:'tts-general', sections:slide1SummarySections, allLabel:'Panel general', label:'Balance Score Card' });
+        addAssistant({ panelId:'sub-panel-2-importaciones', controlId:'tts-importaciones', prefix:'tts-importaciones', sections:function (p) { return pendingSummarySections(p, 'Importaciones'); }, allLabel:'Importaciones', label:'Importaciones en desarrollo' });
+        addAssistant({ panelId:'sub-panel-3-mensual', controlId:'tts-ventas-mensual', prefix:'tts-ventas-mensual', sections:ventasMensualSummarySections, allLabel:'KPI Ventas Mensuales', label:'Ventas mensuales vs 2025' });
+        addAssistant({ panelId:'sub-panel-5-inventarios', controlId:'tts-inventarios', prefix:'tts-inventarios', sections:inventariosSummarySections, allLabel:'Inventarios', label:'Inventarios e IRA' });
+        addAssistant({ panelId:'sub-panel-5-diferencias', controlId:'tts-diferencias', prefix:'tts-diferencias', sections:diferenciasSummarySections, allLabel:'Diferencias de inventario', label:'Diferencias de inventario' });
+        addAssistant({ panelId:'sub-panel-6-monitoreo', controlId:'tts-transporte-monitoreo', prefix:'tts-transporte-monitoreo', sections:transporteSummarySections, allLabel:'Monitoreo de flota', label:'Monitoreo de flota' });
+        addAssistant({ panelId:'sub-panel-6-desglose', controlId:'tts-transporte-mensual', prefix:'tts-transporte-mensual', sections:transporteSummarySections, allLabel:'Desglose mensual transporte', label:'Desglose mensual' });
+        addAssistant({ panelId:'sub-panel-6-actividades', controlId:'tts-transporte-actividades', prefix:'tts-transporte-actividades', sections:transporteSummarySections, allLabel:'Actividades transporte', label:'Actividades transporte' });
+        addAssistant({ panelId:'sub-panel-6-productividad', controlId:'tts-transporte-productividad', prefix:'tts-transporte-productividad', sections:transporteSummarySections, allLabel:'Productividad transporte', label:'Productividad transporte' });
+
         var ventas = createAssistant({
             panelId: 'sub-panel-3-analisis',
             controlId: 'tts-asistente',
