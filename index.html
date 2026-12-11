@@ -4843,7 +4843,12 @@
             if (c.classList && c.classList.contains('tts-listen')) continue;
             if (c.id && c.id.indexOf('tts-') === 0) continue;
             if (c.id && c.id.indexOf('tts_') === 0) continue;
-            nodes.push(readableClone(c));
+            var cloned = readableClone(c);
+            var noise = cloned.querySelectorAll('.tts-listen, [id^="tts-"], [id^="tts_"], script, style');
+            for (var n = 0; n < noise.length; n++) {
+                if (noise[n].parentNode) noise[n].parentNode.removeChild(noise[n]);
+            }
+            nodes.push(cloned);
         }
         if (!nodes.length && panel) nodes.push(readableClone(panel));
         return [{ key: 'full', label: label || 'Contenido completo', host: panel || document.body, nodes: nodes }];
@@ -5261,7 +5266,12 @@
                         ev.preventDefault();
                         ev.stopPropagation();
                         if (state.playing && state.label === sec.label) { stopAll(false); return; }
-                        start(sec.label, sectionText(sec), b, sec);
+                        var freshSec = sec;
+                        var currentSecs = getSections();
+                        for (var s = 0; s < currentSecs.length; s++) {
+                            if ((currentSecs[s].key && currentSecs[s].key === sec.key) || currentSecs[s].label === sec.label) { freshSec = currentSecs[s]; break; }
+                        }
+                        start(freshSec.label, sectionText(freshSec), b, freshSec);
                     });
                     sec.host.appendChild(b);
                 })(secs[i]);
