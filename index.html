@@ -4057,7 +4057,7 @@
         s = s.replace(/(\d)\s*:\s*(\d)/g, '$1 a $2');
         /* ordinales 1.º … 10.º */
         var ORD = { '1': 'primero', '2': 'segundo', '3': 'tercero', '4': 'cuarto', '5': 'quinto', '6': 'sexto', '7': 'séptimo', '8': 'octavo', '9': 'noveno', '10': 'décimo' };
-        s = s.replace(/\b(\d{1,2})\.\s*[º°]/g, function (m, n) { return ORD[n] || n; });
+        s = s.replace(/\b(\d{1,2})\.?\s*[º°]/g, function (m, n) { return ORD[n] || n; });
         /* factores, variaciones y abreviaturas */
         s = s.replace(/(\d)\s*x\b/gi, '$1 veces');
         s = s.replace(/\bun\s*\+\s*(\d+(?:[.,]\d+)?)\s*%/gi, 'un incremento de $1 por ciento');
@@ -4415,16 +4415,28 @@
     function equipoAlmacenSections(panel) {
         var slide = panel.closest ? (panel.closest('.slide') || panel) : panel;
         var header = null;
-        var grid = null;
         var divs = slide.querySelectorAll('div');
         for (var i = 0; i < divs.length; i++) {
             var text = (divs[i].textContent || '').trim();
             if (!header && text.indexOf('Equipo de almacén y despacho') !== -1) header = divs[i];
         }
-        if (header) grid = header.nextElementSibling;
+
+        /* 1) Equipo de almacén y despacho (encabezado + fichas del equipo) */
         var nodes = [];
-        if (header) nodes.push(header);
-        if (grid && grid.nodeType === 1) nodes.push(grid); else if (!header) nodes.push(panel);
+        if (header) {
+            nodes.push(readableClone(header));
+            var grid = header.nextElementSibling;
+            if (grid && grid.nodeType === 1) nodes.push(readableClone(grid));
+        }
+
+        /* 2) Toda la pestaña "Actividad Logística por Operación" */
+        for (var j = 0; j < panel.children.length; j++) {
+            var c = panel.children[j];
+            if (c.id === 'tts-almacen-equipo') continue;
+            if (c.classList && c.classList.contains('tts-listen')) continue;
+            nodes.push(readableClone(c));
+        }
+
         return [{ key: 'equipo', label: 'Equipo de almacén y despacho', host: panel, nodes: nodes }];
     }
 
