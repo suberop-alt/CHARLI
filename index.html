@@ -4592,10 +4592,9 @@
         if (novSorted.length) tops.push('Cargos por usuario noviembre: ' + novSorted.map(function (a, i) { return (i + 1) + '. ' + a.nombre + ', ' + nf(a.ordenes) + ' OC; ' + nf(a.lineas) + ' líneas; ' + ttsMoneyCents(a.monto); }).join('; '));
         var topsText = tops.join('. ') + '.';
         var mesesText = 'No aparece desglose mensual ni mejores meses mensuales en esta ventana. Los mejores registros disponibles son: líder Ene–Nov, TOP 3/5, proveedores, usuarios de noviembre y mejoras relevantes de las iniciativas; no se inventan meses sin datos.';
-        var providerHost = document.querySelector('[data-prov-name]');
         return [
             ttsSummary('promedios', 'Promedios', ttsFindEl(panel, 'Registro en Odoo') || panel, promediosText),
-            ttsSummary('todos_los_top', 'Todos los top', providerHost ? (providerHost.parentElement || providerHost) : panel, topsText),
+            (function (sec) { sec.hideListenButton = true; sec.host = panel; return sec; })(ttsSummary('todos_los_top', 'Todos los top', panel, topsText)),
             ttsSummary('mejores_meses', 'Mejores meses', ttsFindEl(panel, 'Cargos por usuario') || panel, mesesText)
         ];
     }
@@ -4832,6 +4831,22 @@
             ttsSummary('todos_los_top', 'Todos los top', panel, 'No hay listados de top disponibles. ' + msg),
             ttsSummary('mejores_meses', 'Mejores meses', panel, 'No hay mejores meses con datos en esta ventana. ' + msg)
         ];
+    }
+
+    /* Lectura normal: todo el contenido textual de la ventana, sin resumen */
+    function fullPanelSections(panel, label) {
+        var nodes = [];
+        var children = panel ? panel.children : [];
+        for (var i = 0; i < children.length; i++) {
+            var c = children[i];
+            if (!c || c.nodeType !== 1) continue;
+            if (c.classList && c.classList.contains('tts-listen')) continue;
+            if (c.id && c.id.indexOf('tts-') === 0) continue;
+            if (c.id && c.id.indexOf('tts_') === 0) continue;
+            nodes.push(readableClone(c));
+        }
+        if (!nodes.length && panel) nodes.push(readableClone(panel));
+        return [{ key: 'full', label: label || 'Contenido completo', host: panel || document.body, nodes: nodes }];
     }
 
     function equipoAlmacenSections(panel) {
@@ -5078,7 +5093,10 @@
             }
         }
 
-        function getSections() { return cfg.sections(panel); }
+        function getSections() {
+            /* Todas las ventanas leen su contenido completo, sin resúmenes. */
+            return fullPanelSections(panel, cfg.allLabel || cfg.panelId || 'Contenido completo');
+        }
 
         function sectionText(sec) {
             var parts = [];
@@ -5228,6 +5246,7 @@
             for (var i = 0; i < secs.length; i++) {
                 (function (sec) {
                     if (!sec.host) return;
+                    if (sec.hideListenButton) return;
                     var secKey = sec.key || sec.label || ('sec-' + i);
                     if (sec.host.querySelector(':scope > .tts-listen[data-tts-key="' + secKey + '"]')) return;
                     var b = document.createElement('button');
