@@ -5315,8 +5315,7 @@
     }
 
     function init() {
-        /* Cobertura de todas las ventanas */
-        addAssistant({ panelId:'slide-1', controlId:'tts-general', prefix:'tts-general', sections:slide1SummarySections, allLabel:'Panel general', label:'Balance Score Card' });
+        /* Cobertura de todas las sub-ventanas */
         addAssistant({ panelId:'sub-panel-2-importaciones', controlId:'tts-importaciones', prefix:'tts-importaciones', sections:function (p) { return pendingSummarySections(p, 'Importaciones'); }, allLabel:'Importaciones', label:'Importaciones en desarrollo' });
         addAssistant({ panelId:'sub-panel-3-mensual', controlId:'tts-ventas-mensual', prefix:'tts-ventas-mensual', sections:ventasMensualSummarySections, allLabel:'KPI Ventas Mensuales', label:'Ventas mensuales vs 2025' });
         addAssistant({ panelId:'sub-panel-5-inventarios', controlId:'tts-inventarios', prefix:'tts-inventarios', sections:inventariosSummarySections, allLabel:'Inventarios', label:'Inventarios e IRA' });
