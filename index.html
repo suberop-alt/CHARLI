@@ -263,6 +263,25 @@
         .compras-ventana-detalle { animation:comprasFade .18s ease; }
         @keyframes comprasFade { from { opacity:0; transform:translateY(-3px); } to { opacity:1; transform:translateY(0); } }
 
+        /* Llamado a la acción bien visible: "Clic para ver el avance" */
+        .compras-ventana-hint {
+            display:inline-flex; align-items:center; gap:6px; align-self:flex-start;
+            margin-top:8px; padding:5px 12px; border-radius:999px;
+            font-size:11px; font-weight:900; letter-spacing:.35px; text-transform:uppercase;
+            color:#0e7490; background:#ecfeff; border:1px solid #a5f3fc;
+            box-shadow:0 1px 2px rgba(8,145,178,.14);
+            transition:background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+            animation:comprasHintPulse 2.4s ease-in-out infinite;
+        }
+        .compras-ventana-head:hover .compras-ventana-hint { background:#cffafe; border-color:#67e8f9; color:#155e75; transform:translateX(1px); animation:none; }
+        .compras-ventana-hint.is-violet { color:#6d28d9; background:#f5f3ff; border-color:#ddd6fe; box-shadow:0 1px 2px rgba(109,40,217,.14); }
+        .compras-ventana-head:hover .compras-ventana-hint.is-violet { background:#ede9fe; border-color:#c4b5fd; color:#5b21b6; }
+        @keyframes comprasHintPulse {
+            0%,100% { box-shadow:0 1px 2px rgba(8,145,178,.14); }
+            50% { box-shadow:0 0 0 3px rgba(8,145,178,.16); }
+        }
+        @media (prefers-reduced-motion: reduce) { .compras-ventana-hint { animation:none; } }
+
     
         
 </style>
@@ -840,7 +859,7 @@
                                     <span class="compras-chevron">▸</span>
                                 </div>
                                 <div style="font-size:9.5px;font-weight:700;color:#0891b2;text-transform:uppercase;letter-spacing:.4px;">Nuevas líneas · 3 líneas evaluadas</div>
-                                <div class="compras-ventana-hint" style="font-size:8.5px;font-weight:800;color:#0891b2;letter-spacing:.2px;margin-top:3px;">▸ Clic para ver el avance</div>
+                                <div class="compras-ventana-hint">▸ Clic para ver el avance</div>
                             </div>
                             <div class="compras-ventana-detalle" id="compras-detalle-nuevas" hidden style="margin-top:8px;">
                                 <ul style="margin:0 0 7px;padding-left:15px;font-size:10px;color:#475569;line-height:1.5;">
@@ -861,7 +880,7 @@
                                     <span class="compras-chevron">▸</span>
                                 </div>
                                 <div style="font-size:9.5px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:.4px;">Base ampliada · 10 proveedores contactados</div>
-                                <div class="compras-ventana-hint" style="font-size:8.5px;font-weight:800;color:#7c3aed;letter-spacing:.2px;margin-top:3px;">▸ Clic para ver el avance</div>
+                                <div class="compras-ventana-hint is-violet">▸ Clic para ver el avance</div>
                             </div>
                             <div class="compras-ventana-detalle" id="compras-detalle-proveedores" hidden style="margin-top:8px;">
                                 <ul style="margin:0 0 7px;padding-left:15px;font-size:10px;color:#475569;line-height:1.5;">
