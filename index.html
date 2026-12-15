@@ -384,15 +384,7 @@
         #sub-panel-4-analisis .slide4-grid-analisis > :nth-child(1) { order: 0; }
         #sub-panel-4-analisis .slide4-grid-analisis > :nth-child(2) { order: 2; }
         #sub-panel-4-analisis .slide4-grid-analisis > :nth-child(3) { order: 1; }
-        /* Recomendaciones original 1..8; salida 2,4,1,3,5,7,6,8 */
-        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(1) { order: 2; }
-        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(2) { order: 0; }
-        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(3) { order: 3; }
-        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(4) { order: 1; }
-        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(5) { order: 4; }
-        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(6) { order: 6; }
-        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(7) { order: 5; }
-        #sub-panel-4-analisis .slide4-grid-recomendaciones > :nth-child(8) { order: 7; }
+        /* Recomendaciones: orden natural 1..6, sin reordenación por CSS */
     </style>
 <style id="slide4-boardroom-polish">
         /* Slide 4 · lectura ejecutiva / Junta: contraste, jerarquía y separación; sin cambiar datos. */
@@ -420,13 +412,13 @@
             border-left-width: 4px !important;
             border-radius: 10px;
             padding: 10px 12px !important;
+            min-height: 92px;
         }
         #sub-panel-4-analisis .slide4-grid-recomendaciones > div > span:last-child {
             font-size: 11.5px !important;
             line-height: 1.5 !important;
         }
         #sub-panel-4-analisis .slide4-grid-recomendaciones > div > span:first-child { flex: 0 0 16px !important; }
-        #sub-panel-4-analisis .slide4-grid-recomendaciones > .atc-imagen-recom { border-left-width: 1px !important; }
         #sub-panel-4-indicadores .slide4-grid-mix > div { padding: 15px !important; }
     </style>
 </head>
@@ -3048,14 +3040,14 @@
                                 <div style="font-size:12px;font-weight:900;color:#0e7490;letter-spacing:.6px;">CASHEA</div>
                                 <div style="font-size:10px;font-weight:800;color:var(--text-sub);">5,592 ops &middot; 47.0%</div>
                             </div>
-                            <div style="color:var(--text-sub);font-size:11.5px;line-height:1.6;">Arranc&oacute; liderando en enero (423) y alcanz&oacute; su pico en marzo (<strong style="color:var(--text-main);">759</strong>). Despu&eacute;s cay&oacute; y se estabiliz&oacute; en <strong style="color:var(--text-main);">~434 ops</strong> entre julio y octubre; en noviembre repunt&oacute; a <strong style="color:var(--text-main);">474 (+40)</strong>, pero sigue <strong style="color:var(--text-main);">37,5% por debajo de marzo</strong>. Maybeli lidera el canal (2,908 vs 2,684); Valentina encabeza el acumulado del equipo. La brecha cambiaria (&lt;14%) y la estacionalidad a&uacute;n influyen.</div>
+                            <div style="color:var(--text-sub);font-size:11.5px;line-height:1.6;"><strong style="color:var(--text-main);">Mejor mes y mejor desempeño mensual:</strong> marzo (<strong style="color:var(--text-main);">759</strong>), el pico m&aacute;s alto entre canales. <strong style="color:var(--text-main);">Resultado enero&ndash;noviembre 2026:</strong> <strong style="color:var(--text-main);">5,592 ops (47,0%)</strong>, por debajo del acumulado de Mercado Libre. Arranc&oacute; en 423, cay&oacute; y se estabiliz&oacute; en <strong style="color:var(--text-main);">~434 ops</strong> entre julio y octubre; en noviembre repunt&oacute; a <strong style="color:var(--text-main);">474 (+40)</strong>, a&uacute;n <strong style="color:var(--text-main);">37,5% por debajo de marzo</strong>. Maybeli lidera el canal (2,908 vs 2,684); Valentina encabeza el acumulado del equipo. La brecha cambiaria (&lt;14%) y la estacionalidad a&uacute;n influyen.</div>
                         </div>
                         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #f97316;border-radius:12px;padding:14px 15px;">
                             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
                                 <div style="font-size:12px;font-weight:900;color:#ea580c;letter-spacing:.6px;">MERCADO LIBRE</div>
                                 <div style="font-size:10px;font-weight:800;color:var(--text-sub);">6,312 ops &middot; 53.0%</div>
                             </div>
-                            <div style="color:var(--text-sub);font-size:11.5px;line-height:1.6;">Creci&oacute; de enero (423) a mayo (678), cay&oacute; en junio-julio y volvi&oacute; a subir: agosto 711, septiembre 616, octubre 615 y <strong style="color:var(--text-main);">noviembre 737, su mejor mes</strong>. Valentina es la mayor generadora del canal con <strong style="color:var(--text-main);">3,543 ops</strong> acumuladas.</div>
+                            <div style="color:var(--text-sub);font-size:11.5px;line-height:1.6;"><strong style="color:var(--text-main);">Mejor mes y mejor desempeño mensual:</strong> noviembre (<strong style="color:var(--text-main);">737</strong>). <strong style="color:var(--text-main);">Resultado enero&ndash;noviembre 2026:</strong> <strong style="color:var(--text-main);">6,312 ops (53,0%)</strong>, el mejor desempeño acumulado del equipo. Creci&oacute; de enero (423) a mayo (678), cay&oacute; en junio-julio y se recuper&oacute;: agosto 711, septiembre 616 y octubre 615. Valentina es la mayor generadora del canal con <strong style="color:var(--text-main);">3,543 ops</strong> acumuladas.</div>
                         </div>
                         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #64748b;border-radius:12px;padding:14px 15px;">
                             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
@@ -3069,16 +3061,11 @@
                         <div style="font-weight:900;color:var(--text-main);font-size:13.5px;margin-bottom:10px;">Recomendaciones para Atenci&oacute;n al Cliente</div>
                         <div class="slide4-grid-recomendaciones" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:9px;">
                             <div style="display:flex;gap:9px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#78350f;"><span style="flex:0 0 auto;">&#x1f3c6;</span><span>Mercado Libre cierra noviembre con 737 ops (nuevo m&aacute;ximo del a&ntilde;o): mantener la distribuci&oacute;n documentada entre Valentina y Maybeli y reforzar el registro por asesor, sin reasignar pedidos hist&oacute;ricos excluidos.</span></div>
-                            <div style="display:flex;gap:9px;background:#fef2f2;border:1px solid #fecaca;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#7f1d1d;"><span style="flex:0 0 auto;">&#x1f4c9;</span><span>Cashea estuvo estancada en ~434 operaciones entre julio y octubre; en noviembre subi&oacute; a 474 (+40). Es una buena se&ntilde;al, pero a&uacute;n est&aacute; 285 operaciones por debajo del pico de marzo (759), es decir, un 37,5% abajo. Como el diferencial cambiario ya baj&oacute; del 14%, es momento de promocionar para sostener el repunte y recuperar parte de ese volumen.</span></div>
-                            <div style="display:flex;gap:9px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#075985;"><span style="flex:0 0 auto;">&#x1f465;</span><span>Formalizar el registro &uacute;nico y la trazabilidad por asesor en Mercado Libre, sin reasignar pedidos hist&oacute;ricos excluidos; mantener separados los pedidos propios atribuidos de Valentina y Maybeli.</span></div>
                             <div style="display:flex;gap:9px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#3730a3;"><span style="flex:0 0 auto;">&#x2696;&#xfe0f;</span><span>Balancear la carga seg&uacute;n el desempe&ntilde;o real: Valentina lidera el acumulado individual (6,227 ops; 52.3% entre analistas) y Mercado Libre (3,543), mientras Maybeli lidera Cashea (2,908); mantener el mix para sostener los 53.4/d&iacute;a.</span></div>
                             <div style="display:flex;gap:9px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#065f46;"><span style="flex:0 0 auto;">&#x1f3af;</span><span>Fijar la meta de 2027 en ~1,150 ops/mes (ritmo sostenido de ~50/día hábil), a partir de febrero: sostener el volumen de ML y recuperar el ritmo de Cashea de marzo-mayo. Diciembre y enero quedan como meses atípicos por cierre operativo.</span></div>
                             <div style="display:flex;gap:9px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#075985;"><span style="flex:0 0 auto;">&#x23f1;&#xfe0f;</span><span>Definir SLA de respuesta por canal (chat, WhatsApp, Telegram) y monitorear el cumplimiento semanal.</span></div>
                             <div style="display:flex;gap:9px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#075985;"><span style="flex:0 0 auto;">&#x1f4ca;</span><span>Crear un tablero de control de ATC con tiempos de respuesta, tasa de resoluci&oacute;n y volumen por Auxiliar de ATC.</span></div>
                             <div style="display:flex;gap:9px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#075985;"><span style="flex:0 0 auto;">&#x1f4cb;</span><span>Implementar encuestas post-atenci&oacute;n (CSAT/NPS) para medir la satisfacci&oacute;n del cliente en cada interacci&oacute;n.</span></div>
-                            <div class="atc-imagen-recom" style="order:8;position:relative;border-radius:9px;overflow:hidden;border:1px solid #bae6fd;background:linear-gradient(135deg,#ecfeff,#cffafe);height:73px;box-shadow:0 1px 2px rgba(15,23,42,.04);">
-                                <img src="assets/img/atc-canales-digitales.png" alt="Ilustración de atención al cliente con headset, chats y canales digitales" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
-                            </div>
                         </div>
                     </div>
                 </div>
