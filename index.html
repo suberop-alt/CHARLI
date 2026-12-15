@@ -1017,41 +1017,634 @@
                     <div class="imp-hero">
                         <div>
                             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
-                                <div style="font-size:14px; font-weight:800;">🌍 IMPORTACIONES</div>
-                                <span style="background:#f5f3ff; border:1px solid #ddd6fe; color:#6d28d9; border-radius:999px; padding:3px 10px; font-size:9.5px; font-weight:800; letter-spacing:.3px;">EN DESARROLLO · PRÓXIMAMENTE</span>
+                                <div style="font-size:14px; font-weight:800;">&#127757; IMPORTACIONES</div>
+                                <span style="background:#f5f3ff; border:1px solid #ddd6fe; color:#6d28d9; border-radius:999px; padding:3px 10px; font-size:9.5px; font-weight:800; letter-spacing:.3px;">EN DESARROLLO &middot; PR&#211;XIMAMENTE</span>
                             </div>
-                            <div style="font-size:11px; color:var(--text-sub); margin-bottom:0; line-height:1.55;">Proyecto a futuro · control del ciclo completo de una importación <b>marítima o aérea</b>: orden internacional, producción, tránsito, aduana, transporte terrestre y recepción en almacén.</div>
+                            <div style="font-size:11px; color:var(--text-sub); margin-bottom:0; line-height:1.55;">Proyecto a futuro &middot; control del ciclo completo de una importaci&#243;n <b>mar&#237;tima o a&#233;rea</b>: orden internacional, producci&#243;n, tr&#225;nsito, aduana, transporte terrestre y recepci&#243;n en almac&#233;n.</div>
                         </div>
                         <div class="imp-hero-media">
                             <div class="imp-hero-card">
                                 <img src="assets/img/container-ship.jpg" alt="Buque portacontenedores cargado navegando" style="object-position:center 55%;">
-                                <span class="imp-hero-tag">🚢 Marítima</span>
+                                <span class="imp-hero-tag">&#128674; Mar&#237;tima</span>
                             </div>
                             <div class="imp-hero-card">
                                 <img src="assets/img/cargo-plane.jpg" alt="Avión de carga en vuelo" style="object-position:center 45%;">
-                                <span class="imp-hero-tag">✈️ Aérea</span>
+                                <span class="imp-hero-tag">&#9992;&#65039; A&#233;rea</span>
                             </div>
                         </div>
                     </div>
-                    <div style="font-size:11px; font-weight:900; letter-spacing:1px; text-transform:uppercase; color:var(--text-sub); margin-bottom:9px;">Indicadores del módulo</div>
+                                        <div style="margin-top:16px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px; box-shadow:0 1px 2px rgba(15,23,42,.04);">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                            <div>
+                                <div style="font-size:13px;font-weight:900;color:#0f172a;">&#129518; Calculadora de cubicaje y peso volum&#233;trico</div>
+                                <div style="font-size:10.5px;color:#64748b;margin-top:4px;line-height:1.5;">Calcula env&#237;os a&#233;reos en pulgadas (libras volum&#233;tricas) y env&#237;os mar&#237;timos en pies c&#250;bicos / CBM, desde 1 caja hasta una compra grande para contenerizar.</div>
+                            </div>
+                            <button type="button" onclick="openImportCalc()" style="background:#0e7490;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 6px 14px rgba(14,116,144,.2);white-space:nowrap;">Abrir calculadora</button>
+                        </div>
+                        <div style="margin-top:10px;font-size:10px;color:#64748b;line-height:1.55;">Incluye: a&#233;rea tradicional/courier (factor 166 o 139 in&#179;/lb), peso real vs. volum&#233;trico, y mar&#237;tima (CBM, ft&#179; y referencia de contenedor 20&#8217; / 40&#8217; / 40&#8217; HC).</div>
+                    </div>
+
+                    <div id="imp-calc-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9999;padding:20px;overflow:auto;">
+                        <div style="max-width:1080px;margin:24px auto;background:#fff;border-radius:18px;border:1px solid #e2e8f0;box-shadow:0 24px 60px rgba(15,23,42,.28);overflow:hidden;">
+                            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:linear-gradient(120deg,#0f172a 0%,#0e7490 100%);color:#fff;flex-wrap:wrap;">
+                                <div>
+                                    <div style="font-size:16px;font-weight:900;">&#129518; Calculadora de cubicaje y peso volum&#233;trico</div>
+                                    <div style="font-size:11px;color:#cffafe;margin-top:4px;line-height:1.45;">Herramienta para estimar env&#237;os a&#233;reos y mar&#237;timos.</div>
+                                </div>
+                                <button type="button" onclick="closeImportCalc()" style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:10px;padding:8px 14px;font-size:11px;font-weight:800;cursor:pointer;">Cerrar</button>
+                            </div>
+                            <div style="padding:18px 20px;">
+                                <div style="margin:0 0 14px;padding:12px;border:1px dashed #94a3b8;border-radius:12px;background:#f8fafc;">
+                                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                                        <div style="min-width:min(100%,260px);flex:1;">
+                                            <div style="font-size:11px;font-weight:900;color:#0f172a;">&#128196; Cargar Packing List</div>
+                                            <div style="font-size:10px;color:#64748b;margin-top:3px;line-height:1.5;">Sube un archivo <b>PDF, CSV/TSV</b> o Excel con columnas como cantidad, largo, ancho, alto, peso y/o CBM. Se calcular&#225;n totales para a&#233;reo y mar&#237;timo.</div>
+                                            <div style="font-size:9.5px;color:#92400e;margin-top:4px;line-height:1.45;">PDF: funciona mejor con documentos digitales (texto seleccionable). PDF escaneado/imagen o Excel pueden requerir conexi&#243;n para procesarse.</div>
+                                        </div>
+                                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                                            <input id="imp-pl-file" type="file" accept=".pdf,.csv,.tsv,.txt,.xlsx,.xls" style="display:none" onchange="handleImportPackingList(event)">
+                                            <button type="button" onclick="document.getElementById('imp-pl-file').click()" style="background:#fff;color:#0e7490;border:1px solid #0e7490;border-radius:10px;padding:9px 14px;font-size:10.5px;font-weight:800;cursor:pointer;">Subir Packing List</button>
+                                            <button type="button" onclick="clearImportPackingList()" style="background:#fff;color:#64748b;border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;font-size:10.5px;font-weight:700;cursor:pointer;">Limpiar</button>
+                                        </div>
+                                    </div>
+                                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:10px;">
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Unidad de dimensiones (archivo)
+                                            <select id="imp-pl-dim-unit" onchange="reprocessImportPackingList()" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;background:#fff;">
+                                                <option value="auto">Auto / detectar</option>
+                                                <option value="cm">Cent&#237;metros (cm)</option>
+                                                <option value="in">Pulgadas (in)</option>
+                                                <option value="mm">Mil&#237;metros (mm)</option>
+                                                <option value="m">Metros (m)</option>
+                                            </select>
+                                        </label>
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Unidad de peso (archivo)
+                                            <select id="imp-pl-weight-unit" onchange="reprocessImportPackingList()" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;background:#fff;">
+                                                <option value="auto">Auto / detectar</option>
+                                                <option value="kg">Kilogramos (kg)</option>
+                                                <option value="lb">Libras (lb)</option>
+                                            </select>
+                                        </label>
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Factor a&#233;reo para el Packing List
+                                            <select id="imp-pl-air-factor" onchange="reprocessImportPackingList()" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;background:#fff;">
+                                                <option value="166">Tradicional / carga a&#233;rea (166 in&#179;/lb)</option>
+                                                <option value="139">Courier (139 in&#179;/lb)</option>
+                                            </select>
+                                        </label>
+                                    </div>
+                                    <div id="imp-pl-status" style="margin-top:10px;font-size:10px;color:#64748b;line-height:1.5;">Sin archivo cargado.</div>
+                                    <div id="imp-pl-result" style="display:none;margin-top:10px;"></div>
+                                </div>
+                                <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;align-items:center;">
+                                    <button type="button" id="imp-calc-tab-air" onclick="impCalcTab('air')" style="border:1px solid #0e7490;background:#0e7490;color:#fff;border-radius:999px;padding:8px 14px;font-size:10.5px;font-weight:800;cursor:pointer;">&#9992;&#65039; A&#233;reo</button>
+                                    <button type="button" id="imp-calc-tab-sea" onclick="impCalcTab('sea')" style="border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:8px 14px;font-size:10.5px;font-weight:800;cursor:pointer;">&#128674; Mar&#237;timo</button>
+                                    <span style="width:1px;height:24px;background:#cbd5e1;display:inline-block;margin:0 2px;"></span>
+                                    <button type="button" onclick="document.getElementById('imp-pl-file').click()" style="border:1px solid #7c3aed;background:#f5f3ff;color:#6d28d9;border-radius:999px;padding:8px 14px;font-size:10.5px;font-weight:800;cursor:pointer;">&#128196; Cargar Packing List</button>
+                                </div>
+
+                                <div id="imp-calc-air" style="display:block;">
+                                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;">
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Tipo de env&#237;o
+                                            <select id="imp-air-mode" onchange="calcAirImport()" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;background:#fff;">
+                                                <option value="166">Tradicional / carga a&#233;rea (166 in&#179;/lb)</option>
+                                                <option value="139">Courier (139 in&#179;/lb)</option>
+                                            </select>
+                                        </label>
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Unidad de medida
+                                            <select id="imp-air-unit" onchange="calcAirImport()" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;background:#fff;">
+                                                <option value="in">Pulgadas (in)</option>
+                                                <option value="cm">Cent&#237;metros (cm)</option>
+                                            </select>
+                                        </label>
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Cantidad de cajas
+                                            <input id="imp-air-qty" type="number" min="1" step="1" value="1" oninput="calcAirImport()" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;">
+                                        </label>
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Peso real por caja
+                                            <div style="display:flex;gap:6px;">
+                                                <input id="imp-air-weight" type="number" min="0" step="0.01" value="0" oninput="calcAirImport()" style="flex:1;min-width:0;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;">
+                                                <select id="imp-air-weight-unit" onchange="calcAirImport()" style="width:76px;padding:9px 8px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;background:#fff;">
+                                                    <option value="lb">lb</option>
+                                                    <option value="kg">kg</option>
+                                                </select>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:10px;">
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Largo
+                                            <input id="imp-air-l" type="number" min="0" step="0.01" value="0" oninput="calcAirImport()" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;">
+                                        </label>
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Ancho
+                                            <input id="imp-air-w" type="number" min="0" step="0.01" value="0" oninput="calcAirImport()" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;">
+                                        </label>
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Alto
+                                            <input id="imp-air-h" type="number" min="0" step="0.01" value="0" oninput="calcAirImport()" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;">
+                                        </label>
+                                    </div>
+                                    <div id="imp-air-result" style="margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;"></div>
+                                    <div style="margin-top:10px;font-size:10px;color:#64748b;line-height:1.55;">F&#243;rmula: <b>Largo &#215; Ancho &#215; Alto &#247; factor</b>. Tradicional usa <b>166 in&#179;/lb</b> (6.000 cm&#179;/kg). Courier usa <b>139 in&#179;/lb</b> (5.000 cm&#179;/kg). El peso cobrable es el mayor entre peso real y peso volum&#233;trico.</div>
+                                </div>
+
+                                <div id="imp-calc-sea" style="display:none;">
+                                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;">
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Unidad de medida
+                                            <select id="imp-sea-unit" onchange="calcSeaImport()" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;background:#fff;">
+                                                <option value="in">Pulgadas (in)</option>
+                                                <option value="cm">Cent&#237;metros (cm)</option>
+                                                <option value="ft">Pies (ft)</option>
+                                                <option value="m">Metros (m)</option>
+                                            </select>
+                                        </label>
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Cantidad de cajas/piezas
+                                            <input id="imp-sea-qty" type="number" min="1" step="1" value="1" oninput="calcSeaImport()" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;">
+                                        </label>
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Peso por caja (opcional)
+                                            <div style="display:flex;gap:6px;">
+                                                <input id="imp-sea-weight" type="number" min="0" step="0.01" value="0" oninput="calcSeaImport()" style="flex:1;min-width:0;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;">
+                                                <select id="imp-sea-weight-unit" onchange="calcSeaImport()" style="width:76px;padding:9px 8px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;background:#fff;">
+                                                    <option value="kg">kg</option>
+                                                    <option value="lb">lb</option>
+                                                </select>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:10px;">
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Largo
+                                            <input id="imp-sea-l" type="number" min="0" step="0.01" value="0" oninput="calcSeaImport()" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;">
+                                        </label>
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Ancho
+                                            <input id="imp-sea-w" type="number" min="0" step="0.01" value="0" oninput="calcSeaImport()" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;">
+                                        </label>
+                                        <label style="display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#475569;">Alto
+                                            <input id="imp-sea-h" type="number" min="0" step="0.01" value="0" oninput="calcSeaImport()" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:11px;color:#0f172a;">
+                                        </label>
+                                    </div>
+                                    <div id="imp-sea-result" style="margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;"></div>
+                                    <div style="margin-top:10px;font-size:10px;color:#64748b;line-height:1.55;">Referencia de capacidad &#250;til aproximada: <b>20&#8217; DC &#8776; 33 CBM</b> &#183; <b>40&#8217; DC &#8776; 67 CBM</b> &#183; <b>40&#8217; HC &#8776; 76 CBM</b>. El aprovechamiento real depende del empaque, palletizado y restricciones de peso.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                                        <div style="font-size:11px; font-weight:900; letter-spacing:1px; text-transform:uppercase; color:var(--text-sub); margin-bottom:9px;">Indicadores del m&#243;dulo</div>
                     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:10px;">
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">🚢</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Embarques marítimos<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">— · FCL / LCL</span></span></div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">✈️</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Embarques aéreos<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">— · carga aérea</span></span></div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">💵</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Monto FOB<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">— · USD pendiente</span></span></div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">🛳️</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">En tránsito<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">— · marítimo + aéreo</span></span></div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">🛃</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">En aduana<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">— · pendiente de despacho</span></span></div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">📦</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Recibidos<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">— · en almacén</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#128674;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Embarques mar&#237;timos<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">&#8212; &middot; FCL / LCL</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#9992;&#65039;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Embarques a&#233;reos<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">&#8212; &middot; carga a&#233;rea</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#128176;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Monto FOB<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">&#8212; &middot; USD pendiente</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#128666;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">En tr&#225;nsito<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">&#8212; &middot; mar&#237;timo + a&#233;reo</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#128220;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">En aduana<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">&#8212; &middot; pendiente de despacho</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#9989;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Recibidos<br><span style="font-size:10px; font-weight:800; color:#94a3b8;">&#8212; &middot; en almac&#233;n</span></span></div>
                     </div>
                     <div style="font-size:11px; font-weight:900; letter-spacing:1px; text-transform:uppercase; color:var(--text-sub); margin:16px 0 9px;">Flujo del proceso</div>
                     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:10px;">
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">📝</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Orden internacional<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 1</span></span></div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">🏭</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Producción<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 2</span></span></div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">🚢</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Tránsito internacional<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 3 · Marítimo / Aéreo</span></span></div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">🛃</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Aduana<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 4</span></span></div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">🚚</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Transporte terrestre<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 5 · Aduana → Almacén</span></span></div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">📦</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Almacén<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 6</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#128203;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Orden internacional<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 1</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#127981;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Producci&#243;n<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 2</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#128666;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Tr&#225;nsito internacional<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 3 &middot; Mar&#237;timo / A&#233;reo</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#128220;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Aduana<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 4</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#128666;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Transporte terrestre<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 5 &middot; Aduana &#8594; Almac&#233;n</span></span></div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:11px 12px; display:flex; align-items:flex-start; gap:9px;"><span style="font-size:14px; line-height:1.2;">&#127970;</span><span style="font-size:11px; font-weight:700; color:var(--text-main); line-height:1.4;">Almac&#233;n<br><span style="font-size:9px; font-weight:800; color:#6d28d9; text-transform:uppercase; letter-spacing:.4px;">Etapa 6</span></span></div>
                     </div>
-                    <div style="margin-top:12px; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:9px 12px; font-size:10.5px; font-weight:700; color:#5b21b6; line-height:1.5;">🔒 Espacio reservado para el proyecto de Importaciones. Las cifras se incorporarán en una próxima actualización.</div>
+<div style="margin-top:12px; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:9px 12px; font-size:10.5px; font-weight:700; color:#5b21b6; line-height:1.5;">&#128161; Espacio reservado para el proyecto de Importaciones. La calculadora ayuda a estimar cubicaje y peso volum&#233;trico; las cifras operativas del m&#243;dulo se incorporar&#225;n en una pr&#243;xima actualizaci&#243;n.</div>
+                    <script>
+                    function openImportCalc(){
+                        var m=document.getElementById('imp-calc-modal');
+                        if(!m) return;
+                        m.style.display='block';
+                        document.body.style.overflow='hidden';
+                        try{ calcAirImport(); calcSeaImport(); }catch(e){}
+                    }
+                    function closeImportCalc(){
+                        var m=document.getElementById('imp-calc-modal');
+                        if(!m) return;
+                        m.style.display='none';
+                        document.body.style.overflow='';
+                    }
+                    document.addEventListener('click', function(e){
+                        var m=document.getElementById('imp-calc-modal');
+                        if(m && e.target===m) closeImportCalc();
+                    });
+                    document.addEventListener('keydown', function(e){
+                        if(e.key==='Escape') closeImportCalc();
+                    });
+                    function impCalcTab(which){
+                        var air=document.getElementById('imp-calc-air');
+                        var sea=document.getElementById('imp-calc-sea');
+                        var bAir=document.getElementById('imp-calc-tab-air');
+                        var bSea=document.getElementById('imp-calc-tab-sea');
+                        var on='border:1px solid #0e7490;background:#0e7490;color:#fff;border-radius:999px;padding:8px 14px;font-size:10.5px;font-weight:800;cursor:pointer;';
+                        var off='border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:8px 14px;font-size:10.5px;font-weight:800;cursor:pointer;';
+                        if(which==='sea'){ air.style.display='none'; sea.style.display='block'; bAir.style.cssText=off; bSea.style.cssText=on; calcSeaImport(); }
+                        else { air.style.display='block'; sea.style.display='none'; bAir.style.cssText=on; bSea.style.cssText=off; calcAirImport(); }
+                    }
+                    function impNum(id){ var el=document.getElementById(id); var v=parseFloat(el&&el.value); return isFinite(v)?v:0; }
+                    function impFmt(n,d){ if(!isFinite(n)) return '\u2014'; return n.toLocaleString('es-VE',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+                    function calcAirImport(){
+                        var factorIn=parseFloat(document.getElementById('imp-air-mode').value)||166;
+                        var unit=document.getElementById('imp-air-unit').value;
+                        var qty=Math.max(0, Math.floor(impNum('imp-air-qty')));
+                        var l=impNum('imp-air-l'), w=impNum('imp-air-w'), h=impNum('imp-air-h');
+                        var actual=impNum('imp-air-weight');
+                        var actualUnit=document.getElementById('imp-air-weight-unit').value;
+                        var volPerBoxIn3 = (unit==='cm') ? (l*w*h)/16.387064 : (l*w*h);
+                        var volLbPerBox = volPerBoxIn3 / factorIn;
+                        var volKgPerBox = volLbPerBox * 0.45359237;
+                        var actualLbPerBox = actualUnit==='kg' ? actual*2.20462262 : actual;
+                        var actualKgPerBox = actualUnit==='kg' ? actual : actual*0.45359237;
+                        var chargeableLbPerBox = Math.max(volLbPerBox, actualLbPerBox);
+                        var chargeableKgPerBox = Math.max(volKgPerBox, actualKgPerBox);
+                        var totalVolLb=volLbPerBox*qty, totalVolKg=volKgPerBox*qty;
+                        var totalActualLb=actualLbPerBox*qty, totalActualKg=actualKgPerBox*qty;
+                        var totalChargeLb=chargeableLbPerBox*qty, totalChargeKg=chargeableKgPerBox*qty;
+                        var factorCm = factorIn===139 ? 5000 : 6000;
+                        var basis = totalChargeLb > totalActualLb ? 'Peso volum\u00e9trico' : (totalActualLb>0 ? 'Peso real' : 'Peso volum\u00e9trico');
+                        var html = ''
+                          + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;">'
+                          + '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">Volumen por caja</div><div style="font-size:18px;font-weight:900;color:#0f172a;margin-top:4px;">'+impFmt(volPerBoxIn3,2)+' <span style="font-size:11px;color:#64748b;">in\u00b3</span></div><div style="font-size:10px;color:#64748b;margin-top:3px;">'+impFmt((unit==='cm'? (l*w*h) : (l*w*h*16.387064)),0)+' cm\u00b3</div></div>'
+                          + '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">Peso volum\u00e9trico</div><div style="font-size:18px;font-weight:900;color:#0e7490;margin-top:4px;">'+impFmt(totalVolLb,2)+' <span style="font-size:11px;color:#64748b;">lb</span></div><div style="font-size:10px;color:#64748b;margin-top:3px;">'+impFmt(totalVolKg,2)+' kg \u00b7 '+impFmt(volLbPerBox,2)+' lb por caja</div></div>'
+                          + '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">Peso real total</div><div style="font-size:18px;font-weight:900;color:#334155;margin-top:4px;">'+impFmt(totalActualLb,2)+' <span style="font-size:11px;color:#64748b;">lb</span></div><div style="font-size:10px;color:#64748b;margin-top:3px;">'+impFmt(totalActualKg,2)+' kg</div></div>'
+                          + '<div style="background:#ecfeff;border:1px solid #a5f3fc;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#0e7490;text-transform:uppercase;letter-spacing:.7px;">Peso cobrable total</div><div style="font-size:20px;font-weight:900;color:#155e75;margin-top:4px;">'+impFmt(totalChargeLb,2)+' <span style="font-size:11px;color:#0e7490;">lb</span></div><div style="font-size:10px;color:#0e7490;margin-top:3px;">'+impFmt(totalChargeKg,2)+' kg \u00b7 base: '+basis+'</div></div>'
+                          + '</div>'
+                          + '<div style="margin-top:10px;font-size:10px;color:#475569;">Factor aplicado: <b>'+factorIn+' in\u00b3/lb</b> ('+factorCm+' cm\u00b3/kg) \u00b7 Cajas: <b>'+qty+'</b> \u00b7 Dimensiones por caja: <b>'+impFmt(l,2)+' \u00d7 '+impFmt(w,2)+' \u00d7 '+impFmt(h,2)+' '+(unit==='cm'?'cm':'in')+'</b></div>';
+                        document.getElementById('imp-air-result').innerHTML = html;
+                    }
+                    function calcSeaImport(){
+                        var unit=document.getElementById('imp-sea-unit').value;
+                        var qty=Math.max(0, Math.floor(impNum('imp-sea-qty')));
+                        var l=impNum('imp-sea-l'), w=impNum('imp-sea-w'), h=impNum('imp-sea-h');
+                        var weight=impNum('imp-sea-weight');
+                        var weightUnit=document.getElementById('imp-sea-weight-unit').value;
+                        var cbmPerBox=0;
+                        if(unit==='cm') cbmPerBox = (l*w*h)/1000000;
+                        else if(unit==='m') cbmPerBox = (l*w*h);
+                        else if(unit==='in') cbmPerBox = (l*w*h)*0.000016387064;
+                        else if(unit==='ft') cbmPerBox = (l*w*h)*0.028316846592;
+                        var ft3PerBox = cbmPerBox * 35.314666721;
+                        var totalCbm = cbmPerBox*qty;
+                        var totalFt3 = ft3PerBox*qty;
+                        var totalKg = weightUnit==='lb' ? (weight*qty*0.45359237) : (weight*qty);
+                        var totalLb = weightUnit==='lb' ? (weight*qty) : (weight*qty*2.20462262);
+                        var ton = totalKg/1000;
+                        function container(name, cap){
+                            var pct = cap>0 ? (totalCbm/cap*100) : 0;
+                            var fit = (cbmPerBox>0) ? Math.floor(cap/cbmPerBox) : 0;
+                            var color = pct<=85 ? '#059669' : (pct<=100 ? '#d97706' : '#dc2626');
+                            var bg = pct<=85 ? '#ecfdf5' : (pct<=100 ? '#fffbeb' : '#fef2f2');
+                            var border = pct<=85 ? '#a7f3d0' : (pct<=100 ? '#fde68a' : '#fecaca');
+                            return '<div style="background:'+bg+';border:1px solid '+border+';border-radius:10px;padding:10px 12px;">'
+                              + '<div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">'+name+'</div>'
+                              + '<div style="font-size:18px;font-weight:900;color:'+color+';margin-top:4px;">'+impFmt(pct,1)+'%</div>'
+                              + '<div style="font-size:10px;color:#475569;margin-top:3px;">Capacidad ref. '+cap+' CBM</div>'
+                              + '<div style="font-size:10px;color:#475569;margin-top:2px;">Caben aprox. <b>'+ (fit>0?impFmt(fit,0):'\u2014') +'</b> cajas</div>'
+                              + '</div>';
+                        }
+                        var html = ''
+                          + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;">'
+                          + '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">CBM total</div><div style="font-size:20px;font-weight:900;color:#0e7490;margin-top:4px;">'+impFmt(totalCbm,4)+' <span style="font-size:11px;color:#64748b;">m\u00b3</span></div><div style="font-size:10px;color:#64748b;margin-top:3px;">'+impFmt(cbmPerBox,4)+' m\u00b3 por caja</div></div>'
+                          + '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">Pies c\u00fabicos total</div><div style="font-size:20px;font-weight:900;color:#334155;margin-top:4px;">'+impFmt(totalFt3,2)+' <span style="font-size:11px;color:#64748b;">ft\u00b3</span></div><div style="font-size:10px;color:#64748b;margin-top:3px;">'+impFmt(ft3PerBox,2)+' ft\u00b3 por caja</div></div>'
+                          + '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">Peso total</div><div style="font-size:20px;font-weight:900;color:#334155;margin-top:4px;">'+impFmt(totalKg,2)+' <span style="font-size:11px;color:#64748b;">kg</span></div><div style="font-size:10px;color:#64748b;margin-top:3px;">'+impFmt(totalLb,2)+' lb \u00b7 '+impFmt(ton,3)+' ton</div></div>'
+                          + '</div>'
+                          + '<div style="margin-top:10px;font-size:10px;font-weight:900;color:#475569;text-transform:uppercase;letter-spacing:.7px;">Referencia de contenerizaci\u00f3n</div>'
+                          + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:8px;">'
+                          + container("Contenedor 20\u2019 DC", 33)
+                          + container("Contenedor 40\u2019 DC", 67)
+                          + container("Contenedor 40\u2019 HC", 76)
+                          + '</div>'
+                          + '<div style="margin-top:10px;font-size:10px;color:#475569;">Cajas/piezas: <b>'+qty+'</b> \u00b7 Dimensiones por caja: <b>'+impFmt(l,2)+' \u00d7 '+impFmt(w,2)+' \u00d7 '+impFmt(h,2)+' '+unit+'</b></div>';
+                        document.getElementById('imp-sea-result').innerHTML = html;
+                    }
+                    var __impPlRows = null;
+                    function impPlNorm(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+                    function impPlNum(v){
+                        if (v === null || v === undefined) return NaN;
+                        if (typeof v === 'number') return isFinite(v) ? v : NaN;
+                        var s = String(v).trim();
+                        if (!s) return NaN;
+                        s = s.replace(/\s+/g,'').replace(/[^0-9,.\-]/g,'');
+                        if (!s) return NaN;
+                        var hasDot = s.indexOf('.') !== -1, hasComma = s.indexOf(',') !== -1;
+                        if (hasDot && hasComma) {
+                            if (s.lastIndexOf(',') > s.lastIndexOf('.')) { s = s.replace(/\./g,'').replace(',', '.'); }
+                            else { s = s.replace(/,/g,''); }
+                        } else if (hasComma) {
+                            var parts = s.split(',');
+                            if (parts.length > 2) s = parts.join('');
+                            else if (parts[1] && parts[1].length === 3 && parts[0].length <= 3) s = parts.join('');
+                            else s = parts.join('.');
+                        } else if (hasDot) {
+                            var p2 = s.split('.');
+                            if (p2.length > 2) s = p2.join('');
+                            else if (p2[1] && p2[1].length === 3 && p2[0].length <= 3) s = p2.join('');
+                        }
+                        var n = parseFloat(s);
+                        return isFinite(n) ? n : NaN;
+                    }
+                    function impPlFindCol(cols, tests){
+                        for (var i=0;i<cols.length;i++){
+                            var c = cols[i];
+                            for (var t=0;t<tests.length;t++){ if (tests[t](c.norm, c.raw)) return c.key; }
+                        }
+                        return null;
+                    }
+                    function impPlDetectDimUnit(cols){
+                        for (var i=0;i<cols.length;i++){
+                            var n = cols[i].norm;
+                            if (/\bmm\b|millim/.test(n)) return 'mm';
+                            if (/\bcm\b|centim/.test(n)) return 'cm';
+                            if (/\bin\b|inch|pulg/.test(n)) return 'in';
+                            if (/\b(m|mt|mtr|meter|metro)\b/.test(n) && !/cbm/.test(n)) return 'm';
+                        }
+                        return 'cm';
+                    }
+                    function impPlDetectWeightUnit(cols){
+                        for (var i=0;i<cols.length;i++){
+                            var n = cols[i].norm;
+                            if (/\bkg\b|kgs|kilo/.test(n)) return 'kg';
+                            if (/\blb\b|lbs|pound|libra/.test(n)) return 'lb';
+                        }
+                        return 'kg';
+                    }
+                    function impPlToCm(v, unit){
+                        if (!isFinite(v)) return NaN;
+                        if (unit==='mm') return v/10;
+                        if (unit==='in') return v*2.54;
+                        if (unit==='m') return v*100;
+                        return v;
+                    }
+                    function impPlWeightToKg(v, unit){
+                        if (!isFinite(v)) return NaN;
+                        if (unit==='lb') return v*0.45359237;
+                        return v;
+                    }
+                    function impPlParseDelimited(text){
+                        var lines = String(text||'').replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').filter(function(l){ return l.trim() !== ''; });
+                        if (!lines.length) return { headers:[], rows:[] };
+                        var first = lines[0];
+                        var candidates = [',',';','\t','|'];
+                        var delim = ',', best = -1;
+                        for (var i=0;i<candidates.length;i++){
+                            var c = candidates[i];
+                            var count = first.split(c).length;
+                            if (count > best) { best = count; delim = c; }
+                        }
+                        function parseLine(line){
+                            var out=[], cur='', q=false;
+                            for (var i=0;i<line.length;i++){
+                                var ch=line[i];
+                                if (ch === '"') { if (q && line[i+1] === '"') { cur+='"'; i++; } else { q=!q; } }
+                                else if (ch === delim && !q) { out.push(cur); cur=''; }
+                                else { cur += ch; }
+                            }
+                            out.push(cur);
+                            return out.map(function(x){ return String(x||'').trim(); });
+                        }
+                        var headers = parseLine(lines[0]);
+                        var rows = [];
+                        for (var r=1;r<lines.length;r++){
+                            var arr = parseLine(lines[r]);
+                            if (arr.every(function(x){ return String(x||'').trim()===''; })) continue;
+                            var obj = {};
+                            for (var c=0;c<headers.length;c++){ obj[headers[c] || ('col_'+(c+1))] = arr[c] !== undefined ? arr[c] : ''; }
+                            rows.push(obj);
+                        }
+                        return { headers: headers, rows: rows };
+                    }
+                    function loadScriptOnce(src){
+                        return new Promise(function(resolve, reject){
+                            var exists = Array.from(document.getElementsByTagName('script')).some(function(s){ return (s.src||'').indexOf(src) !== -1; });
+                            if (exists) return resolve();
+                            var s=document.createElement('script'); s.src=src; s.async=true; s.onload=resolve; s.onerror=function(){ reject(new Error('No se pudo cargar '+src)); };
+                            document.head.appendChild(s);
+                        });
+                    }
+                    function impPlRowsFromMatrix(matrix){
+                        var rows = [];
+                        if (!matrix || !matrix.length) return { headers:[], rows:rows };
+                        var headerIdx = 0;
+                        for (var i=0;i<matrix.length;i++){
+                            var nonEmpty = (matrix[i]||[]).filter(function(x){ return String(x||'').trim() !== ''; }).length;
+                            if (nonEmpty >= 2) { headerIdx = i; break; }
+                        }
+                        var headers = (matrix[headerIdx]||[]).map(function(h, idx){ var t=String(h||'').trim(); return t || ('col_'+(idx+1)); });
+                        for (var r=headerIdx+1;r<matrix.length;r++){
+                            var arr = matrix[r] || [];
+                            if (arr.every(function(x){ return String(x||'').trim()===''; })) continue;
+                            var obj = {};
+                            for (var c=0;c<headers.length;c++){ obj[headers[c]] = arr[c] !== undefined ? arr[c] : ''; }
+                            rows.push(obj);
+                        }
+                        return { headers: headers, rows: rows };
+                    }
+                    function impPlExtractPdfRows(text){
+                        var lines = String(text||'').replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+                        var rows = [];
+                        // Try to capture lines with dimensions like 100x50x40 / 100*50*40 / 100 50 40 and optional qty/weight/cbm
+                        for (var i=0;i<lines.length;i++){
+                            var line = lines[i];
+                            var dim = line.match(/(\d+(?:[\.,]\d+)?)\s*(?:x|X|\*|\u00D7|by)\s*(\d+(?:[\.,]\d+)?)\s*(?:x|X|\*|\u00D7|by)\s*(\d+(?:[\.,]\d+)?)/i);
+                            if (!dim) continue;
+                            // qty: prefer "2 cartons" / "2 pcs", then "qty: 2", else first number before dims
+                            var qty = '';
+                            var qBefore = line.match(/(\d+(?:[\.,]\d+)?)\s*(?:ctns?|cartons?|pcs|pieces|pzas?|cajas|bultos|packages?|pkgs?|units?|unidades)\b/i);
+                            var qAfter = line.match(/\b(?:qty|quantity|ctns?|cartons?|pcs|pieces|pzas?|cajas|bultos|packages?|pkgs?|units?|unidades)\s*[:#-]?\s*(\d+(?:[\.,]\d+)?)/i);
+                            if (qBefore) qty = qBefore[1];
+                            else if (qAfter) {
+                                // avoid capturing a dimension number (e.g. "cartons 100x50x40")
+                                var after = line.slice((qAfter.index||0) + qAfter[0].length);
+                                if (!/^\s*(?:x|X|\*|\u00D7)/.test(after)) qty = qAfter[1];
+                            }
+                            if (!qty) {
+                                var before = line.slice(0, dim.index);
+                                var numsBefore = before.match(/(\d+(?:[\.,]\d+)?)/g);
+                                if (numsBefore && numsBefore.length) qty = numsBefore[numsBefore.length-1];
+                            }
+                            // weight: number near kg/lb (exclude dimension captures)
+                            var wMatch = line.match(/(\d+(?:[\.,]\d+)?)\s*(?:kgs?|kilograms?|lbs?|pounds?)\b/i);
+                            // cbm
+                            var cbmMatch = line.match(/(\d+(?:[\.,]\d+)?)\s*(?:cbm|m3|m\u00b3)\b/i);
+                            rows.push({
+                                'Cantidad': qty || '1',
+                                'Largo': dim[1],
+                                'Ancho': dim[2],
+                                'Alto': dim[3],
+                                'Peso': wMatch ? wMatch[1] : '',
+                                'CBM': cbmMatch ? cbmMatch[1] : '',
+                                'Fuente': line
+                            });
+                        }
+                        if (rows.length) return { headers: Object.keys(rows[0]), rows: rows };
+
+                        // fallback: parse as delimited/table-like text
+                        var delimited = impPlParseDelimited(text);
+                        if (delimited.rows && delimited.rows.length) return delimited;
+                        return { headers: [], rows: [] };
+                    }
+                    async function impPlReadPdf(file){
+                        if (typeof pdfjsLib === 'undefined') {
+                            await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+                        }
+                        if (window.pdfjsLib && pdfjsLib.GlobalWorkerOptions) {
+                            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                        }
+                        var buf = await file.arrayBuffer();
+                        var pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+                        var allLines = [];
+                        for (var p=1; p<=pdf.numPages; p++) {
+                            var page = await pdf.getPage(p);
+                            var content = await page.getTextContent();
+                            var items = (content.items || []).map(function(it){
+                                var tr = (it.transform || [1,0,0,1,0,0]);
+                                return { str: String(it.str||''), x: tr[4]||0, y: tr[5]||0 };
+                            }).filter(function(it){ return it.str.trim() !== ''; });
+                            // group by y (line)
+                            items.sort(function(a,b){ if (Math.abs(a.y-b.y) > 2) return b.y - a.y; return a.x - b.x; });
+                            var lines = [];
+                            var current = null;
+                            for (var i=0;i<items.length;i++){
+                                var it = items[i];
+                                if (!current || Math.abs(current.y - it.y) > 3) {
+                                    current = { y: it.y, parts: [it] };
+                                    lines.push(current);
+                                } else {
+                                    current.parts.push(it);
+                                }
+                            }
+                            for (var li=0; li<lines.length; li++){
+                                var parts = lines[li].parts.sort(function(a,b){ return a.x-b.x; });
+                                var line = parts.map(function(x){ return x.str; }).join(' ').replace(/\s+/g,' ').trim();
+                                if (line) allLines.push(line);
+                            }
+                            allLines.push('');
+                        }
+                        return impPlExtractPdfRows(allLines.join('\n'));
+                    }
+                    async function impPlReadFile(file){
+                        var name = String(file && file.name || '').toLowerCase();
+                        if (name.endsWith('.xlsx') || name.endsWith('.xls')) {
+                            if (typeof XLSX === 'undefined') {
+                                await loadScriptOnce('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
+                            }
+                            var buf = await file.arrayBuffer();
+                            var wb = XLSX.read(buf, { type:'array' });
+                            var sheetName = wb.SheetNames && wb.SheetNames[0];
+                            var ws = sheetName ? wb.Sheets[sheetName] : null;
+                            var rows = ws ? XLSX.utils.sheet_to_json(ws, { defval:'' }) : [];
+                            var headers = rows.length ? Object.keys(rows[0]) : [];
+                            return { headers: headers, rows: rows };
+                        }
+                        if (name.endsWith('.pdf')) {
+                            return await impPlReadPdf(file);
+                        }
+                        var text = await file.text();
+                        return impPlParseDelimited(text);
+                    }
+                    function clearImportPackingList(){
+                        __impPlRows = null;
+                        var f = document.getElementById('imp-pl-file'); if (f) f.value='';
+                        var st = document.getElementById('imp-pl-status'); if (st) st.textContent = 'Sin archivo cargado.';
+                        var box = document.getElementById('imp-pl-result'); if (box) { box.style.display='none'; box.innerHTML=''; }
+                    }
+                    async function handleImportPackingList(ev){
+                        var file = ev && ev.target && ev.target.files && ev.target.files[0];
+                        if (!file) return;
+                        var st = document.getElementById('imp-pl-status');
+                        if (st) st.textContent = 'Leyendo archivo...';
+                        try {
+                            var parsed = await impPlReadFile(file);
+                            __impPlRows = parsed.rows || [];
+                            if (!__impPlRows.length) {
+                                if (st) st.textContent = 'El archivo no tiene filas para procesar.';
+                                var box0=document.getElementById('imp-pl-result'); if(box0){ box0.style.display='none'; box0.innerHTML=''; }
+                                return;
+                            }
+                            if (st) st.textContent = 'Archivo cargado: ' + file.name + ' (' + __impPlRows.length + ' filas).';
+                            processImportPackingList();
+                        } catch (err) {
+                            console.error(err);
+                            if (st) st.textContent = 'No se pudo leer el archivo. Usa PDF digital, CSV/TSV o Excel v?lido. Si es PDF escaneado/Excel, puede requerir conexi?n. ' + ((err && err.message) ? err.message : '');
+                            var box1=document.getElementById('imp-pl-result'); if(box1){ box1.style.display='none'; box1.innerHTML=''; }
+                        }
+                    }
+                    function reprocessImportPackingList(){ if (__impPlRows && __impPlRows.length) processImportPackingList(); }
+                    function processImportPackingList(){
+                        var rows = __impPlRows || [];
+                        var box = document.getElementById('imp-pl-result');
+                        var st = document.getElementById('imp-pl-status');
+                        if (!rows.length) { if (box){ box.style.display='none'; box.innerHTML=''; } return; }
+                        var headers = Object.keys(rows[0] || {});
+                        var cols = headers.map(function(h){ return { key:h, raw:h, norm:impPlNorm(h) }; });
+                        function hasAny(n, arr){ for (var i=0;i<arr.length;i++){ if (n.indexOf(arr[i]) !== -1) return true; } return false; }
+                        var qtyCol = impPlFindCol(cols, [function(n){ return /\b(qty|quantity|cantidad|ctd|pcs|pieces|pzas|cajas|cartons|carton|bultos|units|unidades)\b/.test(n); }]);
+                        var lenCol = impPlFindCol(cols, [function(n){ return /\b(length|largo|long|len)\b/.test(n); }]);
+                        var widCol = impPlFindCol(cols, [function(n){ return /\b(width|ancho|wid|breadth)\b/.test(n); }]);
+                        var heiCol = impPlFindCol(cols, [function(n){ return /\b(height|alto|high|hei)\b/.test(n); }]);
+                        var cbmCol = impPlFindCol(cols, [function(n){ return /\b(cbm|m3|metro cubico|metros cubicos|cubic meter)\b/.test(n); }]);
+                        var weightCol = impPlFindCol(cols, [function(n){ return /\b(gross weight|peso bruto|total weight|peso total|weight|peso|kg|kgs|lb|lbs)\b/.test(n) && !/volum/.test(n); }]);
+                        var dimUnitSel = document.getElementById('imp-pl-dim-unit');
+                        var weightUnitSel = document.getElementById('imp-pl-weight-unit');
+                        var airFactorSel = document.getElementById('imp-pl-air-factor');
+                        var dimUnit = (dimUnitSel && dimUnitSel.value !== 'auto') ? dimUnitSel.value : impPlDetectDimUnit(cols);
+                        var weightUnit = (weightUnitSel && weightUnitSel.value !== 'auto') ? weightUnitSel.value : impPlDetectWeightUnit(cols);
+                        var airFactor = parseFloat(airFactorSel && airFactorSel.value) || 166;
+                        var totalQty=0, totalCbm=0, totalGrossKg=0, usedRows=0, skippedRows=0, cbmFromDims=0;
+                        for (var i=0;i<rows.length;i++){
+                            var row = rows[i] || {};
+                            var qty = qtyCol ? impPlNum(row[qtyCol]) : 1;
+                            if (!isFinite(qty) || qty <= 0) qty = 1;
+                            var l = lenCol ? impPlNum(row[lenCol]) : NaN;
+                            var w = widCol ? impPlNum(row[widCol]) : NaN;
+                            var h = heiCol ? impPlNum(row[heiCol]) : NaN;
+                            var cbm = cbmCol ? impPlNum(row[cbmCol]) : NaN;
+                            var wt = weightCol ? impPlNum(row[weightCol]) : NaN;
+
+                            var rowCbm = NaN;
+                            if (isFinite(cbm) && cbm > 0) {
+                                // if column name suggests total cbm, use it; otherwise treat as per package and multiply by qty
+                                var cbmName = cbmCol ? impPlNorm(cbmCol) : '';
+                                var isTotal = /total/.test(cbmName);
+                                rowCbm = isTotal ? cbm : (cbm * qty);
+                            } else if (isFinite(l) && isFinite(w) && isFinite(h) && l>0 && w>0 && h>0) {
+                                var lcm = impPlToCm(l, dimUnit), wcm = impPlToCm(w, dimUnit), hcm = impPlToCm(h, dimUnit);
+                                rowCbm = (lcm*wcm*hcm/1000000) * qty;
+                                cbmFromDims += rowCbm;
+                            }
+
+                            var rowKg = NaN;
+                            if (isFinite(wt) && wt > 0) {
+                                var wtName = weightCol ? impPlNorm(weightCol) : '';
+                                var wtIsTotal = /total|gross/.test(wtName);
+                                rowKg = impPlWeightToKg(wtIsTotal ? wt : (wt * qty), weightUnit);
+                            }
+
+                            var used = false;
+                            if (isFinite(rowCbm) && rowCbm > 0) { totalCbm += rowCbm; used = true; }
+                            if (isFinite(rowKg) && rowKg > 0) { totalGrossKg += rowKg; used = true; }
+                            if (used) { totalQty += qty; usedRows++; } else { skippedRows++; }
+                        }
+                        var totalFt3 = totalCbm * 35.314666721;
+                        var totalIn3 = totalCbm * 61023.744095;
+                        var volLb = airFactor > 0 ? (totalIn3 / airFactor) : 0;
+                        var volKg = volLb * 0.45359237;
+                        var grossLb = totalGrossKg * 2.20462262;
+                        var chargeableLb = Math.max(volLb, grossLb);
+                        var chargeableKg = chargeableLb * 0.45359237;
+                        var basis = chargeableLb > grossLb ? 'Peso volum\u00e9trico' : (grossLb > 0 ? 'Peso real' : 'Peso volum\u00e9trico');
+                        function cont(name, cap){ var pct = cap>0 ? (totalCbm/cap*100):0; var color = pct<=85 ? '#059669' : (pct<=100 ? '#d97706' : '#dc2626'); return '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">'+name+'</div><div style="font-size:18px;font-weight:900;color:'+color+';margin-top:4px;">'+impFmt(pct,1)+'%</div><div style="font-size:10px;color:#64748b;margin-top:2px;">Cap. ref. '+cap+' CBM</div></div>'; }
+                        if (st) st.textContent = 'Archivo procesado: ' + rows.length + ' filas le\u00eddas, ' + usedRows + ' usadas' + (skippedRows ? (', ' + skippedRows + ' omitidas') : '') + '.';
+                        if (box) {
+                            box.style.display = 'block';
+                            box.innerHTML = ''
+                              + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;">'
+                              + '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">Total CBM</div><div style="font-size:20px;font-weight:900;color:#0e7490;margin-top:4px;">'+impFmt(totalCbm,4)+' <span style="font-size:11px;color:#64748b;">m\u00b3</span></div><div style="font-size:10px;color:#64748b;margin-top:3px;">'+impFmt(totalFt3,2)+' ft\u00b3</div></div>'
+                              + '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">Peso volum\u00e9trico a\u00e9reo</div><div style="font-size:20px;font-weight:900;color:#334155;margin-top:4px;">'+impFmt(volLb,2)+' <span style="font-size:11px;color:#64748b;">lb</span></div><div style="font-size:10px;color:#64748b;margin-top:3px;">'+impFmt(volKg,2)+' kg \u00b7 factor '+airFactor+'</div></div>'
+                              + '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">Peso real total</div><div style="font-size:20px;font-weight:900;color:#334155;margin-top:4px;">'+impFmt(grossLb,2)+' <span style="font-size:11px;color:#64748b;">lb</span></div><div style="font-size:10px;color:#64748b;margin-top:3px;">'+impFmt(totalGrossKg,2)+' kg</div></div>'
+                              + '<div style="background:#ecfeff;border:1px solid #a5f3fc;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#0e7490;text-transform:uppercase;letter-spacing:.7px;">Peso cobrable a\u00e9reo</div><div style="font-size:20px;font-weight:900;color:#155e75;margin-top:4px;">'+impFmt(chargeableLb,2)+' <span style="font-size:11px;color:#0e7490;">lb</span></div><div style="font-size:10px;color:#0e7490;margin-top:3px;">'+impFmt(chargeableKg,2)+' kg \u00b7 base: '+basis+'</div></div>'
+                              + '</div>'
+                              + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:10px;">'
+                              + cont("20\u2019 DC",33) + cont("40\u2019 DC",67) + cont("40\u2019 HC",76)
+                              + '</div>'
+                              + '<div style="margin-top:10px;font-size:10px;color:#475569;line-height:1.55;">Columnas detectadas: cantidad='+ (qtyCol||'auto(1)') +', largo='+ (lenCol||'?') +', ancho='+ (widCol||'?') +', alto='+ (heiCol||'?') +', CBM='+ (cbmCol||'?') +', peso='+ (weightCol||'?') +'. Unidades usadas: dimensiones '+dimUnit+', peso '+weightUnit+'. Total piezas/cajas: '+impFmt(totalQty,0)+'.</div>';
+                        }
+                    }
+                    (function(){ try{ calcAirImport(); calcSeaImport(); }catch(e){} })();
+                    </script>
                 </div>
             </div>
             <div class="footer-note">Informe de resultados</div>
@@ -1480,6 +2073,43 @@
                         <div style="font-size:10.5px;font-weight:900;color:#0f172a;margin-bottom:3px;">⚙️ Riesgo de Cuello de Botella Operativo en Diciembre</div>
                         <div style="font-size:10.5px;color:#475569;line-height:1.55;">Pasar de 2,267 pedidos/mes (primer semestre) a 3,452 en noviembre exige un 52% más de capacidad operativa en preparación, facturación en caja y despacho. Si diciembre repite o supera noviembre, la tienda y el almacén operarán al límite de su capacidad instalada.</div>
                     </div>
+                </div>
+
+                <div style="font-size:11px;font-weight:900;color:#0e7490;margin:14px 0 5px;">Posibles escenarios · tres choques de demanda · julio–noviembre 2026</div>
+                <div style="font-size:11px;color:#475569;line-height:1.6;margin-bottom:9px;">El incremento superior al <strong style="color:var(--text-main);">30% entre julio y noviembre</strong> podría explicarse por la convergencia de choques sobre <strong style="color:var(--text-main);">redes, infraestructura física y seguridad electrónica</strong>, más allá de precios y abastecimiento. El inventario disponible habría permitido capturar esa demanda; el motor, de confirmarse, sería externo y estructural. Escenarios a validar, no cifras confirmadas.</div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:9px;">
+                    <div style="background:#f0fdfa;border:1px solid #99f6e4;border-left:3px solid #0e7490;border-radius:10px;padding:10px 12px;">
+                        <div style="font-size:10.5px;font-weight:900;color:#0f766e;margin-bottom:4px;">🤝 Nexusm2: habilitador interno, no motor del repunte</div>
+                        <div style="font-size:10.5px;color:#334155;line-height:1.6;">La puesta en marcha de la relación con <strong style="color:#0f172a;">Nexusm2 como proveedor principal</strong> —el pulmón de abastecimiento— mejoró la disponibilidad y redujo los tiempos de reposición. No originó el repunte, pero permitió capturarlo sin quiebres y sostiene su continuidad.</div>
+                        <div style="font-size:10px;color:#475569;line-height:1.55;margin-top:6px;"><strong style="color:#0f766e;">Efecto:</strong> menos quiebres, mejor cumplimiento y mayor fluidez sin inmovilizar capital.</div>
+                        <div style="font-size:10px;color:#475569;line-height:1.55;margin-top:3px;"><strong style="color:#0f766e;">Medir y validar:</strong> lead time, OTIF, quiebres, rotación y participación de Nexusm2 en compras; cruzar con la fecha de inicio de la relación.</div>
+                    </div>
+                    <div style="background:#fffbeb;border:1px solid #fde68a;border-left:3px solid #b45309;border-radius:10px;padding:10px 12px;">
+                        <div style="font-size:10.5px;font-weight:900;color:#92400e;margin-bottom:4px;">🌍 Motores externos · tres choques simultáneos</div>
+                        <div style="font-size:10px;color:#475569;line-height:1.55;"><strong style="color:#92400e;">24 jun · Doble sismo en La Guaira:</strong> reposición urgente de racks, switches, servidores, fibra/UTP y canaletas; mudanza de pymes del litoral a Caracas (armar red desde cero) y salto de CCTV por seguridad post-desastre.</div>
+                        <div style="font-size:10px;color:#475569;line-height:1.55;margin-top:4px;"><strong style="color:#92400e;">3 ene · Reacomodo sociopolítico:</strong> Presupuestos de inversión represados liberados con 5–6 meses de rezago y acuerdos comerciales; contratistas, misiones técnicas y reconstrucción inyectan liquidez en conectividad y seguridad.</div>
+                        <div style="font-size:10px;color:#475569;line-height:1.55;margin-top:4px;"><strong style="color:#92400e;">Éxodo a Caracas:</strong> servicios deficientes en el interior trasladan operaciones y servidores a la capital; densificación comercial donde Onprotec tiene mayor fuerza de despacho.</div>
+                    </div>
+                </div>
+
+                <div style="font-size:10.5px;font-weight:900;color:#0e7490;margin:11px 0 4px;">Mapa de impacto por línea y sostenibilidad · planificación 2027</div>
+                <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;">
+                    <table style="width:100%;border-collapse:collapse;font-size:9.5px;color:#475569;">
+                        <thead><tr style="background:#f8fafc;color:#94a3b8;font-size:8.5px;font-weight:900;letter-spacing:.6px;">
+                            <th style="text-align:left;padding:6px 8px;">FACTOR</th><th style="text-align:left;padding:6px 8px;">MECANISMO DE DEMANDA</th><th style="text-align:left;padding:6px 8px;">LÍNEAS BENEFICIADAS</th><th style="text-align:left;padding:6px 8px;">NATURALEZA</th>
+                        </tr></thead>
+                        <tbody>
+                            <tr style="border-top:1px solid #eef2f6;"><td style="padding:6px 8px;font-weight:800;color:#0f172a;">Terremoto 24 jun</td><td style="padding:6px 8px;">Reposición de equipos dañados y reubicación desde La Guaira.</td><td style="padding:6px 8px;">Cable UTP, fibra, canaletas, racks, switches, CCTV.</td><td style="padding:6px 8px;">Pico temporal (6–9 meses).</td></tr>
+                            <tr style="border-top:1px solid #eef2f6;"><td style="padding:6px 8px;font-weight:800;color:#0f172a;">Reacomodo 3 ene</td><td style="padding:6px 8px;">Presupuestos de inversión represados y entrada de actores externos.</td><td style="padding:6px 8px;">Servidores, racks, red empresarial, seguridad.</td><td style="padding:6px 8px;">Estructural / creciente.</td></tr>
+                            <tr style="border-top:1px solid #eef2f6;"><td style="padding:6px 8px;font-weight:800;color:#0f172a;">Éxodo a Caracas</td><td style="padding:6px 8px;">Continuidad eléctrica y de internet; nuevas pymes.</td><td style="padding:6px 8px;">Routers, switches, fibra, kits CCTV, control de acceso.</td><td style="padding:6px 8px;">Estructural (base ampliada).</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 11px;margin-top:9px;">
+                    <div style="font-size:10.5px;font-weight:900;color:#0f172a;margin-bottom:3px;">🧭 Lectura para compras 2027</div>
+                    <div style="font-size:10.5px;color:#475569;line-height:1.6;">Prever que la demanda de emergencia por el sismo baje gradualmente, mientras la base estructural por expansión en Caracas y reactivación económica se mantiene por encima de 2025. Inclinar el mix de inventario hacia líneas estructurales y validar con ventas por zona e indicadores de reposición.</div>
                 </div>
             </div>
 
@@ -2439,7 +3069,7 @@
                         <div style="font-weight:900;color:var(--text-main);font-size:13.5px;margin-bottom:10px;">Recomendaciones para Atenci&oacute;n al Cliente</div>
                         <div class="slide4-grid-recomendaciones" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:9px;">
                             <div style="display:flex;gap:9px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#78350f;"><span style="flex:0 0 auto;">&#x1f3c6;</span><span>Mercado Libre cierra noviembre con 737 ops (nuevo m&aacute;ximo del a&ntilde;o): mantener la distribuci&oacute;n documentada entre Valentina y Maybeli y reforzar el registro por asesor, sin reasignar pedidos hist&oacute;ricos excluidos.</span></div>
-                            <div style="display:flex;gap:9px;background:#fef2f2;border:1px solid #fecaca;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#7f1d1d;"><span style="flex:0 0 auto;">&#x1f4c9;</span><span>Consolidar el repunte de Cashea en noviembre (474 ops, +40 vs octubre) y reducir el 37.5% de volumen que a&uacute;n la separa de su pico de marzo (759): lanzar promociones y aprovechar que la brecha cambiaria ya est&aacute; por debajo del 14%.</span></div>
+                            <div style="display:flex;gap:9px;background:#fef2f2;border:1px solid #fecaca;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#7f1d1d;"><span style="flex:0 0 auto;">&#x1f4c9;</span><span>Cashea estuvo estancada en ~434 operaciones entre julio y octubre; en noviembre subi&oacute; a 474 (+40). Es una buena se&ntilde;al, pero a&uacute;n est&aacute; 285 operaciones por debajo del pico de marzo (759), es decir, un 37,5% abajo. Como el diferencial cambiario ya baj&oacute; del 14%, es momento de promocionar para sostener el repunte y recuperar parte de ese volumen.</span></div>
                             <div style="display:flex;gap:9px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#075985;"><span style="flex:0 0 auto;">&#x1f465;</span><span>Formalizar el registro &uacute;nico y la trazabilidad por asesor en Mercado Libre, sin reasignar pedidos hist&oacute;ricos excluidos; mantener separados los pedidos propios atribuidos de Valentina y Maybeli.</span></div>
                             <div style="display:flex;gap:9px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#3730a3;"><span style="flex:0 0 auto;">&#x2696;&#xfe0f;</span><span>Balancear la carga seg&uacute;n el desempe&ntilde;o real: Valentina lidera el acumulado individual (6,227 ops; 52.3% entre analistas) y Mercado Libre (3,543), mientras Maybeli lidera Cashea (2,908); mantener el mix para sostener los 53.4/d&iacute;a.</span></div>
                             <div style="display:flex;gap:9px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;color:#065f46;"><span style="flex:0 0 auto;">&#x1f3af;</span><span>Fijar la meta de diciembre en ~1,150 ops (ritmo sostenido de ~50/d&iacute;a): sostener el volumen de ML y recuperar el ritmo de Cashea de marzo-mayo.</span></div>
@@ -2783,8 +3413,12 @@
                         <div style="width:30px;height:30px;border-radius:9px;background:#e0f2fe;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto;">🚚</div>
                         <div style="min-width:0;">
                             <div style="font-size:11px;font-weight:900;letter-spacing:0.9px;color:var(--text-main);">ANÁLISIS DE PRODUCTIVIDAD · CAMIONETA PANEL</div>
-                            <div style="font-size:9px;font-weight:600;color:var(--text-sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Rene · ENE–NOV 2026 · 223 días hábiles · jornada de 8 h</div>
+                            <div style="font-size:9px;font-weight:600;color:var(--text-sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Rene · ENE–NOV 2026 · 223 días hábiles · jornada de 8 h · estimación con supuestos</div>
                         </div>
+                    </div>
+                    <div style="flex-basis:100%;display:flex;align-items:flex-start;gap:7px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:7px 10px;">
+                        <span style="font-size:12px;line-height:1.2;">⚠️</span>
+                        <div style="font-size:9px;font-weight:600;color:#92400e;line-height:1.5;">Análisis aproximado: incluye elementos subjetivos. Las horas por actividad son <strong style="color:#78350f;">supuestos estimados</strong>, no mediciones directas; usar como orientación para la gestión, no como dato exacto.</div>
                     </div>
 
                 </div>
@@ -2795,7 +3429,7 @@
                             <canvas id="prod-dona" width="150" height="150" style="width:150px; height:150px;"></canvas>
                             <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none;">
                                 <div style="font-size:26px; font-weight:900; color:#0e7490; line-height:1;" id="prod-dona-pct">90.8%</div>
-                                <div style="font-size:8px; color:var(--text-sub); font-weight:900; letter-spacing:1.1px; margin-top:3px;">OCUPADO</div>
+                                <div style="font-size:8px; color:var(--text-sub); font-weight:900; letter-spacing:1.1px; margin-top:3px;">OCUPADO · EST.</div>
                             </div>
                         </div>
                         <div style="font-size:8.5px; font-weight:700; color:var(--text-sub); text-align:center; margin-top:5px;">
@@ -2807,14 +3441,14 @@
                     <div style="display:flex; flex-direction:column; gap:9px; min-width:0;">
                         <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px;">
                             <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px 9px;"><div style="font-size:8px;font-weight:900;letter-spacing:0.8px;color:#94a3b8;">OPS ANALIZADAS</div><div style="font-size:19px;font-weight:900;color:#0e7490;line-height:1.15;margin-top:2px;"><span id="prod-total-ops">1,148</span></div><div style="font-size:8.5px;font-weight:600;color:var(--text-sub);margin-top:1px;">8 actividades · 223 días</div></div>
-                            <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px 9px;"><div style="font-size:8px;font-weight:900;letter-spacing:0.8px;color:#94a3b8;">PROMEDIO DIARIO</div><div style="font-size:19px;font-weight:900;color:#b45309;line-height:1.15;margin-top:2px;"><span id="prod-promedio">7.26h</span></div><div style="font-size:8.5px;font-weight:600;color:var(--text-sub);margin-top:1px;">horas / día · jornada 8 h</div></div>
-                            <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px 9px;"><div style="font-size:8px;font-weight:900;letter-spacing:0.8px;color:#94a3b8;">TIEMPO LIBRE</div><div style="font-size:19px;font-weight:900;color:#047857;line-height:1.15;margin-top:2px;"><span id="prod-libre">0.74h</span></div><div style="font-size:8.5px;font-weight:600;color:var(--text-sub);margin-top:1px;">horas / día disponibles</div></div>
+                            <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px 9px;"><div style="font-size:8px;font-weight:900;letter-spacing:0.8px;color:#94a3b8;">PROMEDIO DIARIO EST.</div><div style="font-size:19px;font-weight:900;color:#b45309;line-height:1.15;margin-top:2px;"><span id="prod-promedio">≈7 h</span></div><div style="font-size:8.5px;font-weight:600;color:var(--text-sub);margin-top:1px;">horas / día · jornada 8 h · redondeo a la hora</div></div>
+                            <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px 9px;"><div style="font-size:8px;font-weight:900;letter-spacing:0.8px;color:#94a3b8;">TIEMPO LIBRE EST.</div><div style="font-size:19px;font-weight:900;color:#047857;line-height:1.15;margin-top:2px;"><span id="prod-libre">≈1 h</span></div><div id="prod-libre-detail" style="font-size:8.5px;font-weight:600;color:var(--text-sub);margin-top:1px;">horas / día disponibles · redondeo a la hora</div></div>
                         </div>
                         <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:9px 12px 10px; flex:1;">
                             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:7px; border-bottom:1px solid #eef2f6;">
                                 <div style="min-width:0;">
                                     <div style="font-size:9px; font-weight:900; letter-spacing:0.9px; color:var(--text-main);">COMPOSICIÓN DEL TIEMPO OCUPADO POR ACTIVIDAD</div>
-                                    <div style="font-size:8.5px; font-weight:600; color:var(--text-sub); margin-top:1px;">Horas = operaciones × duración estándar de cada actividad</div>
+                                    <div style="font-size:8.5px; font-weight:600; color:var(--text-sub); margin-top:1px;">Horas estimadas = operaciones × duración estándar asumida por actividad</div>
                                 </div>
                                 <span style="display:inline-flex;align-items:baseline;gap:5px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:3px 9px;font-size:8px;font-weight:900;letter-spacing:0.5px;color:var(--text-sub);white-space:nowrap;">TOTAL <strong id="prod-total-h" style="font-size:10.5px;font-weight:900;color:#0e7490;">1,618.0h</strong></span>
                             </div>
@@ -2838,8 +3472,12 @@
                         <div style="width:30px;height:30px;border-radius:9px;background:#fce7f3;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto;">🛵</div>
                         <div style="min-width:0;">
                             <div style="font-size:11px;font-weight:900;letter-spacing:0.9px;color:var(--text-main);">ANÁLISIS DE PRODUCTIVIDAD · MOTO</div>
-                            <div style="font-size:9px;font-weight:600;color:var(--text-sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Juan Márquez · ENE–NOV 2026 · 223 días hábiles · jornada de 8 h</div>
+                            <div style="font-size:9px;font-weight:600;color:var(--text-sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Juan Márquez · ENE–NOV 2026 · 223 días hábiles · jornada de 8 h · estimación con supuestos</div>
                         </div>
+                    </div>
+                    <div style="flex-basis:100%;display:flex;align-items:flex-start;gap:7px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:7px 10px;">
+                        <span style="font-size:12px;line-height:1.2;">⚠️</span>
+                        <div style="font-size:9px;font-weight:600;color:#92400e;line-height:1.5;">Análisis aproximado: incluye elementos subjetivos. Las horas por actividad son <strong style="color:#78350f;">supuestos estimados</strong>, no mediciones directas; usar como orientación para la gestión, no como dato exacto.</div>
                     </div>
 
                 </div>
@@ -2850,7 +3488,7 @@
                             <canvas id="prod-moto-dona" width="150" height="150" style="width:150px; height:150px;"></canvas>
                             <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none;">
                                 <div style="font-size:26px; font-weight:900; color:#be185d; line-height:1;" id="prod-moto-dona-pct">56.0%</div>
-                                <div style="font-size:8px; color:var(--text-sub); font-weight:900; letter-spacing:1.1px; margin-top:3px;">OCUPADO</div>
+                                <div style="font-size:8px; color:var(--text-sub); font-weight:900; letter-spacing:1.1px; margin-top:3px;">OCUPADO · EST.</div>
                             </div>
                         </div>
                         <div style="font-size:8.5px; font-weight:700; color:var(--text-sub); text-align:center; margin-top:5px;">
@@ -2862,14 +3500,14 @@
                     <div style="display:flex; flex-direction:column; gap:9px; min-width:0;">
                         <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px;">
                             <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px 9px;"><div style="font-size:8px;font-weight:900;letter-spacing:0.8px;color:#94a3b8;">OPS ANALIZADAS</div><div style="font-size:19px;font-weight:900;color:#be185d;line-height:1.15;margin-top:2px;"><span id="prod-moto-total-ops">873</span></div><div style="font-size:8.5px;font-weight:600;color:var(--text-sub);margin-top:1px;">8 actividades · 223 días</div></div>
-                            <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px 9px;"><div style="font-size:8px;font-weight:900;letter-spacing:0.8px;color:#94a3b8;">PROMEDIO DIARIO</div><div style="font-size:19px;font-weight:900;color:#b45309;line-height:1.15;margin-top:2px;"><span id="prod-moto-promedio">4.48h</span></div><div style="font-size:8.5px;font-weight:600;color:var(--text-sub);margin-top:1px;">horas / día · incluye gasolina</div></div>
-                            <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px 9px;"><div style="font-size:8px;font-weight:900;letter-spacing:0.8px;color:#94a3b8;">TIEMPO LIBRE</div><div style="font-size:19px;font-weight:900;color:#047857;line-height:1.15;margin-top:2px;"><span id="prod-moto-libre">3.52h</span></div><div style="font-size:8.5px;font-weight:600;color:var(--text-sub);margin-top:1px;">horas / día disponibles</div></div>
+                            <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px 9px;"><div style="font-size:8px;font-weight:900;letter-spacing:0.8px;color:#94a3b8;">PROMEDIO DIARIO EST.</div><div style="font-size:19px;font-weight:900;color:#b45309;line-height:1.15;margin-top:2px;"><span id="prod-moto-promedio">≈4 h</span></div><div style="font-size:8.5px;font-weight:600;color:var(--text-sub);margin-top:1px;">horas / día · incluye gasolina · redondeo a la hora</div></div>
+                            <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px 9px;"><div style="font-size:8px;font-weight:900;letter-spacing:0.8px;color:#94a3b8;">TIEMPO LIBRE EST.</div><div style="font-size:19px;font-weight:900;color:#047857;line-height:1.15;margin-top:2px;"><span id="prod-moto-libre">≈4 h</span></div><div id="prod-moto-libre-detail" style="font-size:8.5px;font-weight:600;color:var(--text-sub);margin-top:1px;">horas / día disponibles · redondeo a la hora</div></div>
                         </div>
                         <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:9px 12px 10px; flex:1;">
                             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:7px; border-bottom:1px solid #eef2f6;">
                                 <div style="min-width:0;">
                                     <div style="font-size:9px; font-weight:900; letter-spacing:0.9px; color:var(--text-main);">COMPOSICIÓN DEL TIEMPO OCUPADO POR ACTIVIDAD</div>
-                                    <div style="font-size:8.5px; font-weight:600; color:var(--text-sub); margin-top:1px;">Horas = operaciones × duración estándar de cada actividad</div>
+                                    <div style="font-size:8.5px; font-weight:600; color:var(--text-sub); margin-top:1px;">Horas estimadas = operaciones × duración estándar asumida por actividad</div>
                                 </div>
                                 <span style="display:inline-flex;align-items:baseline;gap:5px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:3px 9px;font-size:8px;font-weight:900;letter-spacing:0.5px;color:var(--text-sub);white-space:nowrap;">TOTAL <strong id="prod-moto-total-h" style="font-size:10.5px;font-weight:900;color:#be185d;">999.9h</strong></span>
                             </div>
@@ -2888,7 +3526,7 @@
             </div>
         </div>
 
-        <div class="footer-note">Resultado de operaciones del transporte y analisis de rendimiento de cada unidad segun sus actividades.</div>
+        <div class="footer-note">Resultado de operaciones del transporte y análisis de rendimiento aproximado de cada unidad según sus actividades. Las horas por actividad se estiman con supuestos; no son mediciones directas.</div>
         </div>
 
     </div>
@@ -3694,6 +4332,7 @@
         // --- participacion por unidad dentro del total de la flota ---
         const tTotal = rTotal + jTotal;
         const setTxt = (id, v) => { if (e(id)) e(id).textContent = v; };
+        const fmtHora = h => '≈' + Math.round(Number(h || 0)) + ' h';
         const setW = (id, p) => { if (e(id)) e(id).style.width = Math.max(0, Math.min(100, p)) + '%'; };
         const rPct = tTotal > 0 ? Math.round(rTotal / tTotal * 1000) / 10 : 0;
         const jPct = tTotal > 0 ? Math.round(jTotal / tTotal * 1000) / 10 : 0;
@@ -3730,8 +4369,8 @@
         const prod = d.productividad || {};
         if (prod.total_ops) {
             setTxt('prod-total-ops', nf(prod.total_ops));
-            setTxt('prod-promedio', prod.promedio_diario_h + 'h');
-            setTxt('prod-libre', prod.tiempo_libre_diario_h + 'h');
+            setTxt('prod-promedio', fmtHora(prod.promedio_diario_h));
+            setTxt('prod-libre', fmtHora(prod.tiempo_libre_diario_h));
             setTxt('prod-pct', prod.pct_ocupado + '%');
             setTxt('prod-libre-pct', (100 - prod.pct_ocupado).toFixed(1) + '%');
             setTxt('prod-dona-pct', prod.pct_ocupado + '%');
@@ -3754,8 +4393,8 @@
         if (prodMoto.total_ops) {
             const e2 = id => document.getElementById(id);
             setTxt('prod-moto-total-ops', nf(prodMoto.total_ops));
-            setTxt('prod-moto-promedio', prodMoto.promedio_diario_h + 'h');
-            setTxt('prod-moto-libre', prodMoto.tiempo_libre_diario_h + 'h');
+            setTxt('prod-moto-promedio', fmtHora(prodMoto.promedio_diario_h));
+            setTxt('prod-moto-libre', fmtHora(prodMoto.tiempo_libre_diario_h));
             setTxt('prod-moto-pct', prodMoto.pct_ocupado + '%');
             setTxt('prod-moto-libre-pct', (100 - prodMoto.pct_ocupado).toFixed(1) + '%');
             setTxt('prod-moto-dona-pct', prodMoto.pct_ocupado + '%');
