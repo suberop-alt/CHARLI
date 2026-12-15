@@ -620,6 +620,7 @@
                 <button class="sub-tab-btn active" onclick="mostrarSubTab(2, 'compras')">Compras e Inversión</button>
                 <button class="sub-tab-btn" onclick="mostrarSubTab(2, 'solicitudes')">Canal de Solicitudes y Efectividad</button>
                 <button class="sub-tab-btn" onclick="mostrarSubTab(2, 'importaciones')">Importaciones</button>
+                <button class="sub-tab-btn" onclick="mostrarSubTab(2, 'gastos')">Gastos Insumos y Operaci&oacute;n</button>
             </div>
             <div id="sub-panel-2-compras" class="sub-panel active">
                 <div id="tts-compras" style="background:linear-gradient(135deg,#0f766e 0%,#0e7490 100%);border-radius:14px;padding:14px 16px;margin-top:16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(13,148,136,.18);">
@@ -1393,7 +1394,7 @@
                             var arr = parseLine(lines[r]);
                             if (arr.every(function(x){ return String(x||'').trim()===''; })) continue;
                             var obj = {};
-                            for (var c=0;c<headers.length;c++){ obj[headers[c] || ('col_'+(c+1))] = arr[c] !== undefined &middot; arr[c] : ''; }
+                            for (var c=0;c<headers.length;c++){ obj[headers[c] || ('col_'+(c+1))] = arr[c] !== undefined ? arr[c] : ''; }
                             rows.push(obj);
                         }
                         return { headers: headers, rows: rows };
@@ -1419,7 +1420,7 @@
                             var arr = matrix[r] || [];
                             if (arr.every(function(x){ return String(x||'').trim()===''; })) continue;
                             var obj = {};
-                            for (var c=0;c<headers.length;c++){ obj[headers[c]] = arr[c] !== undefined &middot; arr[c] : ''; }
+                            for (var c=0;c<headers.length;c++){ obj[headers[c]] = arr[c] !== undefined ? arr[c] : ''; }
                             rows.push(obj);
                         }
                         return { headers: headers, rows: rows };
@@ -1456,8 +1457,8 @@
                                 'Largo': dim[1],
                                 'Ancho': dim[2],
                                 'Alto': dim[3],
-                                'Peso': wMatch &middot; wMatch[1] : '',
-                                'CBM': cbmMatch &middot; cbmMatch[1] : '',
+                                'Peso': wMatch ? wMatch[1] : '',
+                                'CBM': cbmMatch ? cbmMatch[1] : '',
                                 'Fuente': line
                             });
                         }
@@ -1516,9 +1517,9 @@
                             var buf = await file.arrayBuffer();
                             var wb = XLSX.read(buf, { type:'array' });
                             var sheetName = wb.SheetNames && wb.SheetNames[0];
-                            var ws = sheetName &middot; wb.Sheets[sheetName] : null;
-                            var rows = ws &middot; XLSX.utils.sheet_to_json(ws, { defval:'' }) : [];
-                            var headers = rows.length &middot; Object.keys(rows[0]) : [];
+                            var ws = sheetName ? wb.Sheets[sheetName] : null;
+                            var rows = ws ? XLSX.utils.sheet_to_json(ws, { defval:'' }) : [];
+                            var headers = rows.length ? Object.keys(rows[0]) : [];
                             return { headers: headers, rows: rows };
                         }
                         if (name.endsWith('.pdf')) {
@@ -1550,7 +1551,7 @@
                             processImportPackingList();
                         } catch (err) {
                             console.error(err);
-                            if (st) st.textContent = 'No se pudo leer el archivo. Usa PDF digital, CSV/TSV o Excel v?lido. Si es PDF escaneado/Excel, puede requerir conexi?n. ' + ((err && err.message) &middot; err.message : '');
+                            if (st) st.textContent = 'No se pudo leer el archivo. Usa PDF digital, CSV/TSV o Excel v?lido. Si es PDF escaneado/Excel, puede requerir conexi?n. ' + ((err && err.message) ? err.message : '');
                             var box1=document.getElementById('imp-pl-result'); if(box1){ box1.style.display='none'; box1.innerHTML=''; }
                         }
                     }
@@ -1578,20 +1579,20 @@
                         var totalQty=0, totalCbm=0, totalGrossKg=0, usedRows=0, skippedRows=0, cbmFromDims=0;
                         for (var i=0;i<rows.length;i++){
                             var row = rows[i] || {};
-                            var qty = qtyCol &middot; impPlNum(row[qtyCol]) : 1;
+                            var qty = qtyCol ? impPlNum(row[qtyCol]) : 1;
                             if (!isFinite(qty) || qty <= 0) qty = 1;
-                            var l = lenCol &middot; impPlNum(row[lenCol]) : NaN;
-                            var w = widCol &middot; impPlNum(row[widCol]) : NaN;
-                            var h = heiCol &middot; impPlNum(row[heiCol]) : NaN;
-                            var cbm = cbmCol &middot; impPlNum(row[cbmCol]) : NaN;
-                            var wt = weightCol &middot; impPlNum(row[weightCol]) : NaN;
+                            var l = lenCol ? impPlNum(row[lenCol]) : NaN;
+                            var w = widCol ? impPlNum(row[widCol]) : NaN;
+                            var h = heiCol ? impPlNum(row[heiCol]) : NaN;
+                            var cbm = cbmCol ? impPlNum(row[cbmCol]) : NaN;
+                            var wt = weightCol ? impPlNum(row[weightCol]) : NaN;
 
                             var rowCbm = NaN;
                             if (isFinite(cbm) && cbm > 0) {
                                 // if column name suggests total cbm, use it; otherwise treat as per package and multiply by qty
-                                var cbmName = cbmCol &middot; impPlNorm(cbmCol) : '';
+                                var cbmName = cbmCol ? impPlNorm(cbmCol) : '';
                                 var isTotal = /total/.test(cbmName);
-                                rowCbm = isTotal &middot; cbm : (cbm * qty);
+                                rowCbm = isTotal ? cbm : (cbm * qty);
                             } else if (isFinite(l) && isFinite(w) && isFinite(h) && l>0 && w>0 && h>0) {
                                 var lcm = impPlToCm(l, dimUnit), wcm = impPlToCm(w, dimUnit), hcm = impPlToCm(h, dimUnit);
                                 rowCbm = (lcm*wcm*hcm/1000000) * qty;
@@ -1600,9 +1601,9 @@
 
                             var rowKg = NaN;
                             if (isFinite(wt) && wt > 0) {
-                                var wtName = weightCol &middot; impPlNorm(weightCol) : '';
+                                var wtName = weightCol ? impPlNorm(weightCol) : '';
                                 var wtIsTotal = /total|gross/.test(wtName);
-                                rowKg = impPlWeightToKg(wtIsTotal &middot; wt : (wt * qty), weightUnit);
+                                rowKg = impPlWeightToKg(wtIsTotal ? wt : (wt * qty), weightUnit);
                             }
 
                             var used = false;
@@ -1612,14 +1613,14 @@
                         }
                         var totalFt3 = totalCbm * 35.314666721;
                         var totalIn3 = totalCbm * 61023.744095;
-                        var volLb = airFactor > 0 &middot; (totalIn3 / airFactor) : 0;
+                        var volLb = airFactor > 0 ? (totalIn3 / airFactor) : 0;
                         var volKg = volLb * 0.45359237;
                         var grossLb = totalGrossKg * 2.20462262;
                         var chargeableLb = Math.max(volLb, grossLb);
                         var chargeableKg = chargeableLb * 0.45359237;
-                        var basis = chargeableLb > grossLb &middot; 'Peso volum\u00e9trico' : (grossLb > 0 &middot; 'Peso real' : 'Peso volum\u00e9trico');
-                        function cont(name, cap){ var pct = cap>0 &middot; (totalCbm/cap*100):0; var color = pct<=85 ? '#059669' : (pct<=100 ? '#d97706' : '#dc2626'); return '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">'+name+'</div><div style="font-size:18px;font-weight:900;color:'+color+';margin-top:4px;">'+impFmt(pct,1)+'%</div><div style="font-size:10px;color:#64748b;margin-top:2px;">Cap. ref. '+cap+' CBM</div></div>'; }
-                        if (st) st.textContent = 'Archivo procesado: ' + rows.length + ' filas le\u00eddas, ' + usedRows + ' usadas' + (skippedRows &middot; (', ' + skippedRows + ' omitidas') : '') + '.';
+                        var basis = chargeableLb > grossLb ? 'Peso volum\u00e9trico' : (grossLb > 0 ? 'Peso real' : 'Peso volum\u00e9trico');
+                        function cont(name, cap){ var pct = cap>0 ? (totalCbm/cap*100):0; var color = pct<=85 ? '#059669' : (pct<=100 ? '#d97706' : '#dc2626'); return '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;"><div style="font-size:9px;font-weight:900;color:#64748b;text-transform:uppercase;letter-spacing:.7px;">'+name+'</div><div style="font-size:18px;font-weight:900;color:'+color+';margin-top:4px;">'+impFmt(pct,1)+'%</div><div style="font-size:10px;color:#64748b;margin-top:2px;">Cap. ref. '+cap+' CBM</div></div>'; }
+                        if (st) st.textContent = 'Archivo procesado: ' + rows.length + ' filas le\u00eddas, ' + usedRows + ' usadas' + (skippedRows ? (', ' + skippedRows + ' omitidas') : '') + '.';
                         if (box) {
                             box.style.display = 'block';
                             box.innerHTML = ''
@@ -1637,6 +1638,147 @@
                     }
                     (function(){ try{ calcAirImport(); calcSeaImport(); }catch(e){} })();
                     </script>
+                </div>
+            </div>
+            <div id="sub-panel-2-gastos" class="sub-panel">
+                <div style="margin-top:20px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px;">
+                    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+                        <div>
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+                                <div style="font-size:14px; font-weight:800; color:#0f172a;">&#128230; Gastos de Insumos, Operaci&oacute;n e Infraestructura</div>
+                                <span style="background:#ecfeff; border:1px solid #a5f3fc; color:#0e7490; border-radius:999px; padding:3px 10px; font-size:9.5px; font-weight:800; letter-spacing:.3px;">BASE AUDITADA &middot; 2025 vs 2026</span>
+                            </div>
+                            <div style="font-size:11px; color:var(--text-sub); line-height:1.6; max-width:980px;">Comparativo de compras de insumos, gastos operacionales y de infraestructura. Cifras sobre <strong>base auditada</strong> tras corregir desviaciones de conversi&oacute;n en los archivos de control.</div>
+                        </div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:10px 14px; min-width:220px; box-shadow:0 1px 2px rgba(15,23,42,.04);">
+                            <div style="font-size:9px; font-weight:900; color:#64748b; text-transform:uppercase; letter-spacing:.8px;">Variaci&oacute;n total auditada</div>
+                            <div style="font-size:24px; font-weight:900; color:#047857; margin-top:2px;">-30.7%</div>
+                            <div style="font-size:10px; color:#64748b; margin-top:2px;">$37,887 (2025) &rarr; $26,270 (2026) &middot; <strong style="color:#047857;">-$11,617</strong></div>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; margin-bottom:16px;">
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; box-shadow:0 1px 2px rgba(15,23,42,.04);">
+                            <div style="font-size:9px; font-weight:900; color:#64748b; text-transform:uppercase; letter-spacing:.8px;">1. Compras de insumos recurrentes</div>
+                            <div style="display:flex; align-items:baseline; gap:8px; margin-top:6px;"><span style="font-size:22px; font-weight:900; color:#0f172a;">$15,158</span><span style="font-size:11px; color:#64748b;">en 2026</span></div>
+                            <div style="font-size:11px; color:#475569; margin-top:4px;">2025: $14,607 <span style="color:#b45309; font-weight:800;">(38.6% &rarr; 57.7%)</span></div>
+                            <div style="margin-top:8px;"><span style="display:inline-block; background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; border-radius:999px; padding:3px 10px; font-size:10px; font-weight:800;">&#9650; +$551 (+3.8%)</span></div>
+                            <div style="margin-top:8px; font-size:10px; color:#64748b; line-height:1.5;">Mayor peso relativo en 2026: consumibles de operaci&oacute;n diaria.</div>
+                        </div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; box-shadow:0 1px 2px rgba(15,23,42,.04);">
+                            <div style="font-size:9px; font-weight:900; color:#64748b; text-transform:uppercase; letter-spacing:.8px;">2. Infraestructura, remodelaci&oacute;n y mobiliario</div>
+                            <div style="display:flex; align-items:baseline; gap:8px; margin-top:6px;"><span style="font-size:22px; font-weight:900; color:#0f172a;">$5,416</span><span style="font-size:11px; color:#64748b;">en 2026</span></div>
+                            <div style="font-size:11px; color:#475569; margin-top:4px;">2025: $15,834 <span style="color:#047857; font-weight:800;">(41.8% &rarr; 20.6%)</span></div>
+                            <div style="margin-top:8px;"><span style="display:inline-block; background:#ecfdf5; color:#047857; border:1px solid #bbf7d0; border-radius:999px; padding:3px 10px; font-size:10px; font-weight:800;">&#9660; -$10,418 (-65.8%)</span></div>
+                            <div style="margin-top:8px; font-size:10px; color:#64748b; line-height:1.5;">Principal fuente de ahorro: menor inversi&oacute;n f&iacute;sica vs. 2025.</div>
+                        </div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; box-shadow:0 1px 2px rgba(15,23,42,.04);">
+                            <div style="font-size:9px; font-weight:900; color:#64748b; text-transform:uppercase; letter-spacing:.8px;">3. Gastos operacionales, flota y otros</div>
+                            <div style="display:flex; align-items:baseline; gap:8px; margin-top:6px;"><span style="font-size:22px; font-weight:900; color:#0f172a;">$5,696</span><span style="font-size:11px; color:#64748b;">en 2026</span></div>
+                            <div style="font-size:11px; color:#475569; margin-top:4px;">2025: $7,446 <span style="color:#047857; font-weight:800;">(19.7% &rarr; 21.7%)</span></div>
+                            <div style="margin-top:8px;"><span style="display:inline-block; background:#ecfdf5; color:#047857; border:1px solid #bbf7d0; border-radius:999px; padding:3px 10px; font-size:10px; font-weight:800;">&#9660; -$1,750 (-23.5%)</span></div>
+                            <div style="margin-top:8px; font-size:10px; color:#64748b; line-height:1.5;">Baja en dotaci&oacute;n y flota; mantiene peso estable en la mezcla.</div>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:14px; margin-bottom:16px;">
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; box-shadow:0 1px 2px rgba(15,23,42,.04);">
+                            <div class="kpi-sub" style="margin-bottom:10px;">Comparativo por macro-bloque (base auditada)</div>
+                            <div style="overflow-x:auto;">
+                                <table style="width:100%; border-collapse:collapse; font-size:12px; min-width:520px;">
+                                    <thead>
+                                        <tr style="background:#f8fafc; color:#64748b;">
+                                            <th style="text-align:left; padding:9px 10px; font-weight:800; border-bottom:1px solid #e2e8f0;">Macro-bloque de gasto</th>
+                                            <th style="text-align:right; padding:9px 10px; font-weight:800; border-bottom:1px solid #e2e8f0;">2025 ($)</th>
+                                            <th style="text-align:center; padding:9px 10px; font-weight:800; border-bottom:1px solid #e2e8f0;">% 2025</th>
+                                            <th style="text-align:right; padding:9px 10px; font-weight:800; border-bottom:1px solid #e2e8f0;">2026 ($)</th>
+                                            <th style="text-align:center; padding:9px 10px; font-weight:800; border-bottom:1px solid #e2e8f0;">% 2026</th>
+                                            <th style="text-align:right; padding:9px 10px; font-weight:800; border-bottom:1px solid #e2e8f0;">Variaci&oacute;n</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; color:#334155;">Compras de insumos recurrentes</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:right; color:#475569;">$14,607</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:center; color:#64748b;">38.6%</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:right; font-weight:800; color:#0f172a;">$15,158</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:center; color:#64748b;">57.7%</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:right;"><span style="color:#c2410c; font-weight:800;">+$551</span> <span style="font-size:10px; color:#c2410c;">(+3.8%)</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; color:#334155;">Infraestructura, remodelaci&oacute;n y mobiliario</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:right; color:#475569;">$15,834</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:center; color:#64748b;">41.8%</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:right; font-weight:800; color:#0f172a;">$5,416</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:center; color:#64748b;">20.6%</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:right;"><span style="color:#047857; font-weight:800;">-$10,418</span> <span style="font-size:10px; color:#047857;">(-65.8%)</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; color:#334155;">Gastos operacionales, flota y otros</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:right; color:#475569;">$7,446</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:center; color:#64748b;">19.7%</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:right; font-weight:800; color:#0f172a;">$5,696</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:center; color:#64748b;">21.7%</td>
+                                            <td style="padding:9px 10px; border-bottom:1px solid #f1f5f9; text-align:right;"><span style="color:#047857; font-weight:800;">-$1,750</span> <span style="font-size:10px; color:#047857;">(-23.5%)</span></td>
+                                        </tr>
+                                        <tr style="background:#f8fafc; font-weight:800;">
+                                            <td style="padding:10px 10px; color:#0f172a;">TOTAL AUDITADO</td>
+                                            <td style="padding:10px 10px; text-align:right; color:#0f172a;">$37,887</td>
+                                            <td style="padding:10px 10px; text-align:center; color:#64748b;">100.0%</td>
+                                            <td style="padding:10px 10px; text-align:right; color:#0f172a;">$26,270</td>
+                                            <td style="padding:10px 10px; text-align:center; color:#64748b;">100.0%</td>
+                                            <td style="padding:10px 10px; text-align:right; color:#047857;">-$11,617 <span style="font-size:10px;">(-30.7%)</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; box-shadow:0 1px 2px rgba(15,23,42,.04);">
+                            <div class="kpi-sub" style="margin-bottom:10px;">&iquest;D&oacute;nde se focaliza el gasto en 2026?</div>
+                            <div style="display:flex; flex-direction:column; gap:10px;">
+                                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:11px 12px;">
+                                    <div style="font-size:11px; font-weight:800; color:#0f766e; margin-bottom:4px;">Giro: de inversi&oacute;n f&iacute;sica a operaci&oacute;n diaria</div>
+                                    <div style="font-size:11px; color:#475569; line-height:1.6;">En 2025 el gasto estuvo impulsado por remodelaciones y mobiliario (<strong>41.8%</strong> del total). En 2026, el <strong>50.8%</strong> del presupuesto se concentr&oacute; en solo tres rubros recurrentes: <strong>Embalaje y Despacho</strong> ($5,306 &middot; 20.2%), <strong>Caf&eacute;, Agua y Refrigerios</strong> ($4,224.50 &middot; 16.1%) e <strong>Insumos de Limpieza</strong> ($3,823.41 &middot; 14.6%).</div>
+                                </div>
+                                <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; padding:11px 12px;">
+                                    <div style="font-size:11px; font-weight:800; color:#c2410c; margin-bottom:4px;">Presi&oacute;n de costos en consumibles</div>
+                                    <div style="font-size:11px; color:#475569; line-height:1.6;">Mientras infraestructura (<strong style="color:#047857;">-65.8%</strong>), dotaci&oacute;n (<strong style="color:#047857;">-51.2%</strong>) y flota (<strong style="color:#047857;">-42.1%</strong>) disminuyeron, <strong>Limpieza creci&oacute; +34.3%</strong> (+$976.76) y <strong>Caf&eacute;/Agua/Refrigerios subi&oacute; +57.8%</strong> (+$1,546.92), este &uacute;ltimo influido tambi&eacute;n por la operaci&oacute;n de la Sala de Capacitaci&oacute;n.</div>
+                                </div>
+                                <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:11px 12px;">
+                                    <div style="font-size:11px; font-weight:800; color:#1d4ed8; margin-bottom:4px;">Alta concentraci&oacute;n de proveedores (43.7%)</div>
+                                    <div style="font-size:11px; color:#475569; line-height:1.6;">Solo tres proveedores concentran <strong>$11,472.82</strong> de todo el gasto ejecutado en 2026: <strong>Inversiones Maxilopes</strong> ($4,592.17), <strong>Inversiones Tormes</strong> ($3,840.45) y <strong>Pl&aacute;sticos Caribe A&amp;M</strong> ($3,040.20).</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:14px 16px; box-shadow:0 1px 2px rgba(15,23,42,.04);">
+                        <div class="kpi-sub" style="margin-bottom:10px;">Foco 2026: rubros que concentran el mayor peso</div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:10px;">
+                            <div style="border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; background:#f8fafc;">
+                                <div style="display:flex; justify-content:space-between; gap:8px;"><span style="font-size:11px; font-weight:800; color:#334155;">Embalaje y Despacho</span><span style="font-size:11px; font-weight:900; color:#0f766e;">20.2%</span></div>
+                                <div style="font-size:16px; font-weight:900; color:#0f172a; margin-top:4px;">$5,306</div>
+                                <div style="margin-top:6px; background:#e2e8f0; border-radius:999px; height:7px; overflow:hidden;"><div style="width:20.2%; height:100%; background:#0f766e; border-radius:999px;"></div></div>
+                            </div>
+                            <div style="border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; background:#f8fafc;">
+                                <div style="display:flex; justify-content:space-between; gap:8px;"><span style="font-size:11px; font-weight:800; color:#334155;">Caf&eacute;, Agua y Refrigerios</span><span style="font-size:11px; font-weight:900; color:#0891b2;">16.1%</span></div>
+                                <div style="font-size:16px; font-weight:900; color:#0f172a; margin-top:4px;">$4,224.50</div>
+                                <div style="font-size:10px; color:#c2410c; margin-top:2px;">&#9650; +57.8% (+$1,546.92) vs 2025</div>
+                                <div style="margin-top:6px; background:#e2e8f0; border-radius:999px; height:7px; overflow:hidden;"><div style="width:16.1%; height:100%; background:#0891b2; border-radius:999px;"></div></div>
+                            </div>
+                            <div style="border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; background:#f8fafc;">
+                                <div style="display:flex; justify-content:space-between; gap:8px;"><span style="font-size:11px; font-weight:800; color:#334155;">Insumos de Limpieza</span><span style="font-size:11px; font-weight:900; color:#6366f1;">14.6%</span></div>
+                                <div style="font-size:16px; font-weight:900; color:#0f172a; margin-top:4px;">$3,823.41</div>
+                                <div style="font-size:10px; color:#c2410c; margin-top:2px;">&#9650; +34.3% (+$976.76) vs 2025</div>
+                                <div style="margin-top:6px; background:#e2e8f0; border-radius:999px; height:7px; overflow:hidden;"><div style="width:14.6%; height:100%; background:#6366f1; border-radius:999px;"></div></div>
+                            </div>
+                            <div style="border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; background:#fff;">
+                                <div style="font-size:10px; font-weight:900; color:#64748b; text-transform:uppercase; letter-spacing:.7px;">Lectura r&aacute;pida</div>
+                                <div style="font-size:11px; color:#475569; line-height:1.6; margin-top:6px;">Estos 3 rubros explican el <strong>50.8%</strong> del gasto 2026. El ahorro total viene principalmente de <strong>infraestructura/remodelaci&oacute;n</strong> (-65.8%), no de los consumibles operativos.</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="footer-note">Informe de resultados</div>
@@ -3608,10 +3750,10 @@
             var detalle = card.querySelector('.compras-ventana-detalle');
             if (!detalle) return;
             var abierto = head.getAttribute('aria-expanded') === 'true';
-            head.setAttribute('aria-expanded', abierto &middot; 'false' : 'true');
+            head.setAttribute('aria-expanded', abierto ? 'false' : 'true');
             detalle.hidden = abierto;
             var hint = head.querySelector('.compras-ventana-hint');
-            if (hint) hint.textContent = abierto &middot; '▸ Clic para ver el avance' : '▾ Clic para ocultar el detalle';
+            if (hint) hint.textContent = abierto ? '? Clic para ver el avance' : '? Clic para ocultar el detalle';
         }
     </script>
 
@@ -3670,11 +3812,11 @@
             }
         });
         if (d.mejor_comprador && e('compras-lider-nombre')) e('compras-lider-nombre').textContent = '🥇 ' + d.mejor_comprador.nombre;
-        if (d.mejor_comprador && e('odoo-jonathan-ops')) e('odoo-jonathan-ops').textContent = nf((d.odoo && d.odoo.jonathan_suniaga && d.odoo.jonathan_suniaga.total_ord != null) &middot; d.odoo.jonathan_suniaga.total_ord : d.mejor_comprador.operaciones);
+        if (d.mejor_comprador && e('odoo-jonathan-ops')) e('odoo-jonathan-ops').textContent = nf((d.odoo && d.odoo.jonathan_suniaga && d.odoo.jonathan_suniaga.total_ord != null) ? d.odoo.jonathan_suniaga.total_ord : d.mejor_comprador.operaciones);
         if (d.odoo && d.odoo.jonathan_suniaga && e('odoo-jonathan-lineas')) e('odoo-jonathan-lineas').textContent = nf(d.odoo.jonathan_suniaga.total_lineas || 0);
         if (d.odoo && d.odoo.maria_molina && e('odoo-maria-ops')) e('odoo-maria-ops').textContent = nf(d.odoo.maria_molina.total_ord);
         if (d.odoo && d.odoo.maria_molina && e('odoo-maria-lineas')) e('odoo-maria-lineas').textContent = nf(d.odoo.maria_molina.total_lineas || 0);
-        if (d.odoo && d.odoo.samuel_sanchez && e('odoo-samuel-ops')) e('odoo-samuel-ops').textContent = nf(d.odoo.samuel_sanchez.total_ord != null &middot; d.odoo.samuel_sanchez.total_ord : 0);
+        if (d.odoo && d.odoo.samuel_sanchez && e('odoo-samuel-ops')) e('odoo-samuel-ops').textContent = nf(d.odoo.samuel_sanchez.total_ord != null ? d.odoo.samuel_sanchez.total_ord : 0);
         if (d.odoo && d.odoo.samuel_sanchez && e('odoo-samuel-lineas')) e('odoo-samuel-lineas').textContent = nf(d.odoo.samuel_sanchez.total_lineas || 0);
         const nov = d.noviembre_2026;
         if (nov) {
@@ -3686,7 +3828,7 @@
                 if (e('nov-' + k + '-ops')) e('nov-' + k + '-ops').textContent = nf(u.ordenes || 0);
                 if (e('nov-' + k + '-lineas')) e('nov-' + k + '-lineas').textContent = nf(u.lineas || 0);
                 if (e('nov-' + k + '-monto')) e('nov-' + k + '-monto').textContent = money(u.monto);
-                const pct = totalOrd &middot; (Number(u.ordenes || 0) / totalOrd * 100) : 0;
+                const pct = totalOrd ? (Number(u.ordenes || 0) / totalOrd * 100) : 0;
                 if (e('nov-' + k + '-bar')) e('nov-' + k + '-bar').style.width = pct.toFixed(1) + '%';
                 const pctEl = e('nov-' + k + '-pct');
                 if (pctEl) {
@@ -3720,41 +3862,41 @@
                 const c = colores[i % colores.length];
                 return '<div style="padding:6px 0;border-bottom:1px solid #e2e8f0;">' +
                 '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:5px;">' +
-                '<span style="font-weight:700;color:' + c + ';">' + (i === 0 &middot; '🥇 ' : i === 1 &middot; '🥈 ' : i === 2 &middot; '🥉 ' : '') + s.nombre + '</span>' +
+                '<span style="font-weight:700;color:' + c + ';">' + (i === 0 ? '🥇 ' : i === 1 ? '🥈 ' : i === 2 ? '🥉 ' : '') + s.nombre + '</span>' +
                 '<span style="font-weight:800;color:' + c + ';background:' + c + '1a;border-radius:6px;padding:1px 8px;">' + nf(s.solicitudes || 0) + ' <span style="opacity:.6;">sols</span></span>' +
                 '</div>' +
                 '<div style="background:#e2e8f0;height:10px;border-radius:6px;overflow:hidden;width:100%;"><div style="height:100%;width:' + ((s.solicitudes||0)/maxM*100).toFixed(0) + '%;background:linear-gradient(90deg,' + c + ',' + c + 'aa);border-radius:6px;"></div></div></div>';
             }).join('');
-            if (e('sol-usuarios')) e('sol-usuarios').textContent = nf((d.usuarios_activos != null) &middot; d.usuarios_activos : asesores.length);
+            if (e('sol-usuarios')) e('sol-usuarios').textContent = nf((d.usuarios_activos != null) ? d.usuarios_activos : asesores.length);
             const asesoresHist = d.top_asesores_historico || [];
             const maxH = Math.max(...asesoresHist.map(s => s.solicitudes || 0), 1);
             if (e('chat-solicitudes-hist')) e('chat-solicitudes-hist').innerHTML = asesoresHist.map((s, i) => {
                 const c = colores[i % colores.length];
                 return '<div style="padding:6px 0;border-bottom:1px solid #e2e8f0;">' +
                 '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:5px;">' +
-                '<span style="font-weight:700;color:' + c + ';">' + (i === 0 &middot; '🥇 ' : i === 1 &middot; '🥈 ' : i === 2 &middot; '🥉 ' : '') + s.nombre + '</span>' +
+                '<span style="font-weight:700;color:' + c + ';">' + (i === 0 ? '🥇 ' : i === 1 ? '🥈 ' : i === 2 ? '🥉 ' : '') + s.nombre + '</span>' +
                 '<span style="font-weight:800;color:' + c + ';background:' + c + '1a;border-radius:6px;padding:1px 8px;">' + nf(s.solicitudes || 0) + ' <span style="opacity:.6;">sols</span></span>' +
                 '</div>' +
                 '<div style="background:#e2e8f0;height:10px;border-radius:6px;overflow:hidden;width:100%;"><div style="height:100%;width:' + ((s.solicitudes||0)/maxH*100).toFixed(0) + '%;background:linear-gradient(90deg,' + c + ',' + c + 'aa);border-radius:6px;"></div></div></div>';
             }).join('');
             const sup = d.supervisor || {};
-            if (e('sol-supervisor')) e('sol-supervisor').textContent = sup.nombre &middot; (sup.rol + ': ' + sup.nombre) : '—';
+            if (e('sol-supervisor')) e('sol-supervisor').textContent = sup.nombre ? (sup.rol + ': ' + sup.nombre) : '—';
             if (e('sol-total')) e('sol-total').textContent = nf(d.total_solicitudes || 0);
             if (e('sol-cantidad')) e('sol-cantidad').textContent = nf(d.total_solicitudes || 0);
             const prevMes = d.mes_anterior || {};
-            if (e('sol-cantidad-prev')) e('sol-cantidad-prev').textContent = nf(prevMes.total_solicitudes != null &middot; prevMes.total_solicitudes : 0);
+            if (e('sol-cantidad-prev')) e('sol-cantidad-prev').textContent = nf(prevMes.total_solicitudes != null ? prevMes.total_solicitudes : 0);
             if (e('sol-cantidad-var')) {
                 const curSol = d.total_solicitudes || 0;
                 const prevSol = prevMes.total_solicitudes;
                 if (prevSol) {
                     const difSol = curSol - prevSol;
                     const pctSol = difSol / prevSol * 100;
-                    e('sol-cantidad-var').textContent = (difSol >= 0 &middot; '▲ +' : '▼ ') + nf(difSol) + ' · ' + (pctSol >= 0 &middot; '+' : '') + pctSol.toFixed(1) + '%';
-                    e('sol-cantidad-var').style.background = difSol >= 0 &middot; '#dcfce7' : '#fee2e2';
-                    e('sol-cantidad-var').style.color = difSol >= 0 &middot; '#15803d' : '#b91c1c';
+                    e('sol-cantidad-var').textContent = (difSol >= 0 ? '▲ +' : '▼ ') + nf(difSol) + ' · ' + (pctSol >= 0 ? '+' : '') + pctSol.toFixed(1) + '%';
+                    e('sol-cantidad-var').style.background = difSol >= 0 ? '#dcfce7' : '#fee2e2';
+                    e('sol-cantidad-var').style.color = difSol >= 0 ? '#15803d' : '#b91c1c';
                 }
             }
-            if (e('sol-efectividad')) e('sol-efectividad').textContent = (d.efectividad_compras != null &middot; d.efectividad_compras : d.efectividad) + '%';
+            if (e('sol-efectividad')) e('sol-efectividad').textContent = (d.efectividad_compras != null ? d.efectividad_compras : d.efectividad) + '%';
             if (e('sol-no-concretadas')) e('sol-no-concretadas').textContent = nf(d.no_concretadas_ventas || 0);
             if (e('sol-no-concretadas-pct')) e('sol-no-concretadas-pct').textContent = ((d.no_concretadas_ventas || 0) / (d.total_solicitudes || 1) * 100).toFixed(1) + '%';
             if (e('sol-sin-respuesta-pct')) e('sol-sin-respuesta-pct').textContent = (((d.total_solicitudes || 0) - (d.procesadas_compras || 0)) / (d.total_solicitudes || 1) * 100).toFixed(1) + '%';
@@ -3771,12 +3913,12 @@
             const noConc = d.no_concretadas_ventas || 0;
             const canc = d.canceladas || 0;
             const msgs = d.mensajes_contestados || 0;
-            const pctProc = total &middot; (proc / total * 100).toFixed(1) : 0;
-            const pctAgot = total &middot; (agot / total * 100).toFixed(1) : 0;
-            const sgm = proc &middot; (msgs / proc).toFixed(1) : 0;
+            const pctProc = total ? (proc / total * 100).toFixed(1) : 0;
+            const pctAgot = total ? (agot / total * 100).toFixed(1) : 0;
+            const sgm = proc ? (msgs / proc).toFixed(1) : 0;
             const elA = e('sol-analisis');
             if (elA) elA.innerHTML =
-                'De las <strong>' + nf(total) + ' solicitudes</strong> del mes, Compras gestionó el <strong>' + pctProc + '%</strong> (' + nf(proc) + '). El proveedor respondió en el <strong>' + (d.efectividad_compras != null &middot; nf(d.efectividad_compras) : '—') + '%</strong> de los casos: <strong>' + nf(agot) + ' agotados</strong> (' + pctAgot + '% del total), <strong>' + nf(compl) + ' concretados</strong> y <strong>' + nf(noConc) + '</strong> quedaron en cotización sin cierre del asesor. Los <strong>' + nf(msgs) + ' mensajes</strong> reflejan ~' + sgm + ' mensajes por solicitud gestionada. Oportunidad: reducir el ' + pctAgot + '% de agotados (stock) y el <strong>' + ((noConc/proc*100).toFixed(1)) + '%</strong> de solicitudes cotizadas sin cierre en ventas.';
+                'De las <strong>' + nf(total) + ' solicitudes</strong> del mes, Compras gestionó el <strong>' + pctProc + '%</strong> (' + nf(proc) + '). El proveedor respondió en el <strong>' + (d.efectividad_compras != null ? nf(d.efectividad_compras) : '—') + '%</strong> de los casos: <strong>' + nf(agot) + ' agotados</strong> (' + pctAgot + '% del total), <strong>' + nf(compl) + ' concretados</strong> y <strong>' + nf(noConc) + '</strong> quedaron en cotización sin cierre del asesor. Los <strong>' + nf(msgs) + ' mensajes</strong> reflejan ~' + sgm + ' mensajes por solicitud gestionada. Oportunidad: reducir el ' + pctAgot + '% de agotados (stock) y el <strong>' + ((noConc/proc*100).toFixed(1)) + '%</strong> de solicitudes cotizadas sin cierre en ventas.';
             const a = d.analista_destacado || {};
             if (e('sol-analista-nombre')) e('sol-analista-nombre').textContent = a.nombre || '—';
             if (e('sol-analista-sol')) e('sol-analista-sol').textContent = nf(a.solicitudes_respondidas || 0);
@@ -3792,10 +3934,10 @@
             '<span style="text-align:right;font-weight:700;color:' + c + ';">' + nf(s.total_mensajes || 0) + '</span>' +
             '<div style="background:#e2e8f0;height:6px;border-radius:4px;overflow:hidden;"><div style="height:100%;width:' + ((s.total_mensajes||0)/maxM*100).toFixed(0) + '%;background:' + c + ';border-radius:4px;"></div></div></div>';
         }).join('');
-        if (e('chat-efectividad')) e('chat-efectividad').textContent = d.efectividad != null &middot; d.efectividad + '%' : '—';
-        if (e('chat-concretadas')) e('chat-concretadas').textContent = nf(d.solicitudes_concretadas &middot; d.solicitudes_concretadas.total : 0);
+        if (e('chat-efectividad')) e('chat-efectividad').textContent = d.efectividad != null ? d.efectividad + '%' : '—';
+        if (e('chat-concretadas')) e('chat-concretadas').textContent = nf(d.solicitudes_concretadas ? d.solicitudes_concretadas.total : 0);
         if (e('chat-con-producto')) e('chat-con-producto').textContent = nf(d.solicitudes_con_producto || 0);
-        if (e('chat-disponibilidad')) e('chat-disponibilidad').textContent = nf(d.disponibilidad_confirmada &middot; d.disponibilidad_confirmada.total : 0);
+        if (e('chat-disponibilidad')) e('chat-disponibilidad').textContent = nf(d.disponibilidad_confirmada ? d.disponibilidad_confirmada.total : 0);
         if (e('chat-resp-compras')) {
             const r = d.mensajes_compras || {};
             const estilos = {
@@ -3807,7 +3949,7 @@
             };
             const parts = Object.entries(r).map(([k, v]) => {
                 const s = estilos[k] || { bg: '#f1f5f9', text: '#475569', border: '#cbd5e1' };
-                return '<span style="display:inline-block;background:' + s.bg + ';color:' + s.text + ';border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;border:1px solid ' + s.border + ';text-align:center;">' + k + ' <span style="font-weight:800;">' + nf(v.total) + '</span><br><span style="font-size:11px;font-weight:700;color:' + (k.match(/Yonathan/i) ? '#0369a1' : '#a21caf') + ';">' + (v.pct != null &middot; v.pct.toFixed(1) : '—') + '%</span></span>';
+                return '<span style="display:inline-block;background:' + s.bg + ';color:' + s.text + ';border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;border:1px solid ' + s.border + ';text-align:center;">' + k + ' <span style="font-weight:800;">' + nf(v.total) + '</span><br><span style="font-size:11px;font-weight:700;color:' + (k.match(/Yonathan/i) ? '#0369a1' : '#a21caf') + ';">' + (v.pct != null ? v.pct.toFixed(1) : '—') + '%</span></span>';
             });
             e('chat-resp-compras').innerHTML = parts.join(' ');
         }
@@ -3876,7 +4018,7 @@
                 if (v === undefined || v === null) return '';
                 const isPico = picoMes === m;
                 const val = v.toFixed(1);
-                return '<div style="background:' + chipBg[m] + ';color:' + chipTxt[m] + ';border-radius:8px;padding:10px 6px;text-align:center;border:2px solid ' + (isPico &middot; '#f59e0b' : 'transparent') + ';box-shadow:' + (isPico &middot; '0 2px 8px rgba(245,158,11,0.35)' : 'none') + ';"><div style="font-size:10px;font-weight:800;letter-spacing:0.5px;">' + m + '</div><div style="font-size:17px;font-weight:900;margin-top:2px;">' + val + '</div></div>';
+                return '<div style="background:' + chipBg[m] + ';color:' + chipTxt[m] + ';border-radius:8px;padding:10px 6px;text-align:center;border:2px solid ' + (isPico ? '#f59e0b' : 'transparent') + ';box-shadow:' + (isPico ? '0 2px 8px rgba(245,158,11,0.35)' : 'none') + ';"><div style="font-size:10px;font-weight:800;letter-spacing:0.5px;">' + m + '</div><div style="font-size:17px;font-weight:900;margin-top:2px;">' + val + '</div></div>';
             }).join('');
             if (e('almacenista-prom-pico')) e('almacenista-prom-pico').textContent = '🏆 Mes pico: ' + (ap.pico || '');
         }
@@ -3889,10 +4031,10 @@
         const meses = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV'];
         if (d.total_netas) {
             ['resumen-ventas-total', 'ventas-total'].forEach(id => { if (e(id)) e(id).textContent = '$' + nf(Math.round(d.total_netas)); });
-            if (e('ventas-dif')) e('ventas-dif').innerHTML = '2025: $' + nf(Math.round(d.total_netas_2025 || 0)) + ' <span style="color:var(--success);font-weight:700;">' + (d.variacion_pct >= 0 &middot; '+' : '') + d.variacion_pct + '%</span>';
+            if (e('ventas-dif')) e('ventas-dif').innerHTML = '2025: $' + nf(Math.round(d.total_netas_2025 || 0)) + ' <span style="color:var(--success);font-weight:700;">' + (d.variacion_pct >= 0 ? '+' : '') + d.variacion_pct + '%</span>';
             if (e('ventas-pedidos')) e('ventas-pedidos').textContent = nf(d.total_pedidos) + ' pedidos';
             if (e('ventas-hero-total')) e('ventas-hero-total').textContent = '$' + nf(Math.round(d.total_netas));
-            if (e('ventas-hero-var') && d.variacion_pct != null) e('ventas-hero-var').textContent = (d.variacion_pct >= 0 &middot; '+' : '') + d.variacion_pct + '%';
+            if (e('ventas-hero-var') && d.variacion_pct != null) e('ventas-hero-var').textContent = (d.variacion_pct >= 0 ? '+' : '') + d.variacion_pct + '%';
         }
         const top3 = d.top_asesores || [];
         if (top3.length > 0) {
@@ -3923,8 +4065,8 @@
                 }
                 if (prevVal !== null) {
                     const diff = (lastVal - prevVal);
-                    e('ventas-top-tc-var').textContent = (diff >= 0 &middot; '▲' : '▼') + ' ' + (diff >= 0 &middot; '+' : '') + diff.toFixed(1) + '% vs ' + prevMes;
-                    e('ventas-top-tc-var').style.color = diff >= 0 &middot; 'var(--success)' : 'var(--accent-rose)';
+                    e('ventas-top-tc-var').textContent = (diff >= 0 ? '▲' : '▼') + ' ' + (diff >= 0 ? '+' : '') + diff.toFixed(1) + '% vs ' + prevMes;
+                    e('ventas-top-tc-var').style.color = diff >= 0 ? 'var(--success)' : 'var(--accent-rose)';
                 }
             }
         }
@@ -3942,35 +4084,35 @@
             if (ranked[1]) medallas[ranked[1].m] = '🥈';
             const rankedVar = meses.map(m => {
                 const a = d.mensual[m] || 0, p = d.mensual_2025[m] || 0;
-                return { m, v: p > 0 &middot; Math.round((a - p) / p * 1000) / 10 : 0 };
+                return { m, v: p > 0 ? Math.round((a - p) / p * 1000) / 10 : 0 };
             }).sort((x, y) => y.v - x.v);
             const mejores = new Set(rankedVar.slice(0, Math.max(1, Math.floor(rankedVar.length * 0.4))).map(x => x.m));
-            const peorM = rankedVar.length &middot; rankedVar[rankedVar.length - 1].m : null;
+            const peorM = rankedVar.length ? rankedVar[rankedVar.length - 1].m : null;
             meses.forEach(m => {
                 const actual = d.mensual[m] || 0;
                 const prev = d.mensual_2025[m] || 0;
-                const variacion = prev > 0 &middot; Math.round((actual - prev) / prev * 1000) / 10 : 0;
-                const arrow = variacion > 0 &middot; '▲' : '▼';
-                const tierColor = m === peorM && variacion < 0 &middot; '#dc2626' : mejores.has(m) ? '#10b981' : '#f59e0b';
+                const variacion = prev > 0 ? Math.round((actual - prev) / prev * 1000) / 10 : 0;
+                const arrow = variacion > 0 ? '▲' : '▼';
+                const tierColor = m === peorM && variacion < 0 ? '#dc2626' : mejores.has(m) ? '#10b981' : '#f59e0b';
                 const isTop = topMeses.indexOf(m) !== -1;
-                const wrapEl = e('v-val-' + m) &middot; e('v-val-' + m).closest('.ventas-speedo-wrap') : null;
+                const wrapEl = e('v-val-' + m) ? e('v-val-' + m).closest('.ventas-speedo-wrap') : null;
                 if (wrapEl) wrapEl.classList.toggle('top-month', isTop);
                 if (e('v-medal-' + m)) e('v-medal-' + m).textContent = medallas[m] || '';
                 if (e('v-val-' + m)) e('v-val-' + m).textContent = '$' + Math.round(actual / 1000) + 'K';
-                if (e('v-tip-' + m)) e('v-tip-' + m).textContent = prev > 0 &middot; '$' + nf(actual) + ' vs 2025: $' + nf(prev) : '$' + nf(actual);
-                if (e('v-var-' + m)) { e('v-var-' + m).textContent = arrow + ' ' + (variacion >= 0 &middot; '+' : '') + variacion + '%'; e('v-var-' + m).style.color = tierColor; }
+                if (e('v-tip-' + m)) e('v-tip-' + m).textContent = prev > 0 ? '$' + nf(actual) + ' vs 2025: $' + nf(prev) : '$' + nf(actual);
+                if (e('v-var-' + m)) { e('v-var-' + m).textContent = arrow + ' ' + (variacion >= 0 ? '+' : '') + variacion + '%'; e('v-var-' + m).style.color = tierColor; }
                 const clipX = Math.max(5, Math.min(95, 50 + variacion * 0.7));
                 const angle = Math.max(-80, Math.min(80, variacion * 1.2));
                 if (e('v-fill-' + m)) { e('v-fill-' + m).style.clipPath = 'polygon(0 100%,50% 100%,' + clipX + '% 0,0 0)'; e('v-fill-' + m).style.background = tierColor; }
-                if (e('v-needle-' + m)) { e('v-needle-' + m).style.transform = 'translateX(-50%) rotate(' + angle + 'deg)'; e('v-needle-' + m).style.background = isTop &middot; '#b45309' : '#475569'; }
+                if (e('v-needle-' + m)) { e('v-needle-' + m).style.transform = 'translateX(-50%) rotate(' + angle + 'deg)'; e('v-needle-' + m).style.background = isTop ? '#b45309' : '#475569'; }
             });
             const analisis = meses.map(m => {
                 const a = d.mensual[m] || 0;
                 const p = d.mensual_2025[m] || 0;
-                const v = p > 0 &middot; Math.round((a - p) / p * 1000) / 10 : 0;
-                return m + ' ' + (v >= 0 &middot; '+' : '') + v + '%';
+                const v = p > 0 ? Math.round((a - p) / p * 1000) / 10 : 0;
+                return m + ' ' + (v >= 0 ? '+' : '') + v + '%';
             });
-            if (e('ventas-analisis')) e('ventas-analisis').innerHTML = '<strong style="color:var(--text-main);">Variación vs 2025:</strong> ' + analisis.join(' | ') + ' | <strong>Total:</strong> ' + (d.variacion_pct >= 0 &middot; '+' : '') + d.variacion_pct + '%';
+            if (e('ventas-analisis')) e('ventas-analisis').innerHTML = '<strong style="color:var(--text-main);">Variación vs 2025:</strong> ' + analisis.join(' | ') + ' | <strong>Total:</strong> ' + (d.variacion_pct >= 0 ? '+' : '') + d.variacion_pct + '%';
         }
         if (d.divisa_vendedores) { renderTendenciaDivisaVendedores(d.divisa_vendedores); }
     }
@@ -4003,14 +4145,14 @@
         for (let i = 0; i <= 4; i++) { const y = pad.top + (ch/4)*i; ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke(); }
         ctx.setLineDash([]);
         ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
-        for (let i = 0; i <= 4; i++) { const v = Math.round((scale - (scale/4)*i)); ctx.fillText('$' + (v >= 1000 &middot; (v/1000) + 'K' : v), pad.left - 6, pad.top + (ch/4)*i + 3); }
+        for (let i = 0; i <= 4; i++) { const v = Math.round((scale - (scale/4)*i)); ctx.fillText('$' + (v >= 1000 ? (v/1000) + 'K' : v), pad.left - 6, pad.top + (ch/4)*i + 3); }
         ctx.textAlign = 'center'; ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif';
         meses.forEach((m, i) => { ctx.fillText(m, pad.left + stepX * i, H - 8); });
         vendedores.forEach((v, vi) => {
             const color = colores[vi % colores.length];
             ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
             ctx.beginPath();
-            meses.forEach((m, i) => { const x = pad.left + stepX * i; const y = toY(v.mensual[m] || 0); i === 0 &middot; ctx.moveTo(x, y) : ctx.lineTo(x, y); });
+            meses.forEach((m, i) => { const x = pad.left + stepX * i; const y = toY(v.mensual[m] || 0); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
             ctx.stroke();
             meses.forEach((m, i) => {
                 const x = pad.left + stepX * i, y = toY(v.mensual[m] || 0);
@@ -4042,8 +4184,8 @@
         const vTotal = valentina.total || 0;
         const mTotal = maybeli.total || 0;
         const gt = vTotal + mTotal;
-        const vPct = gt > 0 &middot; (vTotal / gt * 100).toFixed(1) : 0;
-        const mPct = gt > 0 &middot; (mTotal / gt * 100).toFixed(1) : 0;
+        const vPct = gt > 0 ? (vTotal / gt * 100).toFixed(1) : 0;
+        const mPct = gt > 0 ? (mTotal / gt * 100).toFixed(1) : 0;
         if (e('digital-cumplimiento-pct')) e('digital-cumplimiento-pct').textContent = nf(gt);
         if (e('atc-total')) e('atc-total').textContent = '(' + nf(gt) + ')';
         if (e('atc-val-nombre')) e('atc-val-nombre').textContent = 'Valentina Castillo';
@@ -4106,7 +4248,7 @@
                 const c = (cashea.analistas || []).find(a => a.nombre.toLowerCase().includes(key));
                 const m = (ml.analistas || []).find(a => a.nombre.toLowerCase().includes(key));
                 const cTot = (c && c.total) || 0, mTot = (m && m.total) || 0;
-                const nombre = ((c &middot; c.nombre : m &middot; m.nombre : '') || '').split(' ')[0];
+                const nombre = ((c ? c.nombre : m ? m.nombre : '') || '').split(' ')[0];
                 return { nombre: nombre, cTot: cTot, mTot: mTot, cProm: cTot / diasHabiles, mProm: mTot / diasHabiles, tProm: (cTot + mTot) / diasHabiles };
             });
             const maxProm = Math.max(1, ...filas.map(f => Math.max(f.cProm, f.mProm)));
@@ -4176,9 +4318,9 @@
         for (let i = 0; i <= 4; i++) {
             const v = Math.round(top - (top / 4) * i);
             const y = toY(v);
-            ctx.strokeStyle = i === 4 &middot; '#cbd5e1' : '#e6edf5';
+            ctx.strokeStyle = i === 4 ? '#cbd5e1' : '#e6edf5';
             ctx.lineWidth = 1;
-            ctx.setLineDash(i === 4 &middot; [] : [4, 4]);
+            ctx.setLineDash(i === 4 ? [] : [4, 4]);
             ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
             ctx.setLineDash([]);
             ctx.fillStyle = '#94a3b8';
@@ -4188,7 +4330,7 @@
         ctx.textAlign = 'center'; ctx.textBaseline = 'top';
         ctx.font = '700 10px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
         meses.forEach((m, i) => {
-            ctx.fillStyle = i === meses.length - 1 &middot; '#0f172a' : '#64748b';
+            ctx.fillStyle = i === meses.length - 1 ? '#0f172a' : '#64748b';
             ctx.fillText(m, X(i), H - pad.bottom + 13);
         });
 
@@ -4202,7 +4344,7 @@
             grad.addColorStop(0, s.fill);
             grad.addColorStop(1, 'rgba(255,255,255,0)');
             ctx.beginPath();
-            s.data.forEach((v, i) => i === 0 &middot; ctx.moveTo(X(i), toY(v)) : ctx.lineTo(X(i), toY(v)));
+            s.data.forEach((v, i) => i === 0 ? ctx.moveTo(X(i), toY(v)) : ctx.lineTo(X(i), toY(v)));
             ctx.lineTo(X(s.data.length - 1), pad.top + ch);
             ctx.lineTo(X(0), pad.top + ch);
             ctx.closePath();
@@ -4211,7 +4353,7 @@
 
         series.forEach(s => {
             ctx.beginPath();
-            s.data.forEach((v, i) => i === 0 &middot; ctx.moveTo(X(i), toY(v)) : ctx.lineTo(X(i), toY(v)));
+            s.data.forEach((v, i) => i === 0 ? ctx.moveTo(X(i), toY(v)) : ctx.lineTo(X(i), toY(v)));
             ctx.strokeStyle = s.color; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
             ctx.stroke();
         });
@@ -4222,12 +4364,12 @@
             const yC = toY(cs[i]), yM = toY(ms[i]);
             const close = Math.abs(yC - yM) < 24;
             series.forEach((s, si) => {
-                const y = si === 0 &middot; yC : yM;
+                const y = si === 0 ? yC : yM;
                 const x = X(i);
                 ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2);
                 ctx.fillStyle = '#ffffff'; ctx.fill();
                 ctx.strokeStyle = s.color; ctx.lineWidth = 2.5; ctx.stroke();
-                let dy = si === 0 &middot; (close &middot; -16 : -13) : (close &middot; 21 : 17);
+                let dy = si === 0 ? (close ? -16 : -13) : (close ? 21 : 17);
                 if (si === 0 && y + dy < pad.top + 6) dy = 16;
                 if (si === 1 && y + dy > pad.top + ch - 4) dy = -14;
                 ctx.fillStyle = s.color;
@@ -4278,11 +4420,11 @@
         el.innerHTML = items.map(i => {
             const w = Math.max(2, Math.round(i.h / maxH * 100));
             const grad = i.k === 'GASOLINA'
-                &middot; 'linear-gradient(90deg,#cbd5e1,#94a3b8)'
-                : (color === '#ec4899' &middot; 'linear-gradient(90deg,#f9a8d4,#ec4899)' : 'linear-gradient(90deg,#38bdf8,#0369a1)');
+                ? 'linear-gradient(90deg,#cbd5e1,#94a3b8)'
+                : (color === '#ec4899' ? 'linear-gradient(90deg,#f9a8d4,#ec4899)' : 'linear-gradient(90deg,#38bdf8,#0369a1)');
             return '<div style="display:grid;grid-template-columns:96px 56px minmax(60px,1fr) 60px 44px;gap:9px;align-items:center;">' +
                 '<div style="font-size:9px;font-weight:800;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + i.k + '</div>' +
-                '<div style="font-size:8.5px;font-weight:700;color:#94a3b8;">' + (i.ops === null &middot; '—' : nf(i.ops) + ' ops') + '</div>' +
+                '<div style="font-size:8.5px;font-weight:700;color:#94a3b8;">' + (i.ops === null ? '—' : nf(i.ops) + ' ops') + '</div>' +
                 '<div style="height:6px;background:#eef2f7;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + w + '%;border-radius:99px;background:' + grad + ';"></div></div>' +
                 '<div style="font-size:9.5px;font-weight:900;color:var(--text-main);text-align:right;">' + fh(i.h) + '</div>' +
                 '<div style="font-size:9px;font-weight:800;color:var(--text-sub);text-align:right;">' + (i.h / tot * 100).toFixed(1) + '%</div>' +
@@ -4297,30 +4439,30 @@
         const plotW = W - padL - padR, plotH = Hh - padT - padB;
         const n = meses.length || 1;
         const maxv = Math.max(...meses.map(m => vals[m] || 0), 1);
-        const step = maxv <= 100 &middot; 25 : (maxv <= 300 &middot; 50 : 100);
+        const step = maxv <= 100 ? 25 : (maxv <= 300 ? 50 : 100);
         const top = Math.ceil(maxv * 1.1 / step) * step;
         const slot = plotW / n;
         const barW = Math.min(44, Math.max(20, slot * 0.44));
         const y = v => padT + plotH * (1 - v / top);
         const baseY = padT + plotH;
-        const best = meses.reduce((b, m) => ((vals[m] || 0) > (vals[b] || 0) &middot; m : b), meses[0]);
+        const best = meses.reduce((b, m) => ((vals[m] || 0) > (vals[b] || 0) ? m : b), meses[0]);
         const lastM = meses[n - 1];
         let grid = '';
         for (let v = 0; v <= top; v += step) {
             const yy = y(v);
-            grid += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" stroke="' + (v === 0 &middot; '#cbd5e1' : '#e2e8f0') + '" stroke-width="1"' + (v === 0 &middot; '' : ' stroke-dasharray="4 5"') + '/>';
+            grid += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" stroke="' + (v === 0 ? '#cbd5e1' : '#e2e8f0') + '" stroke-width="1"' + (v === 0 ? '' : ' stroke-dasharray="4 5"') + '/>';
             grid += '<text x="' + (padL - 10) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8">' + v + '</text>';
         }
         const pts = meses.map((m, i) => [padL + slot * (i + 0.5), y(vals[m] || 0)]);
-        const line = pts.map((p, i) => (i &middot; 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+        const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
         const area = line + ' L' + pts[n - 1][0].toFixed(1) + ' ' + baseY + ' L' + pts[0][0].toFixed(1) + ' ' + baseY + ' Z';
         const bars = meses.map((m, i) => {
             const v = vals[m] || 0;
             const cx = padL + slot * (i + 0.5);
             const h = Math.max(3, baseY - y(v));
             const isBest = m === best, isLast = m === lastM;
-            const fill = isBest &middot; 'url(#tpGradBest)' : (isLast &middot; 'url(#tpGradNow)' : 'url(#tpGradBar)');
-            const color = isBest &middot; '#b45309' : (isLast &middot; '#0891b2' : '#0f172a');
+            const fill = isBest ? 'url(#tpGradBest)' : (isLast ? 'url(#tpGradNow)' : 'url(#tpGradBar)');
+            const color = isBest ? '#b45309' : (isLast ? '#0891b2' : '#0f172a');
             return '<g><title>' + m + ': ' + nf(v) + ' ops</title>' +
                 '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + (baseY - h).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="5" fill="' + fill + '"/>' +
                 '<text x="' + cx.toFixed(1) + '" y="' + (baseY - h - 9).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="900" fill="' + color + '">' + nf(v) + '</text></g>';
@@ -4328,7 +4470,7 @@
         const dots = pts.map(p => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="#ffffff" stroke="#0891b2" stroke-width="2.2"/>').join('');
         const labels = meses.map((m, i) => {
             const cx = padL + slot * (i + 0.5);
-            const color = m === best &middot; '#b45309' : (m === lastM &middot; '#0891b2' : '#475569');
+            const color = m === best ? '#b45309' : (m === lastM ? '#0891b2' : '#475569');
             return '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 22) + '" text-anchor="middle" font-size="11.5" font-weight="900" letter-spacing="0.5" fill="' + color + '">' + m + '</text>';
         }).join('');
         cont.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="100%" style="display:block; height:auto;" role="img" aria-label="Despachos mensuales">' +
@@ -4355,7 +4497,7 @@
         if (e('transporte-juan-total')) e('transporte-juan-total').textContent = nf(jTotal) + ' ops';
         if (e('transporte-mejor-nombre')) {
             e('transporte-mejor-nombre').textContent = rTotal >= jTotal
-                &middot; 'Camioneta Panel (' + nf(rTotal) + ' ops)'
+                ? 'Camioneta Panel (' + nf(rTotal) + ' ops)'
                 : 'Moto (' + nf(jTotal) + ' ops)';
         }
         // --- participacion por unidad dentro del total de la flota ---
@@ -4363,8 +4505,8 @@
         const setTxt = (id, v) => { if (e(id)) e(id).textContent = v; };
         const fmtHora = h => '≈' + Math.round(Number(h || 0)) + ' h';
         const setW = (id, p) => { if (e(id)) e(id).style.width = Math.max(0, Math.min(100, p)) + '%'; };
-        const rPct = tTotal > 0 &middot; Math.round(rTotal / tTotal * 1000) / 10 : 0;
-        const jPct = tTotal > 0 &middot; Math.round(jTotal / tTotal * 1000) / 10 : 0;
+        const rPct = tTotal > 0 ? Math.round(rTotal / tTotal * 1000) / 10 : 0;
+        const jPct = tTotal > 0 ? Math.round(jTotal / tTotal * 1000) / 10 : 0;
         setTxt('transporte-rene-pct', rPct.toFixed(1) + '%');
         setTxt('transporte-juan-pct', jPct.toFixed(1) + '%');
         setW('transporte-rene-bar', rPct);
@@ -4472,17 +4614,17 @@
                 const pct = Number(a.pct).toFixed(1);
                 const w = Math.max(2, Math.round(a.total / maxOps * 100));
                 const esTop = i < 3;
-                const bg = esTop &middot; topBg[i] : '#f1f5f9';
-                const fg = esTop &middot; topFg[i] : '#64748b';
-                const bar = i === 0 &middot; 'linear-gradient(90deg,#fbbf24,#f59e0b)' : 'linear-gradient(90deg,#22d3ee,#0891b2)';
+                const bg = esTop ? topBg[i] : '#f1f5f9';
+                const fg = esTop ? topFg[i] : '#64748b';
+                const bar = i === 0 ? 'linear-gradient(90deg,#fbbf24,#f59e0b)' : 'linear-gradient(90deg,#22d3ee,#0891b2)';
                 return '<div style="display:grid; grid-template-columns:34px 146px minmax(110px,1fr) 64px 132px; gap:12px; align-items:center; padding:8px 14px; border-bottom:1px solid #eef2f6;">' +
                     '<div style="width:22px;height:22px;border-radius:7px;background:' + bg + ';color:' + fg + ';font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;">' + (i + 1) + '</div>' +
                     '<div style="font-size:10.5px;font-weight:900;color:var(--text-main);letter-spacing:0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + a.codigo + '</div>' +
                     '<div style="font-size:10px;color:var(--text-sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (descAcento[a.codigo] || a.descripcion) + '</div>' +
-                    '<div style="text-align:right;font-size:12px;font-weight:900;color:' + (esTop &middot; fg : 'var(--text-main)') + ';">' + nf(a.total) + '</div>' +
+                    '<div style="text-align:right;font-size:12px;font-weight:900;color:' + (esTop ? fg : 'var(--text-main)') + ';">' + nf(a.total) + '</div>' +
                     '<div style="display:flex;align-items:center;gap:7px;">' +
                     '<div style="flex:1;height:6px;background:#eef2f7;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + w + '%;border-radius:99px;background:' + bar + ';transition:width .5s;"></div></div>' +
-                    '<span style="font-size:10px;font-weight:900;color:' + (esTop &middot; fg : 'var(--text-sub)') + ';width:36px;text-align:right;">' + pct + '%</span>' +
+                    '<span style="font-size:10px;font-weight:900;color:' + (esTop ? fg : 'var(--text-sub)') + ';width:36px;text-align:right;">' + pct + '%</span>' +
                     '</div></div>';
             }).join('');
             acts.slice(0, 3).forEach((a, i) => {
@@ -4558,7 +4700,7 @@
             const vK = '$' + nf(Math.round(ventas.total_netas / 1000)) + 'K';
             if (e('resumen-ventas-total')) e('resumen-ventas-total').textContent = vK;
             if (e('resumen-ventas-pedidos')) e('resumen-ventas-pedidos').textContent = nf(ventas.total_pedidos || 0);
-            if (e('resumen-ventas-var') && ventas.variacion_pct != null) e('resumen-ventas-var').textContent = (ventas.variacion_pct >= 0 &middot; '+' : '') + Number(ventas.variacion_pct).toFixed(1) + '%';
+            if (e('resumen-ventas-var') && ventas.variacion_pct != null) e('resumen-ventas-var').textContent = (ventas.variacion_pct >= 0 ? '+' : '') + Number(ventas.variacion_pct).toFixed(1) + '%';
             if (e('uni-ventas-val')) e('uni-ventas-val').textContent = vK;
             if (e('uni-ventas-sub')) e('uni-ventas-sub').textContent = nf(ventas.total_pedidos || 0) + ' pedidos Ene–Nov';
         }
@@ -4601,16 +4743,16 @@
         var out = '';
         if (n === 100) return 'cien';
         var h = Math.floor(n / 100); var r = n % 100;
-        if (h > 0) out += (g === 'f' &middot; HUNDREDS_F[h] : HUNDREDS[h]);
+        if (h > 0) out += (g === 'f' ? HUNDREDS_F[h] : HUNDREDS[h]);
         if (r > 0){
             var t = '';
             if (SPECIAL[r]) {
-                if (r === 21) t = (g === 'f' &middot; 'veintiuna' : (g === 'm' &middot; 'veintiún' : 'veintiuno'));
+                if (r === 21) t = (g === 'f' ? 'veintiuna' : (g === 'm' ? 'veinti?n' : 'veintiuno'));
                 else t = SPECIAL[r];
             }
-            else if (r < 10) t = (r === 1) &middot; (g === 'f' &middot; 'una' : (g === 'm' &middot; 'un' : 'uno')) : UNITS[r];
-            else { var d = Math.floor(r / 10); var u = r % 10; var base = TENS[d]; var uu = (u === 1) &middot; (g === 'f' &middot; 'una' : (g === 'm' &middot; 'un' : 'uno')) : UNITS[u]; t = u &middot; (base + ' y ' + uu) : base; }
-            out += (out &middot; ' ' : '') + t;
+            else if (r < 10) t = (r === 1) ? (g === 'f' ? 'una' : (g === 'm' ? 'un' : 'uno')) : UNITS[r];
+            else { var d = Math.floor(r / 10); var u = r % 10; var base = TENS[d]; var uu = (u === 1) ? (g === 'f' ? 'una' : (g === 'm' ? 'un' : 'uno')) : UNITS[u]; t = u ? (base + ' y ' + uu) : base; }
+            out += (out ? ' ' : '') + t;
         }
         return out;
     }
@@ -4620,7 +4762,7 @@
         if (numStr.charAt(0) === '-') { neg = true; numStr = numStr.slice(1); }
         var parts0 = numStr.split('.');
         var intPart = parts0[0] || '0';
-        var fracPart = parts0.length > 1 &middot; parts0[1] : '';
+        var fracPart = parts0.length > 1 ? parts0[1] : '';
         if (fracPart !== '') g = null; /* los decimales no concuerdan en género */
         var num = parseInt(intPart, 10);
         if (isNaN(num)) num = 0;
@@ -4631,8 +4773,8 @@
             var thousands = Math.floor(num / 1000); num = num % 1000;
             var rest = num;
             /* mil y millones son masculinos: veintiún mil, treinta y un mil, dos millones */
-            if (millions > 0) words.push((millions === 1 &middot; 'un millón' : (numToWordsEs(String(millions), 'm') + ' millones')));
-            if (thousands > 0) words.push(thousands === 1 &middot; 'mil' : (numToWordsEs(String(thousands), 'm') + ' mil'));
+            if (millions > 0) words.push((millions === 1 ? 'un millón' : (numToWordsEs(String(millions), 'm') + ' millones')));
+            if (thousands > 0) words.push(thousands === 1 ? 'mil' : (numToWordsEs(String(thousands), 'm') + ' mil'));
             if (rest > 0) words.push(threeDigits(rest, g));
         }
         if (words.length === 0) words.push('cero');
@@ -4648,7 +4790,7 @@
                     var digs = fracPart.split('').map(function(ch){ return UNITS[+ch] || 'cero'; });
                     fracWords = digs.join(' ');
                 }
-                out = (out &middot; out + ' ' : '') + 'coma ' + (fracWords || 'cero');
+                out = (out ? out + ' ' : '') + 'coma ' + (fracWords || 'cero');
             }
         }
         if (neg) out = 'menos ' + out;
@@ -4821,7 +4963,7 @@
                     if (blk) {
                         inner = inner.replace(/\s+/g, ' ').trim();
                         if (inner && /[0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(inner) && !/[.!?;:]$/.test(inner)) inner += '.';
-                        addPiece(inner &middot; (' ' + inner + ' ') : ' ');
+                        addPiece(inner ? (' ' + inner + ' ') : ' ');
                     } else {
                         /* píldoras y etiquetas contiguas: separar como frases,
                            salvo etiquetas de prioridad que se leen seguidas */
@@ -4834,7 +4976,7 @@
                         addPiece(inner);
                     }
                     prevSpan = isSpan && /[0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(inner);
-                    prevSpanText = isSpan &middot; inner : '';
+                    prevSpanText = isSpan ? inner : '';
                 }
             }
             return out;
@@ -4937,7 +5079,7 @@
     function ttsMoney(v) { return '$' + nf(Math.round(ttsNum(v))); }
     function ttsMoneyCents(v) { return '$' + ttsNum(v).toFixed(2); }
     function ttsEl(id) { return document.getElementById(id); }
-    function ttsText(id) { var el = ttsEl(id); return el &middot; (el.textContent || '').trim() : ''; }
+    function ttsText(id) { var el = ttsEl(id); return el ? (el.textContent || '').trim() : ''; }
     function ttsMonthName(k) { return TTS_MESES_NOMBRES[k] || String(k || '').toLowerCase(); }
     function ttsBestMonths(monthly, n) {
         var arr = [];
@@ -4985,7 +5127,7 @@
         var rendered = ttsRendered(source);
         function labeledValue(label) {
             var wanted = String(label || '').trim().toLowerCase();
-            var all = source.querySelectorAll &middot; source.querySelectorAll('div') : [];
+            var all = source.querySelectorAll ? source.querySelectorAll('div') : [];
             for (var i = 0; i < all.length; i++) {
                 var own = (all[i].textContent || '').trim().toLowerCase();
                 if (own === wanted && all[i].nextElementSibling) return (all[i].nextElementSibling.textContent || '').trim();
@@ -4999,13 +5141,13 @@
         var mensual = d.mensual || {};
         var numMeses = TTS_MESES.filter(function (m) { return ttsNum(mensual[m]) > 0; }).length || 11;
         var numAsesores = 5;
-        var totalPorPedido = totalPedidos &middot; totalNetas / totalPedidos : 0;
+        var totalPorPedido = totalPedidos ? totalNetas / totalPedidos : 0;
         var ppRaw = labeledValue('PP Promedio');
         var tcRaw = labeledValue('TC Promedio');
         var fpRaw = labeledValue('FP Promedio');
-        var ppM = ppRaw &middot; [null, ppRaw] : rendered.match(/PP Promedio\s*([\d.,]+)/i);
-        var tcM = tcRaw &middot; [null, tcRaw.replace('%', '')] : rendered.match(/TC Promedio\s*([\d.,]+)%/i);
-        var fpM = fpRaw &middot; [null, fpRaw.replace(/[$,\s]/g, '')] : rendered.match(/FP Promedio\s*\$?([\d.,]+)/i);
+        var ppM = ppRaw ? [null, ppRaw] : rendered.match(/PP Promedio\s*([\d.,]+)/i);
+        var tcM = tcRaw ? [null, tcRaw.replace('%', '')] : rendered.match(/TC Promedio\s*([\d.,]+)%/i);
+        var fpM = fpRaw ? [null, fpRaw.replace(/[$,\s]/g, '')] : rendered.match(/FP Promedio\s*\$?([\d.,]+)/i);
         var promedios = [];
         if (totalNetas) {
             promedios.push('Ventas netas acumuladas Ene–Nov 2026: ' + ttsMoney(totalNetas) + '; promedio mensual ' + ttsMoney(totalNetas / numMeses) + '; venta neta por pedido ' + ttsMoneyCents(totalPorPedido) + '; venta neta por asesor ' + ttsMoney(totalNetas / numAsesores) + '; promedio mensual por asesor ' + ttsMoney(totalNetas / numAsesores / numMeses));
@@ -5020,7 +5162,7 @@
             var bp = d.top_asesor_periodo[0];
             promedios.push('Mejor asesor del período: ' + bp.nombre + '; promedio mensual ' + ttsMoney(bp.promedio_mensual || 0) + '; TC ' + ttsFixed(bp.tasa_conversion, 1) + '%; FP ' + ttsMoneyCents(bp.factura_promedio || 0));
         }
-        var promediosText = promedios.length &middot; promedios.join('. ') + '.' : 'No hay promedios disponibles en esta ventana.';
+        var promediosText = promedios.length ? promedios.join('. ') + '.' : 'No hay promedios disponibles en esta ventana.';
 
         var tops = [];
         var nov = d.top_asesores || [];
@@ -5042,7 +5184,7 @@
                 return (i + 1) + '. ' + a.nombre + ', total ' + ttsMoneyCents(a.total || 0) + '; noviembre ' + ttsMoneyCents((a.mensual || {}).NOV || 0);
             }).join('; '));
         }
-        var topsText = tops.length &middot; tops.join('. ') + '.' : 'No hay listados de top disponibles.';
+        var topsText = tops.length ? tops.join('. ') + '.' : 'No hay listados de top disponibles.';
 
         var best = ttsBestMonths(mensual, 3);
         var bestParts = [];
@@ -5051,16 +5193,16 @@
         }
         var perAdvisor = dv.map(function (a) {
             var b = ttsBestMonths(a.mensual || {}, 1)[0];
-            return b &middot; a.nombre + ', mejor mes ' + b.name + ', ' + ttsMoneyCents(b.value) + ' factura + nota' : null;
+            return b ? a.nombre + ', mejor mes ' + b.name + ', ' + ttsMoneyCents(b.value) + ' factura + nota' : null;
         }).filter(Boolean);
         if (perAdvisor.length) bestParts.push('Mejor mes por asesor: ' + perAdvisor.join('; '));
-        var mesesText = bestParts.length &middot; bestParts.join('. ') + '.' : 'No hay desglose mensual suficiente para listar mejores meses.';
+        var mesesText = bestParts.length ? bestParts.join('. ') + '.' : 'No hay desglose mensual suficiente para listar mejores meses.';
 
-        var ventasTotal = source.querySelector &middot; source.querySelector('#ventas-total') : null;
-        var kpiHost = ventasTotal && ventasTotal.parentElement &middot; ventasTotal.parentElement.parentElement : (ttsFindEl(source, 'Indicadores del período') || source);
+        var ventasTotal = source.querySelector ? source.querySelector('#ventas-total') : null;
+        var kpiHost = ventasTotal && ventasTotal.parentElement ? ventasTotal.parentElement.parentElement : (ttsFindEl(source, 'Indicadores del per?odo') || source);
         var rankHost = ttsFindEl(source, 'Ranking y promedios') || kpiHost;
-        var chartEl = source.querySelector &middot; source.querySelector('#chart-divisa-vendedores') : null;
-        var monthHost = chartEl && chartEl.parentElement &middot; chartEl.parentElement.parentElement : rankHost;
+        var chartEl = source.querySelector ? source.querySelector('#chart-divisa-vendedores') : null;
+        var monthHost = chartEl && chartEl.parentElement ? chartEl.parentElement.parentElement : rankHost;
         return [
             ttsSummary('promedios', 'Promedios y totales', kpiHost || source, promediosText),
             ttsSummary('todos_los_top', 'Todos los top', rankHost || source, topsText),
@@ -5078,8 +5220,8 @@
         var totalML = ttsNum(ml.total || 0);
         var total = totalCashea + totalML;
         var dias = 223;
-        var pctCashea = ttsNum(cashea.porcentaje || (total &middot; totalCashea * 100 / total : 0));
-        var pctML = ttsNum(ml.porcentaje || (total &middot; totalML * 100 / total : 0));
+        var pctCashea = ttsNum(cashea.porcentaje || (total ? totalCashea * 100 / total : 0));
+        var pctML = ttsNum(ml.porcentaje || (total ? totalML * 100 / total : 0));
         var analysts = {};
         function addAnalyst(channel, list) {
             for (var i = 0; i < list.length; i++) {
@@ -5109,10 +5251,10 @@
         }
         if (casheaAnalysts) promedios.push('Cashea promedio por analista: ' + ttsFixed(totalCashea / casheaAnalysts, 1) + '; ' + ttsFixed(totalCashea / casheaAnalysts / dias, 1) + '/día');
         if (mlAnalysts) promedios.push('Mercado Libre promedio por analista: ' + ttsFixed(totalML / mlAnalysts, 1) + '; ' + ttsFixed(totalML / mlAnalysts / dias, 1) + '/día');
-        var promediosText = promedios.length &middot; promedios.join('. ') + '.' : 'No hay promedios ATC disponibles.';
+        var promediosText = promedios.length ? promedios.join('. ') + '.' : 'No hay promedios ATC disponibles.';
 
-        var topsText = analystList.length &middot; 'Todos los analistas, ordenados por volumen acumulado: ' + analystList.map(function (a, i) {
-            var share = total &middot; a.total * 100 / total : 0;
+        var topsText = analystList.length ? 'Todos los analistas, ordenados por volumen acumulado: ' + analystList.map(function (a, i) {
+            var share = total ? a.total * 100 / total : 0;
             return (i + 1) + '. ' + a.nombre + ', total ' + nf(a.total) + '; ' + ttsFixed(a.total / dias, 1) + '/día; Cashea ' + nf(a.cashea) + '; Mercado Libre ' + nf(a.ml) + '; participación ' + ttsFixed(share, 1) + '%';
         }).join('; ') + '.' : 'No hay listado de analistas disponible.';
 
@@ -5127,7 +5269,7 @@
         if (best.length) mesesParts.push('Mejores meses Cashea + Mercado Libre: ' + best.map(function (m, i) { return (i + 1) + '. ' + m.name + ', ' + nf(m.value); }).join('; '));
         if (bestCashea) mesesParts.push('Pico Cashea: ' + bestCashea.name + ', ' + nf(bestCashea.value));
         if (bestML) mesesParts.push('Pico Mercado Libre: ' + bestML.name + ', ' + nf(bestML.value));
-        var mesesText = mesesParts.length &middot; mesesParts.join('. ') + '.' : 'No hay serie mensual suficiente para listar mejores meses.';
+        var mesesText = mesesParts.length ? mesesParts.join('. ') + '.' : 'No hay serie mensual suficiente para listar mejores meses.';
         return [
             ttsSummary('promedios', 'Promedios diarios y totales', ttsFindEl(source, 'PROMEDIO DIARIO POR ANALISTA') || source, promediosText),
             ttsSummary('todos_los_top', 'Todos los top', ttsFindEl(source, 'Tendencia mensual') || source, topsText),
@@ -5142,13 +5284,13 @@
             if (!root) return out;
             var rows = root.children;
             for (var i = 0; i < rows.length && out.length < 3; i++) {
-                var head = rows[i].querySelector &middot; rows[i].querySelector('div') : null;
-                var spans = head &middot; head.querySelectorAll('span') : [];
+                var head = rows[i].querySelector ? rows[i].querySelector('div') : null;
+                var spans = head ? head.querySelectorAll('span') : [];
                 if (spans.length < 2) continue;
                 var name = (spans[0].textContent || '').replace(/[🥇🥈🥉]/g, '').trim();
                 var rawValue = (spans[1].textContent || '').trim();
                 var num = rawValue.match(/\d[\d.,]*/);
-                out.push({ nombre: name, valor: num &middot; num[0] : rawValue });
+                out.push({ nombre: name, valor: num ? num[0] : rawValue });
             }
             return out;
         }
@@ -5184,12 +5326,12 @@
         if (novTotal) promedios.push('Solicitudes noviembre: ' + nf(novTotal));
         if (total && total !== novTotal) promedios.push('Total registrado noviembre: ' + nf(total));
         if (usuarios) promedios.push('Usuarios noviembre: ' + nf(usuarios) + '; promedio por usuario ' + ttsFixed(novTotal / usuarios, 1) + ' solicitudes');
-        if (oct) promedios.push('Octubre: ' + nf(oct) + '; noviembre vs octubre ' + (cambioM &middot; cambioM[1] + ' (' + cambioM[2] + '%)' : nf(novTotal - oct)));
+        if (oct) promedios.push('Octubre: ' + nf(oct) + '; noviembre vs octubre ' + (cambioM ? cambioM[1] + ' (' + cambioM[2] + '%)' : nf(novTotal - oct)));
         if (efectividad !== '') promedios.push('Efectividad Compras: ' + efectividad + '%');
         promedios.push('No concretadas y sin respuesta: ' + nf(noConcretadas + sinRespuesta));
-        promedios.push('No concretadas por ventas: ' + nf(noVentas) + (noVentasPct &middot; ', ' + noVentasPct : ''));
-        promedios.push('Sin respuesta de compras: ' + nf(sinRespuesta) + (sinRespuestaPct &middot; ', ' + sinRespuestaPct : ''));
-        if (procesadas) promedios.push('Procesadas por Compras: ' + nf(procesadas) + '; porcentaje gestionado ' + (procesadasPctM &middot; procesadasPctM[1] : ttsFixed(procesadas * 100 / (novTotal || procesadas), 1)) + '%');
+        promedios.push('No concretadas por ventas: ' + nf(noVentas) + (noVentasPct ? ', ' + noVentasPct : ''));
+        promedios.push('Sin respuesta de compras: ' + nf(sinRespuesta) + (sinRespuestaPct ? ', ' + sinRespuestaPct : ''));
+        if (procesadas) promedios.push('Procesadas por Compras: ' + nf(procesadas) + '; porcentaje gestionado ' + (procesadasPctM ? procesadasPctM[1] : ttsFixed(procesadas * 100 / (novTotal || procesadas), 1)) + '%');
         promedios.push('Solicitudes canceladas: ' + nf(canceladas));
         if (mensajes) promedios.push('Mensajes contestados: ' + nf(mensajes));
         if (msgsPerM) promedios.push('Promedio de mensajes por solicitud: ' + msgsPerM[1]);
@@ -5204,10 +5346,10 @@
         var analistaSol = ttsText('sol-analista-sol');
         var analistaMsgs = ttsText('sol-analista-msgs');
         var supervisor = (ttsText('sol-supervisor') || '').replace(/^.*?:\s*/, '').trim();
-        var topsExtra = [supervisor &middot; 'Supervisor de Tienda y Ventas: ' + supervisor : null].filter(Boolean);
+        var topsExtra = [supervisor ? 'Supervisor de Tienda y Ventas: ' + supervisor : null].filter(Boolean);
         if (analistaNombre) topsExtra.push('Analista de Compras destacado: ' + analistaNombre + ', ' + analistaSol + ' solicitudes respondidas, ' + analistaMsgs + ' mensajes');
         var topsText = [rankingText('Top 3 noviembre', novTop), rankingText('Top 3 histórico Ene–Nov', historico)].concat(topsExtra).join('. ') + '.';
-        var mesesText = 'No aparece desglose mensual ni ranking de mejores meses en esta ventana. Disponibles: noviembre ' + (novTotal &middot; nf(novTotal) : 'sin total') + '; octubre ' + (oct &middot; nf(oct) : 'sin total') + '; top histórico Ene–Nov.';
+        var mesesText = 'No aparece desglose mensual ni ranking de mejores meses en esta ventana. Disponibles: noviembre ' + (novTotal ? nf(novTotal) : 'sin total') + '; octubre ' + (oct ? nf(oct) : 'sin total') + '; top histórico Ene–Nov.';
         var holder = panel.querySelector('div[style*="grid-template-columns:1.4fr"]') || panel;
         var left = holder.children[0] || holder;
         var mid = holder.children[1] || holder;
@@ -5225,8 +5367,8 @@
         for (var p = 0; p < 5; p++) {
             var nameEl = document.querySelectorAll('[data-prov-name]')[p];
             var monto = ttsText('prov-' + p + '-monto');
-            var providerName = nameEl &middot; (nameEl.textContent || '').trim() : '';
-            if (providerName || monto) providers.push((p + 1) + '. ' + (providerName === 'Nexusm2' &middot; 'Nexusm dos' : providerName) + ', ' + monto);
+            var providerName = nameEl ? (nameEl.textContent || '').trim() : '';
+            if (providerName || monto) providers.push((p + 1) + '. ' + (providerName === 'Nexusm2' ? 'Nexusm dos' : providerName) + ', ' + monto);
         }
         var period = [
             { nombre: 'Jonathan Suniaga', ordenes: ttsNum(ttsText('odoo-jonathan-ops')), lineas: ttsNum(ttsText('odoo-jonathan-lineas')) },
@@ -5270,7 +5412,7 @@
     /* ---------- Almacén diagnóstico ---------- */
     function almacenSummarySections(panel) {
         var monthly = {};
-        TTS_MESES.forEach(function (m) { var el = ttsEl('val-alm-' + m); monthly[m] = el &middot; ttsNum(el.textContent) : 0; });
+        TTS_MESES.forEach(function (m) { var el = ttsEl('val-alm-' + m); monthly[m] = el ? ttsNum(el.textContent) : 0; });
         var best = ttsBestMonths(monthly, 3);
         var promediosText = 'Diagnóstico operativo Ene–Nov 2026. ' +
             'Carga por auxiliar: 105.3 operaciones/día; 117,981 ops imputadas; promedio por día hábil. ' +
@@ -5287,7 +5429,7 @@
             'Mauricio Sevilla ene–ago, 18,444, 109.8/día; ' +
             'Jimmy Vera sep–nov, 7,170, 113.8/día. ' +
             'Top 3 operaciones por auxiliar ya detallado.';
-        var mesesText = best.length &middot; 'Mejores meses por operaciones procesadas: ' + best.map(function (m, i) { return (i + 1) + '. ' + m.name + ', ' + nf(m.value); }).join('; ') + '. ' +
+        var mesesText = best.length ? 'Mejores meses por operaciones procesadas: ' + best.map(function (m, i) { return (i + 1) + '. ' + m.name + ', ' + nf(m.value); }).join('; ') + '. ' +
             'En envíos: mayo, abril, marzo. En despachos: noviembre, septiembre, octubre. En almacenista promedio: noviembre, marzo, octubre.' : 'No hay serie mensual suficiente.';
         return [
             ttsSummary('promedios', 'Promedios', panel, promediosText),
@@ -5308,17 +5450,17 @@
         var totalPedidos = ttsNum(d.total_pedidos || 33075);
         var enviosTotal = 12158, enviosProm = 1105, enviosAvgDia = 54.5;
         var iraMatch = rendered.match(/([\d.,]+)%\s*IRA/i);
-        var ira = iraMatch &middot; iraMatch[1] : '98.7';
+        var ira = iraMatch ? iraMatch[1] : '98.7';
         var iraBestM = rendered.match(/[▲↑].*?([A-Za-zÁÉÍÓÚ]+)\s+([\d.,]+)%/i);
         var bestVentas = ttsBestMonths(d.mensual || {}, 3);
         var promediosText = [
-            'Ene–Nov 2026. Compras de inversión ' + (comprasM &middot; ttsMoney(ttsNum(comprasM[1]) * 1000) : 'según tablero') + '; ' + (comprasOrdenesM &middot; nf(ttsNum(comprasOrdenesM[1])) + ' órdenes de compra' : 'órdenes de compra según tablero') + '; promedio por orden ' + (comprasPromM &middot; ttsMoney(ttsNum(comprasPromM[1]) * 1000) : 'según tablero') + '; promedio mensual compras ' + (comprasM &middot; ttsMoney(ttsNum(comprasM[1]) * 1000 / 11) : 'no disponible'),
+            'Ene-Nov 2026. Compras de inversi?n ' + (comprasM ? ttsMoney(ttsNum(comprasM[1]) * 1000) : 'seg?n tablero') + '; ' + (comprasOrdenesM ? nf(ttsNum(comprasOrdenesM[1])) + ' ?rdenes de compra' : '?rdenes de compra seg?n tablero') + '; promedio por orden ' + (comprasPromM ? ttsMoney(ttsNum(comprasPromM[1]) * 1000) : 'no disponible') + '; promedio mensual compras ' + (comprasM ? ttsMoney(ttsNum(comprasM[1]) * 1000 / 11) : 'no disponible'),
             'Ventas netas ' + ttsMoney(ventasTotal) + '; variación ' + variacion + '% vs 2025; pedidos ' + nf(totalPedidos) + '; promedio mensual ventas ' + ttsMoney(ventasTotal / 11) + '; pedido promedio ' + ttsMoneyCents(ventasTotal / (totalPedidos || 1)) + '; pedidos mensuales promedio ' + ttsFixed(totalPedidos / 11, 1),
             'Envíos despachados ' + nf(enviosTotal) + '; noviembre 1,194; promedio mensual ' + nf(enviosProm) + '; promedio diario hábil ' + enviosAvgDia,
             'Exactitud de inventarios IRA ' + ira + '%; acumulado verificado 98.79%; diferencias 135; SKU contados 11,496; exactos 11,357; mejor mes octubre 99.8%'
         ].join('. ') + '.';
         var tops = '5 unidades operativas. Todos los top disponibles: Compras, ventas, ATC/digital, almacén/despacho y transporte. Compras $3,341,000; ventas $4,466,000; ATC/digital 12,158; almacén/despacho 118,759; transporte 2,025. ' +
-            (bestVentas.length &middot; 'Top 3 meses de ventas: ' + bestVentas.map(function (m, i) { return (i + 1) + '. ' + m.name + ', ' + ttsMoney(m.value); }).join('; ') : '') + '.';
+            (bestVentas.length ? 'Top 3 meses de ventas: ' + bestVentas.map(function (m, i) { return (i + 1) + '. ' + m.name + ', ' + ttsMoney(m.value); }).join('; ') : '') + '.';
         var mesesParts = [];
         if (bestVentas.length) mesesParts.push('Ventas: ' + bestVentas.map(function (m, i) { return (i + 1) + '. ' + m.name + ', ' + ttsMoney(m.value); }).join('; '));
         mesesParts.push('Envíos: mayo, abril, marzo');
@@ -5342,17 +5484,17 @@
         var best = ttsBestMonths(m, 3);
         var varMonths = TTS_MESES.map(function (k) {
             var actual = ttsNum(m[k]), prev = ttsNum(m25[k]);
-            var pct = prev &middot; (actual - prev) * 100 / prev : 0;
+            var pct = prev ? (actual - prev) * 100 / prev : 0;
             return { key:k, name:ttsMonthName(k), value:actual, variacion:pct, previo:prev };
         }).filter(function (x) { return x.previo > 0; });
         var bestVariation = varMonths.slice().sort(function (a, b) { return b.variacion - a.variacion; }).slice(0, 3);
         var worst = varMonths.slice().sort(function (a, b) { return a.variacion - b.variacion; })[0];
-        var promediosText = 'Ventas mensuales Ene–Nov 2026 vs 2025. Total 2026 ' + ttsMoney(total) + '; promedio mensual ' + ttsMoney(total / numMeses) + '; promedio diario hábil ' + ttsMoney(total / 223) + '; promedio por mes 2025 ' + (total25 &middot; ttsMoney(total25 / numMeses) : 'no disponible') + '; variación interanual ' + ttsFixed(ttsNum(d.variacion_pct || 0), 1) + '%.';
+        var promediosText = 'Ventas mensuales Ene–Nov 2026 vs 2025. Total 2026 ' + ttsMoney(total) + '; promedio mensual ' + ttsMoney(total / numMeses) + '; promedio diario hábil ' + ttsMoney(total / 223) + '; promedio por mes 2025 ' + (total25 ? ttsMoney(total25 / numMeses) : 'no disponible') + '; variación interanual ' + ttsFixed(ttsNum(d.variacion_pct || 0), 1) + '%.';
         var topsText = [];
         if (best.length) topsText.push('Top 3 meses por venta 2026: ' + best.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + ttsMoney(x.value); }).join('; '));
         if (bestVariation.length) topsText.push('Top 3 mejores variaciones vs 2025: ' + bestVariation.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + ttsFixed(x.variacion, 1) + '%, venta ' + ttsMoney(x.value) + ', 2025 ' + ttsMoney(x.previo); }).join('; '));
         if (worst) topsText.push('Mes más bajo por variación: ' + worst.name + ', ' + ttsFixed(worst.variacion, 1) + '%');
-        var mesesText = best.length &middot; 'Mejores meses por venta: ' + best.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + ttsMoney(x.value); }).join('; ') + '. Mejores meses por variación interanual se listan en todos los top.' : 'No hay serie mensual.';
+        var mesesText = best.length ? 'Mejores meses por venta: ' + best.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + ttsMoney(x.value); }).join('; ') + '. Mejores meses por variación interanual se listan en todos los top.' : 'No hay serie mensual.';
         return [
             ttsSummary('promedios', 'Promedios', panel, promediosText),
             ttsSummary('todos_los_top', 'Todos los top', panel, topsText.join('. ') + '.'),
@@ -5363,7 +5505,7 @@
     /* ---------- Inventarios ---------- */
     function inventariosSummarySections(panel) {
         var rendered = ttsRendered(panel);
-        function grab(rx, fallback) { var m = rendered.match(rx); return m &middot; m[1] : (fallback || ''); }
+        function grab(rx, fallback) { var m = rendered.match(rx); return m ? m[1] : (fallback || ''); }
         var monthly = {}, i = 0, m, re;
         var accuracyRendered = rendered.split(/SKU por mes/i)[0] || rendered;
         re = /(\d+(?:\.\d+)?)\s*(ENE|FEB|MAR|ABR|MAY|JUN|JUL|AGO|SEP|OCT|NOV)/g;
@@ -5393,7 +5535,7 @@
             'SKU activos Odoo ' + nf(skuActivos) + '; marcas contabilizadas ' + nf(marcas) + '; SKU por mes promedio ' + ttsFixed(Object.keys(skuMonthly).reduce(function(s,k){return s+ttsNum(skuMonthly[k]);},0) / (Object.keys(skuMonthly).length || 1), 1)
         ].join('. ') + '.';
         var topsText = 'Todos los top disponibles: mejor mes octubre 99.80%; segundo febrero 99.77%; noviembre 99.59%; acumulado Ene–Nov 98.79%; SKU activos ' + nf(skuActivos) + '; marcas contabilizadas ' + nf(marcas) + '; SKU con mayor volumen por mes no se listan si no hay ranking SKU.';
-        var mesesText = best.length &middot; 'Mejores meses por IRA: ' + best.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + ttsFixed(x.value, 2) + '%'; }).join('; ') + '.' : 'No hay serie mensual.';
+        var mesesText = best.length ? 'Mejores meses por IRA: ' + best.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + ttsFixed(x.value, 2) + '%'; }).join('; ') + '.' : 'No hay serie mensual.';
         if (skuBest.length) mesesText += ' Meses con más SKU contados: ' + skuBest.map(function (x, i) { return (i + 1) + '. ' + x.name + ', ' + nf(x.value); }).join('; ') + '.';
         return [
             ttsSummary('promedios', 'Promedios', panel, promediosText),
@@ -5463,7 +5605,7 @@
             'Transporte Ene–Nov 2026. Operaciones totales ' + nf(total) + '; promedio mensual ' + nf(avg) + '; promedio diario hábil ' + ttsFixed(total / 223, 2) + '; 223 días hábiles.',
             'Camioneta Panel Rene Medina: ' + nf(reneTotal) + ' ops; ' + renePct + '; actividad principal ' + reneAct + ', ' + nf(reneTopOps) + '; ocupación jornada 90.8%; productividad promedio diario 7.26h; tiempo libre 0.74h; total horas ocupadas 1,618; horas libres 164.1.',
             'Moto Juan Márquez: ' + nf(juanTotal) + ' ops; ' + juanPct + '; actividad principal ' + juanAct + ', ' + nf(juanTopOps) + '; ocupación jornada 56%; productividad promedio diario 4.48h; tiempo libre 3.52h; total horas ocupadas 999.9; horas libres 785.',
-            renderedProd.indexOf('GASOLINA') !== -1 &middot; 'Gasolina informada aparte; camioneta gasolina 2 veces por semana 20 min; moto aproximadamente 15 min cada 2 días.' : ''
+            renderedProd.indexOf('GASOLINA') !== -1 ? 'Gasolina informada aparte; camioneta gasolina 2 veces por semana 20 min; moto aproximadamente 15 min cada 2 días.' : ''
         ].filter(Boolean).join('. ') + '.';
         var actividades = [
             'ENVIOS COURIER Envíos de Mercancía Venta Digital 477 23.6%',
@@ -5492,7 +5634,7 @@
         var rendered = ttsRendered(panel);
         var hasPending = /EN DESARROLLO|PR[OÓ]XIMAMENTE|ESPACIO RESERVADO|A[UÚ]N NO LISTAS/i.test(rendered);
         var msg = (label || 'Esta ventana') + ': no hay promedios, tops ni mejores meses publicados. ' +
-            (hasPending &middot; 'Módulo en desarrollo o próximamente; las cifras se incorporarán en una próxima actualización.' : 'No hay serie mensual ni ranking con datos en esta ventana.') +
+            (hasPending ? 'M?dulo en desarrollo o pr?ximamente; las cifras se incorporar?n en una pr?xima actualizaci?n.' : 'No hay serie mensual ni ranking con datos en esta ventana.') +
             ' No se inventan datos. Información disponible: ' + rendered.replace(/🔊\s*Escuchar/g, '').slice(0, 900);
         return [
             ttsSummary('promedios', 'Promedios', panel, 'No hay promedios disponibles en esta ventana. ' + msg),
@@ -5504,7 +5646,7 @@
     /* Lectura normal: todo el contenido textual de la ventana, sin resumen */
     function fullPanelSections(panel, label) {
         var nodes = [];
-        var children = panel &middot; panel.children : [];
+        var children = panel ? panel.children : [];
         for (var i = 0; i < children.length; i++) {
             var c = children[i];
             if (!c || c.nodeType !== 1) continue;
@@ -5627,7 +5769,7 @@
         }
 
         function revealSlide(el) {
-            var slide = el.closest &middot; el.closest('.slide') : null;
+            var slide = el.closest ? el.closest('.slide') : null;
             if (!slide || slide.classList.contains('active')) return;
             var m = (slide.id || '').match(/^slide-(\d+)$/);
             if (m && typeof window.showSlide === 'function') {
@@ -5638,10 +5780,10 @@
         }
 
         function revealSubPanel(el) {
-            var sub = el.closest &middot; el.closest('.sub-panel') : null;
+            var sub = el.closest ? el.closest('.sub-panel') : null;
             if (!sub || sub.classList.contains('active')) return;
             var m = (sub.id || '').match(/^sub-panel-(\d+)-(.+)$/);
-            var root = m &middot; document.getElementById('slide-' + m[1]) : (sub.parentElement || document);
+            var root = m ? document.getElementById('slide-' + m[1]) : (sub.parentElement || document);
             if (root.querySelectorAll) {
                 root.querySelectorAll('.sub-panel').forEach(function (s) { s.classList.remove('active'); });
                 root.querySelectorAll('.sub-tab-btn').forEach(function (b) { b.classList.remove('active'); });
@@ -5659,10 +5801,10 @@
         }
 
         function revealCollapsible(el) {
-            var detail = el.closest &middot; el.closest('.compras-ventana-detalle') : null;
+            var detail = el.closest ? el.closest('.compras-ventana-detalle') : null;
             if (!detail || !detail.hidden) return;
             var card = detail.closest('.compras-ventana');
-            var head = card &middot; card.querySelector('.compras-ventana-head') : null;
+            var head = card ? card.querySelector('.compras-ventana-head') : null;
             detail.hidden = false;
             if (head) head.setAttribute('aria-expanded', 'true');
         }
@@ -5674,7 +5816,7 @@
             if (!visible) { laser.classList.remove('visible'); } else { laser.classList.add('visible'); }
             /* Punto fuera del contenido: preferentemente sobre el bloque; si no hay espacio, debajo. */
             var x = rect.left + Math.min(32, Math.max(8, rect.width / 2));
-            var y = rect.top >= 30 &middot; rect.top - 14 : rect.top + rect.height + 14;
+            var y = rect.top >= 30 ? rect.top - 14 : rect.top + rect.height + 14;
             var vw = window.innerWidth || document.documentElement.clientWidth || 0;
             var vh = window.innerHeight || document.documentElement.clientHeight || 0;
             if (vw) x = Math.max(12, Math.min(x, vw - 12));
@@ -5711,11 +5853,11 @@
             if (!el || el.nodeType !== 1) return;
             clear();
             injectStyles();
-            var sub = el.closest &middot; el.closest('.sub-panel') : null;
-            var slide = el.closest &middot; el.closest('.slide') : null;
+            var sub = el.closest ? el.closest('.sub-panel') : null;
+            var slide = el.closest ? el.closest('.slide') : null;
             var win = sub || slide || el;
             current = win;
-            labelText = 'Leyendo aquí' + (label &middot; ' · ' + label : '');
+            labelText = 'Leyendo aqu?' + (label ? ' ? ' + label : '');
             mark(slide, 'tts-reading-slide');
             mark(sub, 'tts-reading-window');
             mark(sub, 'tts-reading-highlight');
@@ -5785,10 +5927,10 @@
             if (state.paused) { state.waiting = true; return; }
             if (state.i >= state.queue.length) { finish(); return; }
             var item = state.queue[state.i];
-            var txt = typeof item === 'string' &middot; item : item.text;
-            var sec = typeof item === 'string' &middot; null : item.sec;
+            var txt = typeof item === 'string' ? item : item.text;
+            var sec = typeof item === 'string' ? null : item.sec;
             if (sec && state.locatedSection !== sec) {
-                var target = sec.host && sec.host.nodeType === 1 &middot; sec.host : panel;
+                var target = sec.host && sec.host.nodeType === 1 ? sec.host : panel;
                 if (sec.locator && sec.locator.nodeType === 1) target = sec.locator;
                 try { TtsLocator.show(target, sec.label || state.label); } catch (e) {}
                 state.locatedSection = sec;
@@ -5798,7 +5940,7 @@
             var u = new SpeechSynthesisUtterance(txt);
             var v = pickVoice();
             if (v) u.voice = v;
-            u.lang = (v && v.lang) &middot; v.lang : 'es-VE';
+            u.lang = (v && v.lang) ? v.lang : 'es-VE';
             u.rate = state.rate;
             u.pitch = 1;
             u.volume = 1;
@@ -5969,7 +6111,7 @@
         if (ui.stop) ui.stop.addEventListener('click', function () { stopAll(false); });
         if (ui.rate) ui.rate.addEventListener('change', function () {
             state.rate = parseFloat(ui.rate.value) || 1.15;
-            setStatus('Velocidad: ' + (state.rate < 1 &middot; 'lenta' : state.rate > 1 &middot; 'rápida' : 'moderada'));
+            setStatus('Velocidad: ' + (state.rate < 1 ? 'lenta' : state.rate > 1 ? 'rápida' : 'moderada'));
         });
 
         registry.push(api);
