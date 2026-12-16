@@ -20,7 +20,7 @@
       --on-dark:#FFFFFF; --on-dark-2:#C3C8E0; --on-dark-3:#8088AD;
       --ok:#2FBF71; --rec:#FF3B30;
 
-      /* Tokens semÃ¡nticos del tablero */
+      /* Tokens semánticos del tablero */
       --bg:var(--paper); --surface:var(--white); --surface-2:#F7F8FC;
       --muted:var(--ink-3);
       --line:var(--line-light);
@@ -60,9 +60,15 @@
       min-height:100vh;border-right:1px solid var(--line-dark);
       display:flex;flex-direction:column;gap:0;
     }
-    .brand{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:34px}
-    .brand-logo{width:min(196px,100%);height:auto;display:block}
-    .brand p{margin:0;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+    .brand{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+    .logo{
+      width:48px;height:48px;flex:0 0 auto;display:grid;place-items:center;
+      background:var(--orange);color:var(--night-950);
+      font-family:var(--font-display);font-weight:900;font-size:17px;letter-spacing:.02em;
+      clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+    }
+    .brand h1{font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:.16em;color:var(--white)}
+    .brand p{margin-top:4px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
     .nav-title{
       font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
       color:var(--on-dark-3);margin:0 6px 10px;display:flex;align-items:center;gap:8px;
@@ -93,25 +99,25 @@
 
     .main{min-width:0;background:var(--paper);padding:0 var(--gutter) 46px;min-height:100vh}
     .topbar{
-      margin:0 calc(var(--gutter) * -1) 26px;padding:30px var(--gutter) 26px;
+      margin:0 calc(var(--gutter) * -1) 20px;padding:18px var(--gutter) 16px;
       background:
         radial-gradient(1100px 280px at 88% -30%, rgba(244,121,32,.28), transparent 62%),
         var(--night-900);
       color:var(--on-dark);border-bottom:3px solid var(--orange);
-      display:flex;justify-content:space-between;gap:22px;align-items:flex-end;flex-wrap:wrap;
+      display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;
     }
-    .title{max-width:760px}
-    .title h2{font-family:var(--font-display);font-size:clamp(22px,2.2vw,33px);font-weight:800;letter-spacing:-.015em;color:var(--white)}
+    .title{max-width:820px}
+    .title h2{font-family:var(--font-display);font-size:clamp(16px,1.35vw,19px);font-weight:800;letter-spacing:-.01em;color:var(--white)}
     .title h2::before{
-      content:'OnProtec / SupervisiÃ³n de planta fÃ­sica';
-      display:block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.18em;
-      text-transform:uppercase;color:var(--orange);margin-bottom:10px;
+      content:'OnProtec / Supervisión de planta física';
+      display:block;font-family:var(--font-mono);font-size:8.5px;font-weight:600;letter-spacing:.18em;
+      text-transform:uppercase;color:var(--orange);margin-bottom:6px;
     }
-    .title p{margin-top:10px;color:var(--on-dark-2);font-size:14px;max-width:72ch}
-    .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .title p{margin-top:5px;color:var(--on-dark-2);font-size:11.5px;line-height:1.45;max-width:95ch}
+    .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
     .pill{
       background:rgba(255,255,255,.05);border:1px solid var(--line-dark);
-      padding:8px 12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.02em;
+      padding:5px 9px;font-family:var(--font-mono);font-size:9px;letter-spacing:.02em;
       color:var(--on-dark-2);
       clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
     }
@@ -331,7 +337,7 @@
     .pi-action{display:flex;gap:7px;align-items:flex-start;font-size:12px;font-weight:600;line-height:1.45;color:var(--ink-2)}
     .pi-action .arrow{color:var(--orange-deep);font-weight:800}
 
-    /* ===== LÃ­nea de objetivos ===== */
+    /* ===== Línea de objetivos ===== */
     .timeline{display:flex;flex-direction:column;gap:8px}
     .tl-item{
       display:grid;grid-template-columns:104px 18px 1fr;gap:10px;align-items:stretch;padding:10px 12px;
@@ -384,7 +390,7 @@
     .footer{margin-top:22px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:8px 2px}
     .split{display:flex;gap:8px;flex-wrap:wrap}
 
-    /* ===== AdaptaciÃ³n ===== */
+    /* ===== Adaptación ===== */
     @media (max-width:1440px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media (max-width:1280px){.grid-2,.grid-3{grid-template-columns:1fr}.evidence-grid{grid-template-columns:repeat(2,1fr)}}
     @media (max-width:980px){
