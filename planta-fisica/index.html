@@ -1094,17 +1094,18 @@
     }
 
     function matchesFilters(record){
-      const sede = document.getElementById('filterSede').value;
-      const area = document.getElementById('filterArea').value;
-      const status = document.getElementById('filterStatus').value;
-      const text = document.getElementById('filterText').value.trim().toLowerCase();
+      const norm = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+      const sede = norm(document.getElementById('filterSede').value);
+      const area = norm(document.getElementById('filterArea').value);
+      const status = norm(document.getElementById('filterStatus').value);
+      const text = norm(document.getElementById('filterText').value);
       const recordArea = record.area || record.dataset?.area || '';
       const recordAreas = record.dataset?.multiArea ? record.dataset.multiArea.split('|') : [recordArea];
-      const recordText = [record.id, record.sede || record.dataset?.sede, record.area || record.dataset?.area, record.task, record.follow].filter(Boolean).join(' ').toLowerCase();
-      const haySede = !sede || record.sede === sede || record.dataset?.sede === sede;
-      const hayArea = !area || recordAreas.includes(area);
-      const hayStatus = !status || record.status === status || record.dataset?.status === status;
-      const hayText = !text || recordText.includes(text) || (record.textContent || '').toLowerCase().includes(text);
+      const recordText = [record.id, record.sede || record.dataset?.sede, record.area || record.dataset?.area, record.task, record.follow].filter(Boolean).join(' ');
+      const haySede = !sede || norm(record.sede || record.dataset?.sede) === sede;
+      const hayArea = !area || recordAreas.some(a => norm(a) === area);
+      const hayStatus = !status || norm(record.status || record.dataset?.status) === status;
+      const hayText = !text || norm(recordText).includes(text) || norm(record.textContent).includes(text);
       return haySede && hayArea && hayStatus && hayText;
     }
 
