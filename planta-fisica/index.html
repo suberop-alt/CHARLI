@@ -992,6 +992,7 @@
    today.setHours(0, 0, 0, 0);
    const alerts = [];
    document.querySelectorAll('#climatizacionTable tbody tr[data-sede], #extintoresTable tbody tr[data-sede]').forEach(row => {
+    if (!matchesFilters(row)) return;
     const pill = row.querySelector('.next-maint');
     if (!pill || !row.dataset.due) return;
     const due = new Date(row.dataset.due + 'T00:00:00');
@@ -1230,6 +1231,8 @@
      tbody.appendChild(empty);
     }
    });
+
+   updateMaintenanceAlerts();
 
    if (route) {
     const targetId = sectionForArea(document.getElementById('filterArea').value);
