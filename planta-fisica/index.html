@@ -176,6 +176,13 @@
     .btn:hover{background:var(--orange-hot);border-color:var(--orange-hot)}
     .btn.secondary{background:transparent;color:var(--white);border-color:var(--line-dark-strong)}
     .btn.secondary:hover{border-color:var(--orange);color:var(--orange)}
+    .filter-summary{
+      margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;
+      padding:6px 10px;background:rgba(244,121,32,.14);border:1px solid rgba(244,121,32,.4);
+      color:var(--orange);font-family:var(--font-mono);font-size:9.5px;font-weight:600;
+      letter-spacing:.05em;text-transform:uppercase;max-width:100%;
+    }
+    .filter-summary[hidden]{display:none}
 
     /* ===== Secciones ===== */
     .section{display:none}.section.active{display:block;animation:fadeUp .35s var(--ease)}
@@ -496,42 +503,46 @@
         <label for="filterArea">Sistema / área</label>
         <select id="filterArea">
           <option value="">Todos los sistemas</option>
-          <option>Iluminación</option>
-          <option>Climatización</option>
-          <option>Extinción de incendios</option>
-          <option>Imagen corporativa y pintura</option>
-          <option>Mantenimiento general</option>
-          <option>Mobiliario y adecuación</option>
-          <option>Inventario y minidepósito</option>
-          <option>Seguridad industrial</option>
-          <option>Vitrinas y exhibición</option>
-          <option>Showrooms</option>
-          <option>Fachada y área externa</option>
-          <option>Almacenaje y logística</option>
+          <optgroup label="Climatización y extinción">
+            <option>Climatización</option>
+            <option>Extinción de incendios</option>
+          </optgroup>
+          <optgroup label="Iluminación">
+            <option>Iluminación</option>
+          </optgroup>
+          <optgroup label="Obras e imagen">
+            <option>Imagen corporativa y pintura</option>
+            <option>Mobiliario y adecuación</option>
+            <option>Vitrinas y exhibición</option>
+            <option>Showrooms</option>
+            <option>Fachada y área externa</option>
+          </optgroup>
+          <optgroup label="Mantenimiento y operación">
+            <option>Mantenimiento general</option>
+            <option>Seguridad industrial</option>
+          </optgroup>
+          <optgroup label="Inventario y almacén">
+            <option>Inventario y minidepósito</option>
+            <option>Almacenaje y logística</option>
+          </optgroup>
         </select>
       </div>
       <div class="field">
         <label for="filterStatus">Estado</label>
         <select id="filterStatus">
           <option value="">Todos los estados</option>
-          <option>Ejecutado</option>
-          <option>Operativo</option>
-          <option>Verificado</option>
-          <option>Aprobado</option>
-          <option>Implementado</option>
-          <option>Pendiente</option>
-          <option>En evaluación</option>
-          <option>Crítico</option>
-          <option>Vencido</option>
-          <option>Resuelto</option>
+          <option value="completado">Operativo / completado</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="evaluacion">En evaluación</option>
+          <option value="critico">Crítico / vencido</option>
         </select>
       </div>
       <div class="field">
         <label for="filterText">Buscar actividad o equipo</label>
-        <input id="filterText" type="search" placeholder="Ej. HUMA, vitrina, extintor, pintura..." />
+        <input id="filterText" type="search" placeholder="Ej. HUMA, vitrina, extintor, pintura... (varias palabras)" />
       </div>
-      <button class="btn" id="btnApply">Aplicar filtros</button>
       <button class="btn secondary" id="btnReset">Limpiar</button>
+      <span id="activeFilterBadge" class="filter-summary" hidden></span>
     </div>
 
     <section id="resumen" class="section active">
@@ -795,7 +806,7 @@
     <section id="proyectos" class="section">
       <div class="card panel" style="margin-bottom:18px">
         <div class="panel-header">
-          <div><h3>Agenda integral de proyectos, mantenimiento y actividades</h3><p>Use los filtros del encabezado para enfocar la tabla por sede, sistema, estado o palabra clave.</p></div>
+          <div><h3>Agenda integral de proyectos, mantenimiento y actividades</h3><p>Los filtros del encabezado se aplican al instante en todas las vistas: sede, sistema, estado y búsqueda libre.</p></div>
           <div class="panel-actions">
             <span class="badge b-brand" id="countRows">0 registros</span>
             <span class="badge b-neutral">Leyenda
@@ -1093,23 +1104,77 @@
       document.getElementById('kpiDone').textContent = projects.filter(p => doneLike.has(p.status)).length;
     }
 
+    const statusGroups = {
+      completado: ['Ejecutado','Operativo','Verificado','Aprobado','Implementado','Resuelto','Disponible'],
+      pendiente: ['Pendiente'],
+      evaluacion: ['En evaluación'],
+      critico: ['Crítico','Vencido']
+    };
+
     function matchesFilters(record){
-      const norm = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+      const norm = v => String(v ?? '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+        .replace(/[\u2080-\u2089]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x2080 + 48))
+        .toLowerCase().trim();
       const sede = norm(document.getElementById('filterSede').value);
       const area = norm(document.getElementById('filterArea').value);
-      const status = norm(document.getElementById('filterStatus').value);
+      const statusRaw = document.getElementById('filterStatus').value;
       const text = norm(document.getElementById('filterText').value);
       const recordArea = record.area || record.dataset?.area || '';
       const recordAreas = record.dataset?.multiArea ? record.dataset.multiArea.split('|') : [recordArea];
-      const recordText = [record.id, record.sede || record.dataset?.sede, record.area || record.dataset?.area, record.task, record.follow].filter(Boolean).join(' ');
+      const recordStatus = record.status || record.dataset?.status || '';
+      const recordText = [record.id, record.sede || record.dataset?.sede, record.area || record.dataset?.area, recordStatus, record.task, record.follow].filter(Boolean).join(' ');
       const haySede = !sede || norm(record.sede || record.dataset?.sede) === sede;
       const hayArea = !area || recordAreas.some(a => norm(a) === area);
-      const hayStatus = !status || norm(record.status || record.dataset?.status) === status;
-      const hayText = !text || norm(recordText).includes(text) || norm(record.textContent).includes(text);
+      const hayStatus = !statusRaw || (statusGroups[statusRaw]
+        ? statusGroups[statusRaw].some(s => norm(s) === norm(recordStatus))
+        : norm(recordStatus) === norm(statusRaw));
+      const tokens = text ? text.split(/\s+/) : [];
+      const hayText = !tokens.length || tokens.every(t => norm(recordText).includes(t) || norm(record.textContent).includes(t));
       return haySede && hayArea && hayStatus && hayText;
     }
 
-    function applyFilters(showResults = false){
+    function sectionForArea(area){
+      const byArea = {'Climatización':'climatizacion','Extinción de incendios':'extincion','Iluminación':'iluminacion'};
+      return byArea[area] || (area ? 'proyectos' : null);
+    }
+
+    function activateSection(id){
+      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === id));
+      document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.target === id));
+      document.getElementById(id)?.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+
+    function visibleSectionCounts(projectRows){
+      const countRows = sel => Array.from(document.querySelectorAll(sel)).filter(r => !r.classList.contains('filter-empty') && r.style.display !== 'none').length;
+      const obras = document.getElementById('obrasIluminacionList');
+      return {
+        resumen: projectRows.length,
+        sedes: countRows('#sedesTable tbody tr'),
+        climatizacion: countRows('#climatizacionTable tbody tr'),
+        extincion: countRows('#extintoresTable tbody tr'),
+        iluminacion: obras ? Array.from(obras.querySelectorAll('li[data-sede]')).filter(i => i.style.display !== 'none').length : 0,
+        proyectos: projectRows.length
+      };
+    }
+
+    function updateFilterSummary(projectRows){
+      const badge = document.getElementById('activeFilterBadge');
+      if (!badge) return;
+      const sede = document.getElementById('filterSede').value;
+      const area = document.getElementById('filterArea').value;
+      const statusSel = document.getElementById('filterStatus');
+      const status = statusSel.value ? (statusSel.selectedOptions[0]?.textContent.trim() || '') : '';
+      const text = document.getElementById('filterText').value.trim();
+      const detail = [sede, area, status, text].filter(Boolean);
+      if (!detail.length) { badge.hidden = true; badge.textContent = ''; return; }
+      const active = document.querySelector('.section.active');
+      const visible = visibleSectionCounts(projectRows)[active?.id] ?? projectRows.length;
+      badge.hidden = false;
+      badge.textContent = `${visible} visibles · ${detail.join(' · ')}`;
+    }
+
+    function applyFilters(route = false){
       const rows = projects.filter(matchesFilters);
       renderTable(rows);
 
@@ -1146,40 +1211,11 @@
         }
       });
 
-      if (showResults) {
-        const area = document.getElementById('filterArea').value;
-        const sectionByArea = {
-          'Climatización': 'climatizacion',
-          'Extinción de incendios': 'extincion',
-          'Iluminación': 'iluminacion'
-        };
-        const targetId = sectionByArea[area] || 'proyectos';
-        document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === targetId));
-        document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.target === targetId));
-        const results = document.getElementById(targetId);
-        if (results) results.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-        let filterBadge = document.getElementById('activeFilterBadge');
-        if (!filterBadge) {
-          filterBadge = document.createElement('span');
-          filterBadge.id = 'activeFilterBadge';
-          filterBadge.className = 'badge b-info';
-          const header = results.querySelector('.panel-header');
-          if (header) header.appendChild(filterBadge);
-        }
-        const activeSede = document.getElementById('filterSede').value;
-        const activeArea = document.getElementById('filterArea').value;
-        const activeStatus = document.getElementById('filterStatus').value;
-        const detail = [activeSede, activeArea, activeStatus].filter(Boolean).join(' · ') || 'Sin filtros';
-        const countBySection = {
-          climatizacion: () => Array.from(document.querySelectorAll('#climatizacionTable tbody tr')).filter(r => r.style.display !== 'none').length,
-          extincion: () => Array.from(document.querySelectorAll('#extintoresTable tbody tr')).filter(r => r.style.display !== 'none').length,
-          sedes: () => Array.from(document.querySelectorAll('#sedesTable tbody tr')).filter(r => r.style.display !== 'none').length,
-          iluminacion: () => rows.length
-        };
-        const visibleCount = countBySection[targetId] ? countBySection[targetId]() : rows.length;
-        filterBadge.textContent = `${visibleCount} registros · ${detail}`;
+      if (route) {
+        const targetId = sectionForArea(document.getElementById('filterArea').value);
+        if (targetId) activateSection(targetId);
       }
+      updateFilterSummary(rows);
     }
 
     function showSection(id){
@@ -1193,22 +1229,15 @@
       const btn = e.target.closest('button[data-target]');
       if(btn) showSection(btn.dataset.target);
     });
-    document.getElementById('btnApply').addEventListener('click', () => applyFilters(true));
     document.getElementById('btnReset').addEventListener('click', () => {
       ['filterSede','filterArea','filterStatus','filterText'].forEach(id => document.getElementById(id).value='');
-      document.getElementById('activeFilterBadge')?.remove();
       applyFilters(false);
     });
-    ['filterSede','filterArea','filterStatus'].forEach(id => {
-      document.getElementById(id).addEventListener('change', () => {
-        const activeSection = document.querySelector('.section.active');
-        applyFilters(activeSection && activeSection.id === 'proyectos');
-      });
+    ['filterSede','filterStatus'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => applyFilters(false));
     });
-    document.getElementById('filterText').addEventListener('input', () => {
-      const activeSection = document.querySelector('.section.active');
-      applyFilters(activeSection && activeSection.id === 'proyectos');
-    });
+    document.getElementById('filterArea').addEventListener('change', () => applyFilters(true));
+    document.getElementById('filterText').addEventListener('input', () => applyFilters(false));
     document.getElementById('filterText').addEventListener('keydown', e => { if(e.key==='Enter') applyFilters(true); });
 
     updateMaintenanceAlerts();
