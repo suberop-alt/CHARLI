@@ -751,11 +751,11 @@
 
   <section id="iluminacion" class="section">
    <div class="grid-2">
-    <div class="card panel">
+    <div class="card panel" data-sede="Torre América — Oficinas Corporativas" data-area="Iluminación">
      <div class="panel-header"><div><h3>Cambio de iluminación ATC — Torre América</h3><p>Proyecto pendiente por ejecutar · Enero 2027.</p></div><span class="badge b-warn">Pendiente</span></div>
      <div class="note"><strong>Alcance:</strong> sustitución de los paneles LED de ATC por luminarias de 36W–48W, 4000K y UGR &lt; 19, para eliminar el exceso lumínico y el reflejo sobre pantallas.</div>
     </div>
-    <div class="card panel">
+    <div class="card panel" data-sede="Torre América — Oficinas Corporativas" data-area="Iluminación">
      <div class="panel-header"><div><h3>Capacidad instalada y evidencia</h3><p>Según ILUMINACION TORRE.xlsx · Hoja1.</p></div></div>
      <div class="table-wrap">
       <table>
@@ -776,7 +776,7 @@
    </div>
    
 
-   <div class="card panel" style="margin-top:16px">
+   <div class="card panel" style="margin-top:16px" data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Iluminación">
     <div class="panel-header">
      <div><h3>Iluminación — Tienda Los Chaguaramos</h3><p>Estado operativo por punto de iluminación · Revisión por observación directa.</p></div>
      <span class="badge b-ok">100% operativo</span>
@@ -1200,6 +1200,14 @@
     const empty = document.getElementById('obrasIluminacionEmpty');
     if (empty) empty.classList.toggle('hidden', visibleItems !== 0);
    }
+
+   const sedeSel = document.getElementById('filterSede').value;
+   const areaSel = document.getElementById('filterArea').value;
+   document.querySelectorAll('#iluminacion .panel[data-sede]').forEach(el => {
+    const okSede = !sedeSel || el.dataset.sede === sedeSel;
+    const okArea = !areaSel || (el.dataset.area || '') === areaSel;
+    el.style.display = (okSede && okArea) ? '' : 'none';
+   });
 
    ['climatizacionTable','extintoresTable','sedesTable'].forEach(tableId => {
     const table = document.getElementById(tableId);
