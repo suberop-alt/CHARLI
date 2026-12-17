@@ -1021,27 +1021,32 @@
      statusEl.textContent = status;
     }
     if (cls === 'due-critical' || cls === 'due-soon') {
-     const sedeLabel = row.querySelector('.site-name').textContent.trim() || row.cells[0].textContent.trim();
+     const sedeLabel = row.dataset.sede || row.querySelector('.site-name').textContent.trim() || row.cells[0].textContent.trim();
      const equipoLabel = row.querySelector('.system-cell').textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '') || row.cells[1].textContent.trim();
-     alerts.push({ level: cls, text: `${sedeLabel} · ${equipoLabel}: ${status}.` });
+     const source = row.closest('table')?.id === 'extintoresTable' ? 'ext' : 'cli';
+     alerts.push({ level: cls, source, text: `${sedeLabel} · ${equipoLabel}: ${status}.` });
     }
    });
 
-   const maintBox = document.getElementById('climatizacionAlert');
-   if (maintBox) {
-    const critical = alerts.filter(a => a.level === 'due-critical');
-    const soon = alerts.filter(a => a.level === 'due-soon');
+   const renderAlerts = (boxId, source) => {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    const list = alerts.filter(a => a.source === source);
+    const critical = list.filter(a => a.level === 'due-critical');
+    const soon = list.filter(a => a.level === 'due-soon');
     if (critical.length) {
-     maintBox.className = 'due-alert';
-     maintBox.textContent = 'ALERTA CRÍTICA: ' + critical.map(a => a.text).join(' ');
+     box.className = 'due-alert';
+     box.textContent = 'ALERTA CRÍTICA: ' + critical.map(a => a.text).join(' ');
     } else if (soon.length) {
-     maintBox.className = 'due-alert amber';
-     maintBox.textContent = 'PRÓXIMO A VENCIMIENTO: ' + soon.map(a => a.text).join(' ');
+     box.className = 'due-alert amber';
+     box.textContent = 'PRÓXIMO A VENCIMIENTO: ' + soon.map(a => a.text).join(' ');
     } else {
-     maintBox.className = 'due-alert hidden';
-     maintBox.textContent = '';
+     box.className = 'due-alert hidden';
+     box.textContent = '';
     }
-   }
+   };
+   renderAlerts('climatizacionAlert', 'cli');
+   renderAlerts('extintoresAlert', 'ext');
   }
 
   function updateDueDates(){
