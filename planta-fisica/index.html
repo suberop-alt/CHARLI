@@ -1,1117 +1,1106 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ONPROTEC | Tablero de Planta Física y Equipos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      /* Paleta OnProtec (maqueta) */
-      --night-950:#070919; --night-900:#0B0E24; --night-850:#10143A; --night-800:#171B4A;
-      --navy:#231E60; --navy-300:#5A57A8;
-      --orange:#F47920; --orange-hot:#FF8B37; --orange-deep:#D5600D; --naranja-fuerte:#C85606;
-      --paper:#F3F4F8; --paper-2:#E9EBF2; --white:#FFFFFF;
-      --ink:#0B0E24; --ink-2:#3B3F5C; --ink-3:#5E6484;
-      --line-light:rgba(11,14,36,.1); --line-light-strong:rgba(11,14,36,.18);
-      --line-dark:rgba(255,255,255,.1); --line-dark-strong:rgba(255,255,255,.18);
-      --on-dark:#FFFFFF; --on-dark-2:#C3C8E0; --on-dark-3:#8088AD;
-      --ok:#2FBF71; --rec:#FF3B30;
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>ONPROTEC | Tablero de Planta Física y Equipos</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <style>
+  :root{
+   /* Paleta OnProtec (maqueta) */
+   --night-950:#070919; --night-900:#0B0E24; --night-850:#10143A; --night-800:#171B4A;
+   --navy:#231E60; --navy-300:#5A57A8;
+   --orange:#F47920; --orange-hot:#FF8B37; --orange-deep:#D5600D; --naranja-fuerte:#C85606;
+   --paper:#F3F4F8; --paper-2:#E9EBF2; --white:#FFFFFF;
+   --ink:#0B0E24; --ink-2:#3B3F5C; --ink-3:#5E6484;
+   --line-light:rgba(11,14,36,.1); --line-light-strong:rgba(11,14,36,.18);
+   --line-dark:rgba(255,255,255,.1); --line-dark-strong:rgba(255,255,255,.18);
+   --on-dark:#FFFFFF; --on-dark-2:#C3C8E0; --on-dark-3:#8088AD;
+   --ok:#2FBF71; --rec:#FF3B30;
 
-      /* Tokens semánticos del tablero */
-      --bg:var(--paper); --surface:var(--white); --surface-2:#F7F8FC;
-      --muted:var(--ink-3);
-      --line:var(--line-light);
-      --brand:var(--orange); --brand-2:var(--orange-deep); --brand-soft:#FDEBDD;
-      --blue:#3D4CCB; --blue-soft:#E8EAFB;
-      --amber:#A34E00; --amber-soft:#FFF1DF;
-      --red:#B3261E; --red-soft:#FDE7E5;
-      --green:#157347; --green-soft:#E4F7EB;
-      --slate:#5E6484;
-      --shadow:none; --radius:0px;
+   /* Tokens semánticos del tablero */
+   --bg:var(--paper); --surface:var(--white); --surface-2:#F7F8FC;
+   --muted:var(--ink-3);
+   --line:var(--line-light);
+   --brand:var(--orange); --brand-2:var(--orange-deep); --brand-soft:#FDEBDD;
+   --blue:#3D4CCB; --blue-soft:#E8EAFB;
+   --amber:#A34E00; --amber-soft:#FFF1DF;
+   --red:#B3261E; --red-soft:#FDE7E5;
+   --green:#157347; --green-soft:#E4F7EB;
+   --slate:#5E6484;
+   --shadow:none; --radius:0px;
 
-      --font-display:'Archivo','Arial Narrow',Arial,sans-serif;
-      --font-body:'Archivo',Arial,sans-serif;
-      --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
-      --gutter:clamp(18px,2.6vw,40px);
-      --wrap:1600px;
-      --cut:16px;
-      --ease:cubic-bezier(.16,1,.3,1);
-      --ease-io:cubic-bezier(.65,0,.35,1);
-      --t-fast:.18s; --t-med:.38s;
-    }
-    *{box-sizing:border-box}
-    ::selection{background:var(--orange);color:var(--night-950)}
-    :focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-    body{margin:0;font-family:var(--font-body);background:var(--night-950);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-    a{color:var(--orange-deep);text-decoration:none}
-    a:hover{text-decoration:underline}
-    h1,h2,h3,h4{text-wrap:balance;line-height:1.1;margin:0}
-    p{margin:0}
-    ul{margin:0;padding:0}
+   --font-display:'Archivo','Arial Narrow',Arial,sans-serif;
+   --font-body:'Archivo',Arial,sans-serif;
+   --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+   --gutter:clamp(18px,2.6vw,40px);
+   --wrap:1600px;
+   --cut:16px;
+   --ease:cubic-bezier(.16,1,.3,1);
+   --ease-io:cubic-bezier(.65,0,.35,1);
+   --t-fast:.18s; --t-med:.38s;
+  }
+  *{box-sizing:border-box}
+  ::selection{background:var(--orange);color:var(--night-950)}
+  :focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+  body{margin:0;font-family:var(--font-body);background:var(--night-950);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+  a{color:var(--orange-deep);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,h4{text-wrap:balance;line-height:1.1;margin:0}
+  p{margin:0}
+  ul{margin:0;padding:0}
 
-    /* ===== Estructura ===== */
-    .app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
-    .sidebar{
-      background:linear-gradient(180deg,var(--night-900) 0%,var(--night-850) 100%);
-      color:var(--on-dark-2);padding:34px 22px 26px;position:sticky;top:0;align-self:start;
-      min-height:100vh;border-right:1px solid var(--line-dark);
-      display:flex;flex-direction:column;gap:0;
-    }
-    .brand{display:flex;align-items:center;gap:14px;margin-bottom:34px}
-    .logo{
-      width:48px;height:48px;flex:0 0 auto;display:grid;place-items:center;
-      background:var(--orange);color:var(--night-950);
-      font-family:var(--font-display);font-weight:900;font-size:17px;letter-spacing:.02em;
-      clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
-    }
-    .brand h1{font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:.16em;color:var(--white)}
-    .brand p{margin-top:4px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
-    .nav-title{
-      font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-      color:var(--on-dark-3);margin:0 6px 10px;display:flex;align-items:center;gap:8px;
-    }
-    .nav-title::after{content:'';flex:1;height:1px;background:var(--line-dark)}
-    .nav{display:flex;flex-direction:column;gap:2px}
-    .nav button{
-      width:100%;text-align:left;border:0;background:transparent;color:var(--on-dark-2);
-      padding:11px 12px;cursor:pointer;font:inherit;font-family:var(--font-body);font-size:13.5px;
-      display:flex;align-items:center;gap:10px;transition:background var(--t-fast),color var(--t-fast);
-    }
-    .nav button:hover{background:rgba(255,255,255,.06);color:var(--white)}
-    .nav button.active{
-      background:rgba(244,121,32,.14);color:var(--white);font-weight:600;
-      box-shadow:inset 3px 0 0 var(--orange);
-    }
-    .nav .dot{width:6px;height:6px;border-radius:50%;background:var(--on-dark-3);flex:0 0 auto;transition:background var(--t-fast)}
-    .nav button:hover .dot,.nav button.active .dot{background:var(--orange)}
-    .side-card{
-      margin-top:16px;background:rgba(255,255,255,.04);border:1px solid var(--line-dark);
-      padding:14px 16px;
-      clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
-    }
-    .side-card:first-of-type{margin-top:28px}
-    .side-card .label{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:7px}
-    .side-card .value{font-size:12.5px;color:var(--on-dark);line-height:1.5}
-    .side-card .value strong{font-weight:700}
+  /* ===== Estructura ===== */
+  .app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+  .sidebar{
+   background:linear-gradient(180deg,var(--night-900) 0%,var(--night-850) 100%);
+   color:var(--on-dark-2);padding:34px 22px 26px;position:sticky;top:0;align-self:start;
+   min-height:100vh;border-right:1px solid var(--line-dark);
+   display:flex;flex-direction:column;gap:0;
+  }
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  .logo{
+   width:48px;height:48px;flex:0 0 auto;display:grid;place-items:center;
+   background:var(--orange);color:var(--night-950);
+   font-family:var(--font-display);font-weight:900;font-size:17px;letter-spacing:.02em;
+   clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  }
+  .brand h1{font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:.16em;color:var(--white)}
+  .brand p{margin-top:4px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+  .nav-title{
+   font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+   color:var(--on-dark-3);margin:0 6px 10px;display:flex;align-items:center;gap:8px;
+  }
+  .nav-title::after{content:'';flex:1;height:1px;background:var(--line-dark)}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav button{
+   width:100%;text-align:left;border:0;background:transparent;color:var(--on-dark-2);
+   padding:11px 12px;cursor:pointer;font:inherit;font-family:var(--font-body);font-size:13.5px;
+   display:flex;align-items:center;gap:10px;transition:background var(--t-fast),color var(--t-fast);
+  }
+  .nav button:hover{background:rgba(255,255,255,.06);color:var(--white)}
+  .nav button.active{
+   background:rgba(244,121,32,.14);color:var(--white);font-weight:600;
+   box-shadow:inset 3px 0 0 var(--orange);
+  }
+  .nav .dot{width:6px;height:6px;border-radius:50%;background:var(--on-dark-3);flex:0 0 auto;transition:background var(--t-fast)}
+  .nav button:hover .dot,.nav button.active .dot{background:var(--orange)}
+  .side-card{
+   margin-top:16px;background:rgba(255,255,255,.04);border:1px solid var(--line-dark);
+   padding:14px 16px;
+   clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  }
+  .side-card:first-of-type{margin-top:28px}
+  .side-card .label{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:7px}
+  .side-card .value{font-size:12.5px;color:var(--on-dark);line-height:1.5}
+  .side-card .value strong{font-weight:700}
 
-    .main{min-width:0;background:var(--paper);padding:0 var(--gutter) 46px;min-height:100vh}
-    .topbar{
-      margin:0 calc(var(--gutter) * -1) 20px;padding:18px var(--gutter) 16px;
-      background:
-        radial-gradient(1100px 280px at 88% -30%, rgba(244,121,32,.28), transparent 62%),
-        var(--night-900);
-      color:var(--on-dark);border-bottom:3px solid var(--orange);
-      display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;
-    }
-    .title{max-width:820px}
-    .title h2{font-family:var(--font-display);font-size:clamp(16px,1.35vw,19px);font-weight:800;letter-spacing:-.01em;color:var(--white)}
-    .title h2::before{
-      content:'OnProtec / Supervisión de planta física';
-      display:block;font-family:var(--font-mono);font-size:8.5px;font-weight:600;letter-spacing:.18em;
-      text-transform:uppercase;color:var(--orange);margin-bottom:6px;
-    }
-    .title p{margin-top:5px;color:var(--on-dark-2);font-size:11.5px;line-height:1.45;max-width:95ch}
-    .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-    .pill{
-      background:rgba(255,255,255,.05);border:1px solid var(--line-dark);
-      padding:5px 9px;font-family:var(--font-mono);font-size:9px;letter-spacing:.02em;
-      color:var(--on-dark-2);
-      clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
-    }
-    .pill strong{color:var(--orange);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .main{min-width:0;background:var(--paper);padding:0 var(--gutter) 46px;min-height:100vh}
+  .topbar{
+   margin:0 calc(var(--gutter) * -1) 20px;padding:18px var(--gutter) 16px;
+   background:
+    radial-gradient(1100px 280px at 88% -30%, rgba(244,121,32,.28), transparent 62%),
+    var(--night-900);
+   color:var(--on-dark);border-bottom:3px solid var(--orange);
+   display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;
+  }
+  .title{max-width:820px}
+  .title h2{font-family:var(--font-display);font-size:clamp(16px,1.35vw,19px);font-weight:800;letter-spacing:-.01em;color:var(--white)}
+  .title h2::before{
+   content:'OnProtec / Supervisión de planta física';
+   display:block;font-family:var(--font-mono);font-size:8.5px;font-weight:600;letter-spacing:.18em;
+   text-transform:uppercase;color:var(--orange);margin-bottom:6px;
+  }
+  .title p{margin-top:5px;color:var(--on-dark-2);font-size:11.5px;line-height:1.45;max-width:95ch}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .pill{
+   background:rgba(255,255,255,.05);border:1px solid var(--line-dark);
+   padding:5px 9px;font-family:var(--font-mono);font-size:9px;letter-spacing:.02em;
+   color:var(--on-dark-2);
+   clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+  }
+  .pill strong{color:var(--orange);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
 
-    /* ===== KPIs ===== */
-    .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-bottom:20px;align-items:stretch}
-    .card{
-      background:var(--surface);border:1px solid var(--line-light);
-      clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
-    }
-    .kpi{
-      min-width:0;height:146px;padding:18px 16px 16px;display:grid;grid-template-rows:auto 1fr auto;
-      align-items:start;gap:8px;position:relative;overflow:hidden;
-      transition:transform var(--t-fast) var(--ease),background var(--t-fast);
-    }
-    .kpi:hover{transform:translateY(-3px);background:#FFFCFA}
-    .kpi::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:var(--slate)}
-    .kpi.good::before{background:var(--ok)} .kpi.warn::before{background:var(--orange)}
-    .kpi.bad::before{background:var(--rec)} .kpi.brand::before{background:var(--orange)}
-    .kpi .k-label{
-      font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);font-weight:600;
-      text-transform:uppercase;letter-spacing:.1em;line-height:1.35;display:flex;align-items:flex-start;
-    }
-    .kpi .k-value{
-      font-family:var(--font-display);font-size:clamp(26px,2.1vw,34px);font-weight:800;margin:0;
-      letter-spacing:-.03em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center;
-      color:var(--ink);
-    }
-    .kpi .k-note{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);line-height:1.4;display:flex;align-items:flex-end;letter-spacing:.01em}
-    .kpi.good .k-value{color:var(--green)} .kpi.warn .k-value{color:var(--orange-deep)}
-    .kpi.bad .k-value{color:var(--red)} .kpi.brand .k-value{color:var(--naranja-fuerte)}
+  /* ===== KPIs ===== */
+  .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-bottom:20px;align-items:stretch}
+  .card{
+   background:var(--surface);border:1px solid var(--line-light);
+   clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+  }
+  .kpi{
+   min-width:0;height:146px;padding:18px 16px 16px;display:grid;grid-template-rows:auto 1fr auto;
+   align-items:start;gap:8px;position:relative;overflow:hidden;
+   transition:transform var(--t-fast) var(--ease),background var(--t-fast);
+  }
+  .kpi:hover{transform:translateY(-3px);background:#FFFCFA}
+  .kpi::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:var(--slate)}
+  .kpi.good::before{background:var(--ok)} .kpi.warn::before{background:var(--orange)}
+  .kpi.bad::before{background:var(--rec)} .kpi.brand::before{background:var(--orange)}
+  .kpi .k-label{
+   font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);font-weight:600;
+   text-transform:uppercase;letter-spacing:.1em;line-height:1.35;display:flex;align-items:flex-start;
+  }
+  .kpi .k-value{
+   font-family:var(--font-display);font-size:clamp(26px,2.1vw,34px);font-weight:800;margin:0;
+   letter-spacing:-.03em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center;
+   color:var(--ink);
+  }
+  .kpi .k-note{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);line-height:1.4;display:flex;align-items:flex-end;letter-spacing:.01em}
+  .kpi.good .k-value{color:var(--green)} .kpi.warn .k-value{color:var(--orange-deep)}
+  .kpi.bad .k-value{color:var(--red)} .kpi.brand .k-value{color:var(--naranja-fuerte)}
 
-    /* ===== Filtros ===== */
-    .filters{
-      padding:18px 18px 16px;display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:22px;
-      background:
-        linear-gradient(120deg, rgba(244,121,32,.10), transparent 46%),
-        var(--night-900);
-      border:1px solid var(--line-dark);color:var(--on-dark);
-    }
-    .field{display:flex;flex-direction:column;gap:6px;min-width:180px;flex:1}
-    .field label{font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-3)}
-    .filters select,.filters input{
-      width:100%;padding:10px 12px;border:1px solid var(--line-dark-strong);background:var(--night-850);
-      color:var(--white);font:inherit;font-size:13px;border-radius:0;appearance:none;
-    }
-    .filters select:focus,.filters input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 2px rgba(244,121,32,.25)}
-    .filters input::placeholder{color:var(--on-dark-3)}
-    .btn{
-      padding:10px 18px;border:1px solid var(--orange);background:var(--orange);color:var(--night-950);
-      font:inherit;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
-      clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
-      transition:background var(--t-fast),color var(--t-fast);
-    }
-    .btn:hover{background:var(--orange-hot);border-color:var(--orange-hot)}
-    .btn.secondary{background:transparent;color:var(--white);border-color:var(--line-dark-strong)}
-    .btn.secondary:hover{border-color:var(--orange);color:var(--orange)}
-    .filter-summary{
-      margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;
-      padding:6px 10px;background:rgba(244,121,32,.14);border:1px solid rgba(244,121,32,.4);
-      color:var(--orange);font-family:var(--font-mono);font-size:9.5px;font-weight:600;
-      letter-spacing:.05em;text-transform:uppercase;max-width:100%;
-    }
-    .filter-summary[hidden]{display:none}
+  /* ===== Filtros ===== */
+  .filters{
+   padding:18px 18px 16px;display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:22px;
+   background:
+    linear-gradient(120deg, rgba(244,121,32,.10), transparent 46%),
+    var(--night-900);
+   border:1px solid var(--line-dark);color:var(--on-dark);
+  }
+  .field{display:flex;flex-direction:column;gap:6px;min-width:180px;flex:1}
+  .field label{font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-3)}
+  .filters select,.filters input{
+   width:100%;padding:10px 12px;border:1px solid var(--line-dark-strong);background:var(--night-850);
+   color:var(--white);font:inherit;font-size:13px;border-radius:0;appearance:none;
+  }
+  .filters select:focus,.filters input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 2px rgba(244,121,32,.25)}
+  .filters input::placeholder{color:var(--on-dark-3)}
+  .btn{
+   padding:10px 18px;border:1px solid var(--orange);background:var(--orange);color:var(--night-950);
+   font:inherit;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+   clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+   transition:background var(--t-fast),color var(--t-fast);
+  }
+  .btn:hover{background:var(--orange-hot);border-color:var(--orange-hot)}
+  .btn.secondary{background:transparent;color:var(--white);border-color:var(--line-dark-strong)}
+  .btn.secondary:hover{border-color:var(--orange);color:var(--orange)}
+  .filter-summary{
+   margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;
+   padding:6px 10px;background:rgba(244,121,32,.14);border:1px solid rgba(244,121,32,.4);
+   color:var(--orange);font-family:var(--font-mono);font-size:9.5px;font-weight:600;
+   letter-spacing:.05em;text-transform:uppercase;max-width:100%;
+  }
+  .filter-summary[hidden]{display:none}
 
-    /* ===== Secciones ===== */
-    .section{display:none}.section.active{display:block;animation:fadeUp .35s var(--ease)}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-    .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:16px}
-    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
-    .panel{padding:20px}
-    .panel-header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:16px;flex-wrap:wrap}
-    .panel-header h3{font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
-    .panel-header h3::before{content:'';width:9px;height:9px;background:var(--orange);flex:0 0 auto}
-    .panel-header p{margin-top:6px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.01em;color:var(--ink-3)}
-    .panel-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+  /* ===== Secciones ===== */
+  .section{display:none}.section.active{display:block;animation:fadeUp .35s var(--ease)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+  .panel{padding:20px}
+  .panel-header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:16px;flex-wrap:wrap}
+  .panel-header h3{font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+  .panel-header h3::before{content:'';width:9px;height:9px;background:var(--orange);flex:0 0 auto}
+  .panel-header p{margin-top:6px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.01em;color:var(--ink-3)}
+  .panel-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 
-    /* ===== Badges ===== */
-    .badge{
-      display:inline-flex;align-items:center;gap:6px;padding:4px 9px;
-      font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
-    }
-    .b-ok{background:var(--green-soft);color:var(--green)}
-    .b-warn{background:var(--amber-soft);color:var(--amber)}
-    .b-bad{background:var(--red-soft);color:var(--red)}
-    .b-info{background:var(--blue-soft);color:var(--blue)}
-    .b-neutral{background:var(--paper-2);color:var(--slate)}
-    .b-brand{background:var(--brand-soft);color:var(--naranja-fuerte)}
+  /* ===== Badges ===== */
+  .badge{
+   display:inline-flex;align-items:center;gap:6px;padding:4px 9px;
+   font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  }
+  .b-ok{background:var(--green-soft);color:var(--green)}
+  .b-warn{background:var(--amber-soft);color:var(--amber)}
+  .b-bad{background:var(--red-soft);color:var(--red)}
+  .b-info{background:var(--blue-soft);color:var(--blue)}
+  .b-neutral{background:var(--paper-2);color:var(--slate)}
+  .b-brand{background:var(--brand-soft);color:var(--naranja-fuerte)}
 
-    /* ===== Tablas ===== */
-    .table-wrap{overflow:auto;border:1px solid var(--line-light);background:var(--white)}
-    table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
-    th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-light)}
-    th{
-      background:var(--night-900);color:var(--on-dark-2);
-      font-family:var(--font-mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;
-      position:sticky;top:0;z-index:1;border-bottom:2px solid var(--orange);
-    }
-    td{color:var(--ink-2)}
-    td strong{color:var(--ink)}
-    tbody tr:nth-child(even){background:#FAFBFD}
-    tbody tr:hover{background:#FDF3EB}
-    tr:last-child td{border-bottom:0}
-    .muted{color:var(--muted)}
-    .legend-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-left:6px}
-    .legend-dot:first-child{margin-left:0}
-    .legend-dot.done{background:var(--green)} .legend-dot.warn{background:var(--orange)}
-    .legend-dot.info{background:var(--blue)} .legend-dot.critical{background:var(--red)}
-    .filter-empty td{padding:18px;color:var(--muted);text-align:center;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  /* ===== Tablas ===== */
+  .table-wrap{overflow:auto;border:1px solid var(--line-light);background:var(--white)}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+  th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-light)}
+  th{
+   background:var(--night-900);color:var(--on-dark-2);
+   font-family:var(--font-mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;
+   position:sticky;top:0;z-index:1;border-bottom:2px solid var(--orange);
+  }
+  td{color:var(--ink-2)}
+  td strong{color:var(--ink)}
+  tbody tr:nth-child(even){background:#FAFBFD}
+  tbody tr:hover{background:#FDF3EB}
+  tr:last-child td{border-bottom:0}
+  .muted{color:var(--muted)}
+  .legend-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-left:6px}
+  .legend-dot:first-child{margin-left:0}
+  .legend-dot.done{background:var(--green)} .legend-dot.warn{background:var(--orange)}
+  .legend-dot.info{background:var(--blue)} .legend-dot.critical{background:var(--red)}
+  .filter-empty td{padding:18px;color:var(--muted);text-align:center;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
 
-    /* ===== Tabla de proyectos ===== */
-    #projectsTable{min-width:1080px}
-    #projectsTable th{z-index:2}
-    #projectsTable td{padding:14px 12px;vertical-align:middle}
-    .project-id{
-      display:inline-grid;place-items:center;min-width:56px;height:26px;padding:0 8px;
-      background:var(--night-900);color:var(--orange);
-      font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;white-space:nowrap;
-    }
-    .project-sede .site-cell{min-width:190px}
-    .project-area{
-      display:inline-flex;align-items:center;gap:6px;padding:4px 8px;
-      font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
-      white-space:normal;line-height:1.3;
-    }
-    .project-area .a-icon{font-size:12px;line-height:1}
-    .area-brand{background:var(--brand-soft);color:var(--naranja-fuerte)}
-    .area-blue{background:var(--blue-soft);color:var(--blue)}
-    .area-amber{background:var(--amber-soft);color:var(--amber)}
-    .area-red{background:var(--red-soft);color:var(--red)}
-    .area-slate{background:var(--paper-2);color:var(--slate)}
-    .project-task{display:flex;align-items:flex-start;gap:9px;min-width:300px;max-width:420px;line-height:1.4;color:var(--ink)}
-    .project-task .task-mark{width:6px;height:6px;border-radius:50%;margin-top:7px;flex:0 0 auto;background:var(--orange)}
-    .project-task.done .task-mark{background:var(--ok)}
-    .project-task.warn .task-mark{background:var(--orange)}
-    .project-task.info .task-mark{background:var(--blue)}
-    .project-task.critical .task-mark{background:var(--rec)}
-    .follow-cell{min-width:260px;max-width:360px;color:var(--ink-3);line-height:1.5;font-size:12.5px}
-    .status-cell{min-width:120px}
-    #projectsTable tbody tr[data-tone="done"] td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
-    #projectsTable tbody tr[data-tone="warn"] td:first-child{box-shadow:inset 3px 0 0 var(--orange)}
-    #projectsTable tbody tr[data-tone="info"] td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
-    #projectsTable tbody tr[data-tone="critical"] td:first-child{box-shadow:inset 3px 0 0 var(--rec)}
+  /* ===== Tabla de proyectos ===== */
+  #projectsTable{min-width:1080px}
+  #projectsTable th{z-index:2}
+  #projectsTable td{padding:14px 12px;vertical-align:middle}
+  .project-id{
+   display:inline-grid;place-items:center;min-width:56px;height:26px;padding:0 8px;
+   background:var(--night-900);color:var(--orange);
+   font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;white-space:nowrap;
+  }
+  .project-sede .site-cell{min-width:190px}
+  .project-area{
+   display:inline-flex;align-items:center;gap:6px;padding:4px 8px;
+   font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+   white-space:normal;line-height:1.3;
+  }
+  .project-area .a-icon{font-size:12px;line-height:1}
+  .area-brand{background:var(--brand-soft);color:var(--naranja-fuerte)}
+  .area-blue{background:var(--blue-soft);color:var(--blue)}
+  .area-amber{background:var(--amber-soft);color:var(--amber)}
+  .area-red{background:var(--red-soft);color:var(--red)}
+  .area-slate{background:var(--paper-2);color:var(--slate)}
+  .project-task{display:flex;align-items:flex-start;gap:9px;min-width:300px;max-width:420px;line-height:1.4;color:var(--ink)}
+  .project-task .task-mark{width:6px;height:6px;border-radius:50%;margin-top:7px;flex:0 0 auto;background:var(--orange)}
+  .project-task.done .task-mark{background:var(--ok)}
+  .project-task.warn .task-mark{background:var(--orange)}
+  .project-task.info .task-mark{background:var(--blue)}
+  .project-task.critical .task-mark{background:var(--rec)}
+  .follow-cell{min-width:260px;max-width:360px;color:var(--ink-3);line-height:1.5;font-size:12.5px}
+  .status-cell{min-width:120px}
+  #projectsTable tbody tr[data-tone="done"] td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+  #projectsTable tbody tr[data-tone="warn"] td:first-child{box-shadow:inset 3px 0 0 var(--orange)}
+  #projectsTable tbody tr[data-tone="info"] td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+  #projectsTable tbody tr[data-tone="critical"] td:first-child{box-shadow:inset 3px 0 0 var(--rec)}
 
-    /* ===== Vencimientos ===== */
-    .due-cell{display:flex;flex-direction:column;gap:6px;min-width:180px}
-    .due-date{font-weight:600;color:var(--ink)}
-    .due-status,.next-maint{
-      display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 8px;
-      font-family:var(--font-mono);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
-      border:1px solid transparent;
-    }
-    .due-status::before,.next-maint::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
-    .next-maint{min-width:170px;padding:6px 9px;font-size:9.5px;white-space:normal;line-height:1.35}
-    .due-ok,.next-maint.due-ok{background:var(--green-soft);color:var(--green);border-color:#BFE6CD}
-    .due-soon,.next-maint.due-soon{background:var(--amber-soft);color:var(--amber);border-color:#F3D7A8;animation:duePulse 1.6s ease-in-out infinite}
-    .due-critical,.next-maint.due-critical{background:var(--red-soft);color:var(--red);border-color:#F2C7C7;animation:duePulse 1.05s ease-in-out infinite}
-    .due-unknown,.next-maint.due-unknown{background:var(--paper-2);color:var(--slate);border-color:#DCE4EE}
-    @keyframes duePulse{0%,100%{box-shadow:0 0 0 0 transparent;opacity:1}50%{box-shadow:0 0 0 4px rgba(244,121,32,.16);opacity:.85}}
-    .due-alert{
-      margin:14px 0 0;padding:12px 14px;border:1px solid #F2C7C7;border-left:4px solid var(--rec);
-      background:var(--red-soft);color:var(--red);font-size:12.5px;font-weight:600;line-height:1.5;
-    }
-    .due-alert.amber{border-color:#F3D7A8;border-left-color:var(--orange);background:var(--amber-soft);color:var(--amber)}
-    .due-alert.hidden{display:none}
+  /* ===== Vencimientos ===== */
+  .due-cell{display:flex;flex-direction:column;gap:6px;min-width:180px}
+  .due-date{font-weight:600;color:var(--ink)}
+  .due-status,.next-maint{
+   display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 8px;
+   font-family:var(--font-mono);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+   border:1px solid transparent;
+  }
+  .due-status::before,.next-maint::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+  .next-maint{min-width:170px;padding:6px 9px;font-size:9.5px;white-space:normal;line-height:1.35}
+  .due-ok,.next-maint.due-ok{background:var(--green-soft);color:var(--green);border-color:#BFE6CD}
+  .due-soon,.next-maint.due-soon{background:var(--amber-soft);color:var(--amber);border-color:#F3D7A8;animation:duePulse 1.6s ease-in-out infinite}
+  .due-critical,.next-maint.due-critical{background:var(--red-soft);color:var(--red);border-color:#F2C7C7;animation:duePulse 1.05s ease-in-out infinite}
+  .due-unknown,.next-maint.due-unknown{background:var(--paper-2);color:var(--slate);border-color:#DCE4EE}
+  @keyframes duePulse{0%,100%{box-shadow:0 0 0 0 transparent;opacity:1}50%{box-shadow:0 0 0 4px rgba(244,121,32,.16);opacity:.85}}
+  .due-alert{
+   margin:14px 0 0;padding:12px 14px;border:1px solid #F2C7C7;border-left:4px solid var(--rec);
+   background:var(--red-soft);color:var(--red);font-size:12.5px;font-weight:600;line-height:1.5;
+  }
+  .due-alert.amber{border-color:#F3D7A8;border-left-color:var(--orange);background:var(--amber-soft);color:var(--amber)}
+  .due-alert.hidden{display:none}
 
-    /* ===== Celdas de inventario ===== */
-    .site-cell{display:flex;flex-direction:column;gap:4px;min-width:220px}
-    .site-name{font-weight:700;color:var(--ink);line-height:1.25;font-size:13.5px}
-    .site-type{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);line-height:1.3}
-    .area-pill{
-      display:inline-flex;align-items:center;width:fit-content;padding:2px 7px;background:var(--blue-soft);color:var(--blue);
-      font-family:var(--font-mono);font-size:8.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-    }
-    .system-cell{display:flex;align-items:center;gap:9px;font-weight:600;color:var(--ink);min-width:220px}
-    .system-icon{width:28px;height:28px;display:grid;place-items:center;background:var(--brand-soft);color:var(--naranja-fuerte);font-size:13px;flex:0 0 auto}
-    .system-icon.critical{background:var(--red-soft);color:var(--red)}
-    .qty-pill{display:inline-grid;place-items:center;min-width:34px;height:28px;padding:0 8px;background:var(--night-900);color:var(--white);font-family:var(--font-mono);font-weight:600;font-size:12px}
-    .obs-cell{max-width:320px;color:var(--ink-3);line-height:1.5;font-size:12.5px}
+  /* ===== Celdas de inventario ===== */
+  .site-cell{display:flex;flex-direction:column;gap:4px;min-width:220px}
+  .site-name{font-weight:700;color:var(--ink);line-height:1.25;font-size:13.5px}
+  .site-type{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);line-height:1.3}
+  .area-pill{
+   display:inline-flex;align-items:center;width:fit-content;padding:2px 7px;background:var(--blue-soft);color:var(--blue);
+   font-family:var(--font-mono);font-size:8.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .system-cell{display:flex;align-items:center;gap:9px;font-weight:600;color:var(--ink);min-width:220px}
+  .system-icon{width:28px;height:28px;display:grid;place-items:center;background:var(--brand-soft);color:var(--naranja-fuerte);font-size:13px;flex:0 0 auto}
+  .system-icon.critical{background:var(--red-soft);color:var(--red)}
+  .qty-pill{display:inline-grid;place-items:center;min-width:34px;height:28px;padding:0 8px;background:var(--night-900);color:var(--white);font-family:var(--font-mono);font-weight:600;font-size:12px}
+  .obs-cell{max-width:320px;color:var(--ink-3);line-height:1.5;font-size:12.5px}
 
-    /* ===== Tarjetas de sede ===== */
-    .progress{height:6px;background:var(--paper-2);overflow:hidden;margin-top:8px}
-    .progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--orange-hot),var(--orange-deep))}
-    .site-card{padding:18px;height:100%;min-height:330px;display:grid;grid-template-rows:64px 74px 1fr;gap:14px;align-content:start}
-    .site-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;min-height:54px;padding-bottom:12px;border-bottom:1px solid var(--line-light)}
-    .site-head h4{font-family:var(--font-display);font-size:15.5px;font-weight:800;line-height:1.25;min-height:40px;display:flex;align-items:flex-start;letter-spacing:-.01em;color:var(--ink)}
-    .site-head p{margin-top:4px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.02em;color:var(--ink-3);line-height:1.4;min-height:32px}
-    .site-head .badge{align-self:start;margin-top:2px}
-    .metric-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;height:74px}
-    .mini{background:var(--paper);border:1px solid var(--line-light);padding:10px 8px;display:grid;grid-template-rows:1fr auto;align-items:center;min-width:0;border-top:2px solid var(--orange)}
-    .mini .n{font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--night-900);line-height:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .mini .l{font-family:var(--font-mono);font-size:8.5px;color:var(--ink-3);margin-top:3px;text-align:center;line-height:1.3;min-height:24px;display:flex;align-items:flex-start;justify-content:center;text-transform:uppercase;letter-spacing:.04em}
-    .site-card > .list{height:100%;display:grid;grid-template-rows:repeat(2,1fr);gap:0;align-content:stretch}
-    .list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0}
-    .list li{padding:10px 0;border-bottom:1px dashed var(--line-light);font-size:12.5px;color:var(--ink-2)}
-    .site-card > .list li{padding:10px 0;border-bottom:1px dashed var(--line-light);font-size:12.5px;display:flex;flex-direction:column;justify-content:center;min-height:62px}
-    .list li:last-child{border-bottom:0;padding-bottom:0}
-    .site-card > .list li:last-child{border-bottom:0;padding-bottom:0}
-    .list .li-title{font-weight:700;margin-bottom:4px;color:var(--ink);display:flex;align-items:center;gap:7px}
-    .list .li-title::before{content:'';width:6px;height:6px;background:var(--orange);flex:0 0 auto}
+  /* ===== Tarjetas de sede ===== */
+  .progress{height:6px;background:var(--paper-2);overflow:hidden;margin-top:8px}
+  .progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--orange-hot),var(--orange-deep))}
+  .site-card{padding:18px;height:100%;min-height:330px;display:grid;grid-template-rows:64px 74px 1fr;gap:14px;align-content:start}
+  .site-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;min-height:54px;padding-bottom:12px;border-bottom:1px solid var(--line-light)}
+  .site-head h4{font-family:var(--font-display);font-size:15.5px;font-weight:800;line-height:1.25;min-height:40px;display:flex;align-items:flex-start;letter-spacing:-.01em;color:var(--ink)}
+  .site-head p{margin-top:4px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.02em;color:var(--ink-3);line-height:1.4;min-height:32px}
+  .site-head .badge{align-self:start;margin-top:2px}
+  .metric-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;height:74px}
+  .mini{background:var(--paper);border:1px solid var(--line-light);padding:10px 8px;display:grid;grid-template-rows:1fr auto;align-items:center;min-width:0;border-top:2px solid var(--orange)}
+  .mini .n{font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--night-900);line-height:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini .l{font-family:var(--font-mono);font-size:8.5px;color:var(--ink-3);margin-top:3px;text-align:center;line-height:1.3;min-height:24px;display:flex;align-items:flex-start;justify-content:center;text-transform:uppercase;letter-spacing:.04em}
+  .site-card > .list{height:100%;display:grid;grid-template-rows:repeat(2,1fr);gap:0;align-content:stretch}
+  .list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0}
+  .list li{padding:10px 0;border-bottom:1px dashed var(--line-light);font-size:12.5px;color:var(--ink-2)}
+  .site-card > .list li{padding:10px 0;border-bottom:1px dashed var(--line-light);font-size:12.5px;display:flex;flex-direction:column;justify-content:center;min-height:62px}
+  .list li:last-child{border-bottom:0;padding-bottom:0}
+  .site-card > .list li:last-child{border-bottom:0;padding-bottom:0}
+  .list .li-title{font-weight:700;margin-bottom:4px;color:var(--ink);display:flex;align-items:center;gap:7px}
+  .list .li-title::before{content:'';width:6px;height:6px;background:var(--orange);flex:0 0 auto}
 
-    /* ===== Matriz de prioridades ===== */
-    .priority-board{display:flex;flex-direction:column;gap:12px}
-    .priority-group{border:1px solid var(--line-light);overflow:hidden;background:var(--white)}
-    .priority-head{
-      display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--paper);
-      border-bottom:1px solid var(--line-light);font-family:var(--font-mono);font-size:9.5px;font-weight:600;
-      text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);
-    }
-    .priority-group.critical .priority-head{background:var(--red-soft);color:var(--red)}
-    .priority-group.high .priority-head{background:var(--amber-soft);color:var(--amber)}
-    .priority-group.medium .priority-head{background:var(--blue-soft);color:var(--blue)}
-    .priority-count{margin-left:auto;padding:2px 8px;background:var(--white);border:1px solid currentColor;font-size:9px}
-    .priority-item{padding:12px;border-bottom:1px dashed var(--line-light);display:flex;flex-direction:column;gap:6px}
-    .priority-item:last-child{border-bottom:0}
-    .pi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-    .pi-top strong{font-family:var(--font-display);font-size:13px;font-weight:700;line-height:1.35;color:var(--ink)}
-    .pi-window{padding:3px 8px;background:var(--paper-2);color:var(--slate);font-family:var(--font-mono);font-size:8.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-    .priority-group.critical .pi-window{background:var(--red-soft);color:var(--red)}
-    .priority-group.high .pi-window{background:var(--amber-soft);color:var(--amber)}
-    .priority-group.medium .pi-window{background:var(--blue-soft);color:var(--blue)}
-    .pi-situation{font-size:12px;color:var(--ink-3);line-height:1.5}
-    .pi-action{display:flex;gap:7px;align-items:flex-start;font-size:12px;font-weight:600;line-height:1.45;color:var(--ink-2)}
-    .pi-action .arrow{color:var(--orange-deep);font-weight:800}
+  /* ===== Matriz de prioridades ===== */
+  .priority-board{display:flex;flex-direction:column;gap:12px}
+  .priority-group{border:1px solid var(--line-light);overflow:hidden;background:var(--white)}
+  .priority-head{
+   display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--paper);
+   border-bottom:1px solid var(--line-light);font-family:var(--font-mono);font-size:9.5px;font-weight:600;
+   text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);
+  }
+  .priority-group.critical .priority-head{background:var(--red-soft);color:var(--red)}
+  .priority-group.high .priority-head{background:var(--amber-soft);color:var(--amber)}
+  .priority-group.medium .priority-head{background:var(--blue-soft);color:var(--blue)}
+  .priority-count{margin-left:auto;padding:2px 8px;background:var(--white);border:1px solid currentColor;font-size:9px}
+  .priority-item{padding:12px;border-bottom:1px dashed var(--line-light);display:flex;flex-direction:column;gap:6px}
+  .priority-item:last-child{border-bottom:0}
+  .pi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .pi-top strong{font-family:var(--font-display);font-size:13px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .pi-window{padding:3px 8px;background:var(--paper-2);color:var(--slate);font-family:var(--font-mono);font-size:8.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .priority-group.critical .pi-window{background:var(--red-soft);color:var(--red)}
+  .priority-group.high .pi-window{background:var(--amber-soft);color:var(--amber)}
+  .priority-group.medium .pi-window{background:var(--blue-soft);color:var(--blue)}
+  .pi-situation{font-size:12px;color:var(--ink-3);line-height:1.5}
+  .pi-action{display:flex;gap:7px;align-items:flex-start;font-size:12px;font-weight:600;line-height:1.45;color:var(--ink-2)}
+  .pi-action .arrow{color:var(--orange-deep);font-weight:800}
 
-    /* ===== Línea de objetivos ===== */
-    .timeline{display:flex;flex-direction:column;gap:8px}
-    .tl-item{
-      display:grid;grid-template-columns:104px 18px 1fr;gap:10px;align-items:stretch;padding:10px 12px;
-      border:1px solid var(--line-light);border-left:3px solid var(--orange);background:var(--white);
-      transition:background var(--t-fast);
-    }
-    .tl-item:hover{background:#FFFCFA}
-    .tl-item.critical{border-left-color:var(--rec)}
-    .tl-item.warn{border-left-color:var(--orange)}
-    .tl-date{
-      display:flex;flex-direction:column;justify-content:center;align-self:start;padding:6px 8px;
-      background:var(--night-900);color:var(--orange);font-family:var(--font-mono);font-size:9.5px;font-weight:600;line-height:1.3;text-transform:uppercase;letter-spacing:.04em;
-    }
-    .tl-date small{font-size:8.5px;color:var(--on-dark-3);font-weight:500;margin-top:2px}
-    .tl-item.critical .tl-date{background:var(--red-soft);color:var(--red)} .tl-item.critical .tl-date small{color:var(--red)}
-    .tl-item.warn .tl-date{background:var(--amber-soft);color:var(--amber)} .tl-item.warn .tl-date small{color:var(--amber)}
-    .tl-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);margin:8px auto 0;position:relative}
-    .tl-dot::after{content:'';position:absolute;left:3px;top:12px;width:2px;height:calc(100% + 12px);background:var(--line-light-strong)}
-    .tl-item:last-child .tl-dot::after{display:none}
-    .tl-item.critical .tl-dot{background:var(--rec)} .tl-item.warn .tl-dot{background:var(--orange)}
-    .tl-body{display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:12.5px}
-    .tl-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-    .tl-title strong{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink)}
-    .tl-tag{display:inline-flex;padding:2px 7px;background:var(--brand-soft);color:var(--naranja-fuerte);font-family:var(--font-mono);font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-    .tl-tag.critical{background:var(--red-soft);color:var(--red)}
-    .tl-tag.warn{background:var(--amber-soft);color:var(--amber)}
+  /* ===== Línea de objetivos ===== */
+  .timeline{display:flex;flex-direction:column;gap:8px}
+  .tl-item{
+   display:grid;grid-template-columns:104px 18px 1fr;gap:10px;align-items:stretch;padding:10px 12px;
+   border:1px solid var(--line-light);border-left:3px solid var(--orange);background:var(--white);
+   transition:background var(--t-fast);
+  }
+  .tl-item:hover{background:#FFFCFA}
+  .tl-item.critical{border-left-color:var(--rec)}
+  .tl-item.warn{border-left-color:var(--orange)}
+  .tl-date{
+   display:flex;flex-direction:column;justify-content:center;align-self:start;padding:6px 8px;
+   background:var(--night-900);color:var(--orange);font-family:var(--font-mono);font-size:9.5px;font-weight:600;line-height:1.3;text-transform:uppercase;letter-spacing:.04em;
+  }
+  .tl-date small{font-size:8.5px;color:var(--on-dark-3);font-weight:500;margin-top:2px}
+  .tl-item.critical .tl-date{background:var(--red-soft);color:var(--red)} .tl-item.critical .tl-date small{color:var(--red)}
+  .tl-item.warn .tl-date{background:var(--amber-soft);color:var(--amber)} .tl-item.warn .tl-date small{color:var(--amber)}
+  .tl-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);margin:8px auto 0;position:relative}
+  .tl-dot::after{content:'';position:absolute;left:3px;top:12px;width:2px;height:calc(100% + 12px);background:var(--line-light-strong)}
+  .tl-item:last-child .tl-dot::after{display:none}
+  .tl-item.critical .tl-dot{background:var(--rec)} .tl-item.warn .tl-dot{background:var(--orange)}
+  .tl-body{display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:12.5px}
+  .tl-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .tl-title strong{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink)}
+  .tl-tag{display:inline-flex;padding:2px 7px;background:var(--brand-soft);color:var(--naranja-fuerte);font-family:var(--font-mono);font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .tl-tag.critical{background:var(--red-soft);color:var(--red)}
+  .tl-tag.warn{background:var(--amber-soft);color:var(--amber)}
 
-    /* ===== Evidencias ===== */
-    .evidence-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .ev{
-      border:1px solid var(--line-light);overflow:hidden;background:var(--white);
-      clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
-      transition:transform var(--t-fast) var(--ease);
-    }
-    .ev:hover{transform:translateY(-2px)}
-    .ev .thumb{height:150px;background:linear-gradient(140deg,var(--night-900),var(--night-850));display:grid;place-items:center;color:var(--on-dark-2);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:16px;text-align:center}
-    .ev .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-    .ev .ev-body{padding:12px 14px 14px}
-    .ev .ev-title{font-family:var(--font-display);font-size:13px;font-weight:700;margin-bottom:4px;color:var(--ink)}
-    .ev .ev-meta{font-family:var(--font-mono);font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
-    .ev a{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-deep)}
-    .ev a:hover{color:var(--orange)}
+  /* ===== Evidencias ===== */
+  .evidence-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .ev{
+   border:1px solid var(--line-light);overflow:hidden;background:var(--white);
+   clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+   transition:transform var(--t-fast) var(--ease);
+  }
+  .ev:hover{transform:translateY(-2px)}
+  .ev .thumb{height:150px;background:linear-gradient(140deg,var(--night-900),var(--night-850));display:grid;place-items:center;color:var(--on-dark-2);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:16px;text-align:center}
+  .ev .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .ev .ev-body{padding:12px 14px 14px}
+  .ev .ev-title{font-family:var(--font-display);font-size:13px;font-weight:700;margin-bottom:4px;color:var(--ink)}
+  .ev .ev-meta{font-family:var(--font-mono);font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+  .ev a{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-deep)}
+  .ev a:hover{color:var(--orange)}
 
-    /* ===== Notas y pie ===== */
-    .note{
-      background:var(--paper);border:1px solid var(--line-light);border-left:3px solid var(--orange);
-      padding:13px 16px;font-size:12.5px;color:var(--ink-2);line-height:1.55;
-    }
-    .note strong{color:var(--ink)}
-    .footer{margin-top:22px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:8px 2px}
-    .split{display:flex;gap:8px;flex-wrap:wrap}
+  /* ===== Notas y pie ===== */
+  .note{
+   background:var(--paper);border:1px solid var(--line-light);border-left:3px solid var(--orange);
+   padding:13px 16px;font-size:12.5px;color:var(--ink-2);line-height:1.55;
+  }
+  .note strong{color:var(--ink)}
+  .footer{margin-top:22px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:8px 2px}
+  .split{display:flex;gap:8px;flex-wrap:wrap}
 
-    /* ===== Adaptación ===== */
-    @media (max-width:1440px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media (max-width:1280px){.grid-2,.grid-3{grid-template-columns:1fr}.evidence-grid{grid-template-columns:repeat(2,1fr)}}
-    @media (max-width:980px){
-      .app{grid-template-columns:1fr}
-      .sidebar{position:relative;min-height:auto;border-right:0;border-bottom:1px solid var(--line-dark)}
-      .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .tl-item{grid-template-columns:88px 16px 1fr}
-      .main{min-height:0}
-    }
-    @media (max-width:640px){
-      .main{padding:0 16px 32px}
-      .topbar{margin:0 -16px 20px;padding:24px 16px 22px}
-      .kpis{grid-template-columns:1fr 1fr}
-      .evidence-grid{grid-template-columns:1fr}
-      .metric-row{grid-template-columns:1fr;height:auto}
-      .site-card{min-height:0;grid-template-rows:auto auto auto}
-      .site-card > .list{grid-template-rows:none}
-      .kpi{height:132px;padding:14px}
-      .kpi .k-value{font-size:24px}
-      .filters .field{min-width:100%}
-      .btn{width:100%}
-    }
-  </style>
+  /* ===== Adaptación ===== */
+  @media (max-width:1440px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:1280px){.grid-2,.grid-3{grid-template-columns:1fr}.evidence-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:980px){
+   .app{grid-template-columns:1fr}
+   .sidebar{position:relative;min-height:auto;border-right:0;border-bottom:1px solid var(--line-dark)}
+   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+   .tl-item{grid-template-columns:88px 16px 1fr}
+   .main{min-height:0}
+  }
+  @media (max-width:640px){
+   .main{padding:0 16px 32px}
+   .topbar{margin:0 -16px 20px;padding:24px 16px 22px}
+   .kpis{grid-template-columns:1fr 1fr}
+   .evidence-grid{grid-template-columns:1fr}
+   .metric-row{grid-template-columns:1fr;height:auto}
+   .site-card{min-height:0;grid-template-rows:auto auto auto}
+   .site-card > .list{grid-template-rows:none}
+   .kpi{height:132px;padding:14px}
+   .kpi .k-value{font-size:24px}
+   .filters .field{min-width:100%}
+   .btn{width:100%}
+  }
+ </style>
 </head>
 <body>
 <div class="app">
-  <aside class="sidebar">
-    <div class="brand">
-      <svg class="brand-logo" viewBox="0 0 736.76 173.17" role="img" aria-label="OnProtec">
-        <path fill="#f47920" fill-rule="evenodd" d="M94.04,0c-28.1-.07-53.61,16.48-66.17,41.61L1.06,95.21c-3.31,6.63,1.51,14.42,8.91,14.42h24.61s-24.56,49.12-24.56,49.12c-3.31,6.63,1.5,14.42,8.91,14.42h26.12c5.3,0,10.2-2.81,12.89-7.38l8.63-14.7c1.79-3.05,5.06-4.92,8.59-4.92h18.67c27.68,0,52.99-15.64,65.37-40.4h0C183.48,57.24,148.26.14,94.04,0Z M126.52,89.43h0c12.15-24.3-5.52-52.89-32.69-52.89h-.13c-13.84,0-26.5,7.82-32.69,20.2l-26.44,52.89h59.25c13.84,0,26.5-7.82,32.69-20.2Z"/>
-        <g fill="#ffffff">
-          <path d="M204.61,79.83c0-17.46,13.22-30.01,31.58-30.01s31.58,12.55,31.58,30.01-13.27,30.01-31.58,30.01-31.58-12.61-31.58-30.01ZM236.19,92.41c7.07,0,12.15-5.13,12.15-12.58s-5.07-12.58-12.15-12.58-12.15,5.13-12.15,12.58,5.07,12.58,12.15,12.58h0Z"/>
-          <path d="M332.41,75.41v34.34h-19.4v-31.66c0-6.56-2.46-9.81-7.35-9.81-6.05,0-9.53,4.23-9.53,11.39v30.08h-19.4v-56.32h13.61l2.67,5.81c4.19-4.67,10.45-7.47,17.73-7.47,13.08,0,21.67,9.3,21.67,23.64Z"/>
-          <path d="M406.46,79.83c0,17.55-12.31,30.07-29.53,30.07-5.09,0-9.76-1.34-13.73-3.74v22.17h-19.18V51.67h13.19l2.43,4.47c4.63-4.01,10.59-6.32,17.29-6.32,17.22,0,29.53,12.46,29.53,30.01ZM386.94,79.83c0-7.4-5.34-12.89-12.61-12.89s-12.61,5.49-12.61,12.89,5.34,12.89,12.61,12.89,12.61-5.49,12.61-12.89Z"/>
-          <path d="M452.04,53.08v17.75h-7.53c-6.87,0-9.74,3.01-9.74,10.2v28.64h-19.4v-56.32h13l3.03,6.25c3.97-4.59,8.81-6.52,15.51-6.52h5.14Z"/>
-          <path d="M455.17,79.83c0-17.46,13.21-30.01,31.58-30.01s31.58,12.55,31.58,30.01-13.28,30.01-31.58,30.01-31.58-12.61-31.58-30.01ZM486.74,92.41c7.07,0,12.15-5.13,12.15-12.58s-5.07-12.58-12.15-12.58-12.15,5.13-12.15,12.58,5.07,12.58,12.15,12.58h0Z"/>
-          <path d="M564.44,92.68v16.99h-13.35c-12.46,0-20.03-7.61-20.03-20.13v-21.25h-10.31v-4.53l25.23-26.87h3.99v16.47h14.15v14.94h-13.66v17.92c0,4.03,2.44,6.47,6.53,6.47h7.45Z"/>
-          <path d="M631.02,79.3c0,1.7-.15,3.39-.4,5.13h-41.82c1.27,6.46,5.37,9.8,11.5,9.8,4.53,0,8.32-1.98,10.18-5.28h19.31c-3.96,12.85-15.36,20.89-29.49,20.89-17.57,0-30.59-12.85-30.59-30.05s12.92-29.96,30.59-29.96,30.73,12.95,30.73,29.47h0ZM589.14,74.81h22.77c-1.7-5.63-5.76-8.67-11.61-8.67s-9.59,3.07-11.16,8.67Z"/>
-          <path d="M667.71,109.84c-18.06,0-31.1-12.66-31.1-30.08s12.98-29.84,31.16-29.84c15.83,0,27.7,9.98,29.82,24.96h-18.9c-1.63-4.6-5.93-7.58-10.98-7.58-6.82,0-11.67,5.18-11.67,12.52s4.91,12.64,11.67,12.64c5.21,0,9.42-3.19,11.03-8.22h18.91c-2.19,15.3-14.08,25.6-29.94,25.6h0Z"/>
-          <path d="M723.82,85.02c9.73-.44,16.14,10,11.28,18.49-4.52,7.9-15.88,8.25-20.94.69-5.33-7.96.14-18.75,9.66-19.18ZM731.17,90c-5.57-5.1-14.58-2.41-16.43,4.87-1.96,7.73,5.52,14.57,13.04,11.87,7.02-2.52,8.92-11.67,3.39-16.74Z"/>
-          <path d="M721.07,92.25h3.87c2.08.16,3.52,2.16,2.94,4.19-.21.73-.7,1.43-1.35,1.83v.02c.69,1.19,1,2.55,1.55,3.8h-2.12c-.47-1.09-.69-2.37-1.52-3.27h-1.39v3.27h-1.98v-9.84ZM723.05,96.84h1.86s.23-.06.28-.08c1.04-.39,1.15-1.86.16-2.38-.09-.05-.34-.15-.43-.15h-1.87v2.61Z"/>
-        </g>
-      </svg>
-      <p>Planta Física y Equipos</p>
+ <aside class="sidebar">
+  <div class="brand">
+   <svg class="brand-logo" viewBox="0 0 736.76 173.17" role="img" aria-label="OnProtec">
+    <path fill="#f47920" fill-rule="evenodd" d="M94.04,0c-28.1-.07-53.61,16.48-66.17,41.61L1.06,95.21c-3.31,6.63,1.51,14.42,8.91,14.42h24.61s-24.56,49.12-24.56,49.12c-3.31,6.63,1.5,14.42,8.91,14.42h26.12c5.3,0,10.2-2.81,12.89-7.38l8.63-14.7c1.79-3.05,5.06-4.92,8.59-4.92h18.67c27.68,0,52.99-15.64,65.37-40.4h0C183.48,57.24,148.26.14,94.04,0Z M126.52,89.43h0c12.15-24.3-5.52-52.89-32.69-52.89h-.13c-13.84,0-26.5,7.82-32.69,20.2l-26.44,52.89h59.25c13.84,0,26.5-7.82,32.69-20.2Z"/>
+    <g fill="#ffffff">
+     <path d="M204.61,79.83c0-17.46,13.22-30.01,31.58-30.01s31.58,12.55,31.58,30.01-13.27,30.01-31.58,30.01-31.58-12.61-31.58-30.01ZM236.19,92.41c7.07,0,12.15-5.13,12.15-12.58s-5.07-12.58-12.15-12.58-12.15,5.13-12.15,12.58,5.07,12.58,12.15,12.58h0Z"/>
+     <path d="M332.41,75.41v34.34h-19.4v-31.66c0-6.56-2.46-9.81-7.35-9.81-6.05,0-9.53,4.23-9.53,11.39v30.08h-19.4v-56.32h13.61l2.67,5.81c4.19-4.67,10.45-7.47,17.73-7.47,13.08,0,21.67,9.3,21.67,23.64Z"/>
+     <path d="M406.46,79.83c0,17.55-12.31,30.07-29.53,30.07-5.09,0-9.76-1.34-13.73-3.74v22.17h-19.18V51.67h13.19l2.43,4.47c4.63-4.01,10.59-6.32,17.29-6.32,17.22,0,29.53,12.46,29.53,30.01ZM386.94,79.83c0-7.4-5.34-12.89-12.61-12.89s-12.61,5.49-12.61,12.89,5.34,12.89,12.61,12.89,12.61-5.49,12.61-12.89Z"/>
+     <path d="M452.04,53.08v17.75h-7.53c-6.87,0-9.74,3.01-9.74,10.2v28.64h-19.4v-56.32h13l3.03,6.25c3.97-4.59,8.81-6.52,15.51-6.52h5.14Z"/>
+     <path d="M455.17,79.83c0-17.46,13.21-30.01,31.58-30.01s31.58,12.55,31.58,30.01-13.28,30.01-31.58,30.01-31.58-12.61-31.58-30.01ZM486.74,92.41c7.07,0,12.15-5.13,12.15-12.58s-5.07-12.58-12.15-12.58-12.15,5.13-12.15,12.58,5.07,12.58,12.15,12.58h0Z"/>
+     <path d="M564.44,92.68v16.99h-13.35c-12.46,0-20.03-7.61-20.03-20.13v-21.25h-10.31v-4.53l25.23-26.87h3.99v16.47h14.15v14.94h-13.66v17.92c0,4.03,2.44,6.47,6.53,6.47h7.45Z"/>
+     <path d="M631.02,79.3c0,1.7-.15,3.39-.4,5.13h-41.82c1.27,6.46,5.37,9.8,11.5,9.8,4.53,0,8.32-1.98,10.18-5.28h19.31c-3.96,12.85-15.36,20.89-29.49,20.89-17.57,0-30.59-12.85-30.59-30.05s12.92-29.96,30.59-29.96,30.73,12.95,30.73,29.47h0ZM589.14,74.81h22.77c-1.7-5.63-5.76-8.67-11.61-8.67s-9.59,3.07-11.16,8.67Z"/>
+     <path d="M667.71,109.84c-18.06,0-31.1-12.66-31.1-30.08s12.98-29.84,31.16-29.84c15.83,0,27.7,9.98,29.82,24.96h-18.9c-1.63-4.6-5.93-7.58-10.98-7.58-6.82,0-11.67,5.18-11.67,12.52s4.91,12.64,11.67,12.64c5.21,0,9.42-3.19,11.03-8.22h18.91c-2.19,15.3-14.08,25.6-29.94,25.6h0Z"/>
+     <path d="M723.82,85.02c9.73-.44,16.14,10,11.28,18.49-4.52,7.9-15.88,8.25-20.94.69-5.33-7.96.14-18.75,9.66-19.18ZM731.17,90c-5.57-5.1-14.58-2.41-16.43,4.87-1.96,7.73,5.52,14.57,13.04,11.87,7.02-2.52,8.92-11.67,3.39-16.74Z"/>
+     <path d="M721.07,92.25h3.87c2.08.16,3.52,2.16,2.94,4.19-.21.73-.7,1.43-1.35,1.83v.02c.69,1.19,1,2.55,1.55,3.8h-2.12c-.47-1.09-.69-2.37-1.52-3.27h-1.39v3.27h-1.98v-9.84ZM723.05,96.84h1.86s.23-.06.28-.08c1.04-.39,1.15-1.86.16-2.38-.09-.05-.34-.15-.43-.15h-1.87v2.61Z"/>
+    </g>
+   </svg>
+   <p>Planta Física y Equipos</p>
+  </div>
+  <div class="nav-title">Tablero</div>
+  <nav class="nav" id="nav">
+   <button class="active" data-target="resumen"><span class="dot"></span>Resumen general</button>
+   <button data-target="sedes"><span class="dot"></span>Por sede</button>
+   <button data-target="climatizacion"><span class="dot"></span>Climatización</button>
+   <button data-target="extincion"><span class="dot"></span>Sistema de Extinción</button>
+   <button data-target="iluminacion"><span class="dot"></span>Iluminación</button>
+   <button data-target="proyectos"><span class="dot"></span>Proyectos y mantenimiento</button>
+   <button data-target="evidencias"><span class="dot"></span>Evidencias y archivos</button>
+  </nav>
+  <div class="side-card">
+   <div class="label">Responsable</div>
+   <div class="value"><strong>Julio Subero</strong><br>Jefe de Operaciones</div>
+  </div>
+  <div class="side-card">
+   <div class="label">Alcance</div>
+   <div class="value">Torre América (Oficinas y Sala de Capacitación) + Tienda Los Chaguaramos (Tienda y Almacenes 1 y 2).</div>
+  </div>
+  <div class="side-card">
+   <div class="label">Corte de información</div>
+   <div class="value">16 de diciembre de 2026<br><span style="color:#a9cfca;font-size:12px">Fuente: informes y anexos de la carpeta de supervisión.</span></div>
+  </div>
+ </aside>
+ <main class="main">
+  <div class="topbar">
+   <div class="title">
+    <h2>Tablero multipropósito de Planta Física, Equipos y Proyectos</h2>
+    <p>Supervisión operativa de mantenimiento, climatización, extinción contra incendios, iluminación, imagen corporativa y obras en las sedes de Onprotec.</p>
+   </div>
+   <div class="meta">
+    <span class="pill"><strong>Actualizado:</strong> 16 Dic 2026</span>
+    <span class="pill"><strong>Elaborado por:</strong> Operaciones Onprotec</span>
+    <span class="pill"><strong>Ciclo:</strong> Semestral / Anual según sistema</span>
+   </div>
+  </div>
+
+  <div class="kpis">
+   <div class="card kpi good"><div class="k-label">Climatización operativa</div><div class="k-value">19/25</div><div class="k-note">76% de la flota activa</div></div>
+   <div class="card kpi bad"><div class="k-label">Mantenimiento crítico</div><div class="k-value">6 U.</div><div class="k-note">5 HUMA oficinas + 1 sala</div></div>
+   <div class="card kpi good"><div class="k-label">Extintores operativos</div><div class="k-value">19/19</div><div class="k-note">13 PQS + 6 CO₂ | 100%</div></div>
+   <div class="card kpi brand"><div class="k-label">Proyectos / tareas</div><div id="kpiProjects" class="k-value">0</div><div class="k-note">Registrados en este tablero</div></div>
+   <div class="card kpi warn"><div class="k-label">Pendientes / en evaluación</div><div id="kpiPending" class="k-value">0</div><div class="k-note">Requieren gestión o decisión</div></div>
+   <div class="card kpi good"><div class="k-label">Ejecutados / verificados</div><div id="kpiDone" class="k-value">0</div><div class="k-note">Con evidencia o cierre reportado</div></div>
+  </div>
+
+  <div class="card filters">
+   <div class="field">
+    <label for="filterSede">Sede</label>
+    <select id="filterSede">
+     <option value="">Todas las sedes</option>
+     <option>Torre América — Oficinas Corporativas</option>
+     <option>Torre América — Sala de Capacitación</option>
+     <option>Los Chaguaramos — Tienda y Almacenes</option>
+     <option>Santa Mónica — Almacén (cerrado)</option>
+    </select>
+   </div>
+   <div class="field">
+    <label for="filterArea">Sistema / área</label>
+                <select id="filterArea">
+     <option value="">Todos los sistemas</option>
+     <optgroup label="Sistemas técnicos">
+      <option>Climatización</option>
+      <option>Iluminación</option>
+     </optgroup>
+     <optgroup label="Seguridad Industrial">
+      <option>Sistema de Extinción</option>
+     </optgroup>
+     <optgroup label="Obras e imagen">
+      <option>Imagen, pintura y fachada</option>
+      <option>Vitrinas y showrooms</option>
+     </optgroup>
+     <optgroup label="Operación y soporte">
+      <option>Mantenimiento general</option>
+      <option>Inventario y almacenaje</option>
+     </optgroup>
+    </select>
+   </div>
+   <div class="field">
+    <label for="filterStatus">Estado</label>
+    <select id="filterStatus">
+     <option value="">Todos los estados</option>
+     <option value="completado">Operativo / completado</option>
+     <option value="pendiente">Pendiente</option>
+     <option value="evaluacion">En evaluación</option>
+     <option value="critical">Crítico / vencido</option>
+    </select>
+   </div>
+   <div class="field">
+    <label for="filterText">Buscar actividad o equipo</label>
+    <input id="filterText" type="search" placeholder="Ej. HUMA, vitrina, extintor, pintura... (varias palabras)" />
+   </div>
+   <button class="btn secondary" id="btnReset">Limpiar</button>
+   <span id="activeFilterBadge" class="filter-summary" hidden></span>
+  </div>
+
+  <section id="resumen" class="section active">
+   <div class="grid-3">
+    <div class="card site-card">
+     <div class="site-head">
+      <div>
+       <h4>Oficinas Corporativas — Torre América</h4>
+       <p>330 m² · Sistema centralizado de agua helada</p>
+      </div>
+      <span class="badge b-warn">Atención en climatización</span>
+     </div>
+     <div class="metric-row">
+      <div class="mini"><div class="n">8</div><div class="l">HUMA instaladas</div></div>
+      <div class="mini"><div class="n">5</div><div class="l">Mto. pendiente</div></div>
+      <div class="mini"><div class="n">5</div><div class="l">Extintores</div></div>
+     </div>
+     <ul class="list">
+      <li><div class="li-title">Iluminación LED</div><span class="muted">Renovación total ejecutada; pendiente ajuste de intensidad con Big Panel en enero 2027.</span></li>
+      <li><div class="li-title">Imagen y mobiliario</div><span class="muted">Pintura ejecutada en 2026; escritorio adicional y rodamientos de gavetas pendientes.</span></li>
+     </ul>
     </div>
-    <div class="nav-title">Tablero</div>
-    <nav class="nav" id="nav">
-      <button class="active" data-target="resumen"><span class="dot"></span>Resumen general</button>
-      <button data-target="sedes"><span class="dot"></span>Por sede</button>
-      <button data-target="climatizacion"><span class="dot"></span>Climatización</button>
-      <button data-target="extincion"><span class="dot"></span>Extinción de incendios</button>
-      <button data-target="iluminacion"><span class="dot"></span>Iluminación</button>
-      <button data-target="proyectos"><span class="dot"></span>Proyectos y mantenimiento</button>
-      <button data-target="evidencias"><span class="dot"></span>Evidencias y archivos</button>
-    </nav>
-    <div class="side-card">
-      <div class="label">Responsable</div>
-      <div class="value"><strong>Julio Subero</strong><br>Jefe de Operaciones</div>
-    </div>
-    <div class="side-card">
-      <div class="label">Alcance</div>
-      <div class="value">Torre América (Oficinas y Sala de Capacitación) + Tienda Los Chaguaramos (Tienda y Almacenes 1 y 2).</div>
-    </div>
-    <div class="side-card">
-      <div class="label">Corte de información</div>
-      <div class="value">16 de diciembre de 2026<br><span style="color:#a9cfca;font-size:12px">Fuente: informes y anexos de la carpeta de supervisión.</span></div>
-    </div>
-  </aside>
-  <main class="main">
-    <div class="topbar">
-      <div class="title">
-        <h2>Tablero multipropósito de Planta Física, Equipos y Proyectos</h2>
-        <p>Supervisión operativa de mantenimiento, climatización, extinción contra incendios, iluminación, imagen corporativa y obras en las sedes de Onprotec.</p>
+    <div class="card site-card">
+     <div class="site-head">
+      <div>
+       <h4>Sala de Capacitación — Torre América</h4>
+       <p>Acondicionada en 2026 · Climatización central</p>
       </div>
-      <div class="meta">
-        <span class="pill"><strong>Actualizado:</strong> 16 Dic 2026</span>
-        <span class="pill"><strong>Elaborado por:</strong> Operaciones Onprotec</span>
-        <span class="pill"><strong>Ciclo:</strong> Semestral / Anual según sistema</span>
-      </div>
+      <span class="badge b-bad">1 HUMA vencida</span>
+     </div>
+     <div class="metric-row">
+      <div class="mini"><div class="n">1+1</div><div class="l">HUMA + Split auxiliar</div></div>
+      <div class="mini"><div class="n">1</div><div class="l">Vencida</div></div>
+      <div class="mini"><div class="n">3</div><div class="l">Extintores nuevos</div></div>
+     </div>
+     <ul class="list">
+      <li><div class="li-title">Pintura y adecuación</div><span class="muted">Ejecutada durante 2026.</span></li>
+      <li><div class="li-title">Climatización</div><span class="muted">Unificar en una orden de servicio la HUMA vencida con las 5 de oficinas.</span></li>
+     </ul>
     </div>
+    <div class="card site-card">
+     <div class="site-head">
+      <div>
+       <h4>Tienda Los Chaguaramos</h4>
+       <p>Tienda, Almacenes 1 y 2 · 15 Split operativos</p>
+      </div>
+      <span class="badge b-ok">Operativo</span>
+     </div>
+     <div class="metric-row">
+      <div class="mini"><div class="n">15</div><div class="l">Aires Split</div></div>
+      <div class="mini"><div class="n">9</div><div class="l">Extintores</div></div>
+      <div class="mini"><div class="n">12</div><div class="l">Tareas destacadas</div></div>
+     </div>
+     <ul class="list">
+      <li><div class="li-title">Obra ejecutada: mesón de despacho</div><span class="muted">Cambio total de vinil y superficie de protección, con registro antes/después.</span></li>
+      <li><div class="li-title">Proyectos 2027</div><span class="muted">Techos, estacionamiento, vitrinas, showrooms, viniles, alfombras y pisos.</span></li>
+     </ul>
+    </div>
+   </div>
 
-    <div class="kpis">
-      <div class="card kpi good"><div class="k-label">Climatización operativa</div><div class="k-value">19/25</div><div class="k-note">76% de la flota activa</div></div>
-      <div class="card kpi bad"><div class="k-label">Mantenimiento crítico</div><div class="k-value">6 U.</div><div class="k-note">5 HUMA oficinas + 1 sala</div></div>
-      <div class="card kpi good"><div class="k-label">Extintores operativos</div><div class="k-value">19/19</div><div class="k-note">13 PQS + 6 CO₂ | 100%</div></div>
-      <div class="card kpi brand"><div class="k-label">Proyectos / tareas</div><div id="kpiProjects" class="k-value">0</div><div class="k-note">Registrados en este tablero</div></div>
-      <div class="card kpi warn"><div class="k-label">Pendientes / en evaluación</div><div id="kpiPending" class="k-value">0</div><div class="k-note">Requieren gestión o decisión</div></div>
-      <div class="card kpi good"><div class="k-label">Ejecutados / verificados</div><div id="kpiDone" class="k-value">0</div><div class="k-note">Con evidencia o cierre reportado</div></div>
-    </div>
+   <div class="grid-2">
+    <div class="card panel">
+     <div class="panel-header">
+      <div><h3>Matriz de prioridades operativas</h3><p>Crítico = atención inmediata · Alto = corto plazo · Medio = planificar.</p></div>
+      <span class="badge b-neutral">5 focos</span>
+     </div>
+     <div class="priority-board">
+      <div class="priority-group critical">
+       <div class="priority-head"><span class="badge b-bad">CRÍTICO</span><span>Atención inmediata</span><span class="priority-count">1</span></div>
+       <div class="priority-item">
+        <div class="pi-top"><strong>Torre América · Oficinas + Sala</strong><span class="pi-window">Dic 2026 / Ene 2027</span></div>
+        <div class="pi-situation">5 HUMA pendientes en oficinas y 1 HUMA vencida en Sala de Capacitación.</div>
+        <div class="pi-action"><span class="arrow">→</span><span>Unificar en una sola orden de servicio el mantenimiento de las 6 unidades.</span></div>
+       </div>
+      </div>
 
-    <div class="card filters">
-      <div class="field">
-        <label for="filterSede">Sede</label>
-        <select id="filterSede">
-          <option value="">Todas las sedes</option>
-          <option>Torre América — Oficinas Corporativas</option>
-          <option>Torre América — Sala de Capacitación</option>
-          <option>Los Chaguaramos — Tienda y Almacenes</option>
-          <option>Santa Mónica — Almacén (cerrado)</option>
-        </select>
+      <div class="priority-group high">
+       <div class="priority-head"><span class="badge b-warn">ALTO</span><span>Programar en corto plazo</span><span class="priority-count">3</span></div>
+       <div class="priority-item">
+        <div class="pi-top"><strong>Torre América · ATC</strong><span class="pi-window">Inmediato / Ene 2027</span></div>
+        <div class="pi-situation">Iluminancia &gt; 1.000 lux sobre puestos con pantallas.</div>
+        <div class="pi-action"><span class="arrow">→</span><span>Desconectar 2 paneles; presupuestar paneles 40W/4000K.</span></div>
+       </div>
+       <div class="priority-item">
+        <div class="pi-top"><strong>Los Chaguaramos · Techo</strong><span class="pi-window">Q1 2027</span></div>
+        <div class="pi-situation">Impermeabilización en evaluación técnica y financiera.</div>
+        <div class="pi-action"><span class="arrow">→</span><span>Decidir entre manto asfáltico y pintura elastomérica.</span></div>
+       </div>
+       <div class="priority-item">
+        <div class="pi-top"><strong>Los Chaguaramos · Estacionamiento</strong><span class="pi-window">2027</span></div>
+        <div class="pi-situation">Requiere lavado, estructura metálica y pintura.</div>
+        <div class="pi-action"><span class="arrow">→</span><span>Ejecutar el proyecto digital ya disponible.</span></div>
+       </div>
       </div>
-      <div class="field">
-        <label for="filterArea">Sistema / área</label>
-        <select id="filterArea">
-          <option value="">Todos los sistemas</option>
-          <optgroup label="Climatización y extinción">
-            <option>Climatización</option>
-            <option>Extinción de incendios</option>
-          </optgroup>
-          <optgroup label="Iluminación">
-            <option>Iluminación</option>
-          </optgroup>
-          <optgroup label="Obras e imagen">
-            <option>Imagen corporativa y pintura</option>
-            <option>Mobiliario y adecuación</option>
-            <option>Vitrinas y exhibición</option>
-            <option>Showrooms</option>
-            <option>Fachada y área externa</option>
-          </optgroup>
-          <optgroup label="Mantenimiento y operación">
-            <option>Mantenimiento general</option>
-            <option>Seguridad industrial</option>
-          </optgroup>
-          <optgroup label="Inventario y almacén">
-            <option>Inventario y minidepósito</option>
-            <option>Almacenaje y logística</option>
-          </optgroup>
-        </select>
+
+      <div class="priority-group medium">
+       <div class="priority-head"><span class="badge b-info">MEDIO</span><span>Planificar</span><span class="priority-count">1</span></div>
+       <div class="priority-item">
+        <div class="pi-top"><strong>Los Chaguaramos · Vitrinas</strong><span class="pi-window">Según presupuesto</span></div>
+        <div class="pi-situation">Diseño de hablador, vitrina Exceline y exhibidor frente a despacho.</div>
+        <div class="pi-action"><span class="arrow">→</span><span>Marketing presentar propuesta a Gerencia.</span></div>
+       </div>
       </div>
-      <div class="field">
-        <label for="filterStatus">Estado</label>
-        <select id="filterStatus">
-          <option value="">Todos los estados</option>
-          <option value="completado">Operativo / completado</option>
-          <option value="pendiente">Pendiente</option>
-          <option value="evaluacion">En evaluación</option>
-          <option value="critico">Crítico / vencido</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="filterText">Buscar actividad o equipo</label>
-        <input id="filterText" type="search" placeholder="Ej. HUMA, vitrina, extintor, pintura... (varias palabras)" />
-      </div>
-      <button class="btn secondary" id="btnReset">Limpiar</button>
-      <span id="activeFilterBadge" class="filter-summary" hidden></span>
+     </div>
     </div>
 
-    <section id="resumen" class="section active">
-      <div class="grid-3">
-        <div class="card site-card">
-          <div class="site-head">
-            <div>
-              <h4>Oficinas Corporativas — Torre América</h4>
-              <p>330 m² · Sistema centralizado de agua helada</p>
-            </div>
-            <span class="badge b-warn">Atención en climatización</span>
-          </div>
-          <div class="metric-row">
-            <div class="mini"><div class="n">8</div><div class="l">HUMA instaladas</div></div>
-            <div class="mini"><div class="n">5</div><div class="l">Mto. pendiente</div></div>
-            <div class="mini"><div class="n">5</div><div class="l">Extintores</div></div>
-          </div>
-          <ul class="list">
-            <li><div class="li-title">Iluminación LED</div><span class="muted">Renovación total ejecutada; pendiente ajuste de intensidad con Big Panel en enero 2027.</span></li>
-            <li><div class="li-title">Imagen y mobiliario</div><span class="muted">Pintura ejecutada en 2026; escritorio adicional y rodamientos de gavetas pendientes.</span></li>
-          </ul>
-        </div>
-        <div class="card site-card">
-          <div class="site-head">
-            <div>
-              <h4>Sala de Capacitación — Torre América</h4>
-              <p>Acondicionada en 2026 · Climatización central</p>
-            </div>
-            <span class="badge b-bad">1 HUMA vencida</span>
-          </div>
-          <div class="metric-row">
-            <div class="mini"><div class="n">1+1</div><div class="l">HUMA + Split auxiliar</div></div>
-            <div class="mini"><div class="n">1</div><div class="l">Vencida</div></div>
-            <div class="mini"><div class="n">3</div><div class="l">Extintores nuevos</div></div>
-          </div>
-          <ul class="list">
-            <li><div class="li-title">Pintura y adecuación</div><span class="muted">Ejecutada durante 2026.</span></li>
-            <li><div class="li-title">Climatización</div><span class="muted">Unificar en una orden de servicio la HUMA vencida con las 5 de oficinas.</span></li>
-          </ul>
-        </div>
-        <div class="card site-card">
-          <div class="site-head">
-            <div>
-              <h4>Tienda Los Chaguaramos</h4>
-              <p>Tienda, Almacenes 1 y 2 · 15 Split operativos</p>
-            </div>
-            <span class="badge b-ok">Operativo</span>
-          </div>
-          <div class="metric-row">
-            <div class="mini"><div class="n">15</div><div class="l">Aires Split</div></div>
-            <div class="mini"><div class="n">9</div><div class="l">Extintores</div></div>
-            <div class="mini"><div class="n">12</div><div class="l">Tareas destacadas</div></div>
-          </div>
-          <ul class="list">
-            <li><div class="li-title">Obra ejecutada: mesón de despacho</div><span class="muted">Cambio total de vinil y superficie de protección, con registro antes/después.</span></li>
-            <li><div class="li-title">Proyectos 2027</div><span class="muted">Techos, estacionamiento, vitrinas, showrooms, viniles, alfombras y pisos.</span></li>
-          </ul>
-        </div>
+    <div class="card panel">
+     <div class="panel-header">
+      <div><h3>Proximos Objetivos</h3><p>Fechas compromiso. El detalle de la acción está en la matriz.</p></div>
+      <span class="badge b-neutral">6 hitos</span>
+     </div>
+     <div class="timeline">
+      <div class="tl-item critical">
+       <div class="tl-date">Dic 2026<small>– Ene 2027</small></div>
+       <div class="tl-dot"></div>
+       <div class="tl-body"><div class="tl-title"><strong>Orden de servicio HUMA</strong><span class="tl-tag critical">Crítico</span></div><span class="muted">6 unidades · oficinas + sala.</span></div>
       </div>
-
-      <div class="grid-2">
-        <div class="card panel">
-          <div class="panel-header">
-            <div><h3>Matriz de prioridades operativas</h3><p>Crítico = atención inmediata · Alto = corto plazo · Medio = planificar.</p></div>
-            <span class="badge b-neutral">5 focos</span>
-          </div>
-          <div class="priority-board">
-            <div class="priority-group critical">
-              <div class="priority-head"><span class="badge b-bad">CRÍTICO</span><span>Atención inmediata</span><span class="priority-count">1</span></div>
-              <div class="priority-item">
-                <div class="pi-top"><strong>Torre América · Oficinas + Sala</strong><span class="pi-window">Dic 2026 / Ene 2027</span></div>
-                <div class="pi-situation">5 HUMA pendientes en oficinas y 1 HUMA vencida en Sala de Capacitación.</div>
-                <div class="pi-action"><span class="arrow">→</span><span>Unificar en una sola orden de servicio el mantenimiento de las 6 unidades.</span></div>
-              </div>
-            </div>
-
-            <div class="priority-group high">
-              <div class="priority-head"><span class="badge b-warn">ALTO</span><span>Programar en corto plazo</span><span class="priority-count">3</span></div>
-              <div class="priority-item">
-                <div class="pi-top"><strong>Torre América · ATC</strong><span class="pi-window">Inmediato / Ene 2027</span></div>
-                <div class="pi-situation">Iluminancia &gt; 1.000 lux sobre puestos con pantallas.</div>
-                <div class="pi-action"><span class="arrow">→</span><span>Desconectar 2 paneles; presupuestar paneles 40W/4000K.</span></div>
-              </div>
-              <div class="priority-item">
-                <div class="pi-top"><strong>Los Chaguaramos · Techo</strong><span class="pi-window">Q1 2027</span></div>
-                <div class="pi-situation">Impermeabilización en evaluación técnica y financiera.</div>
-                <div class="pi-action"><span class="arrow">→</span><span>Decidir entre manto asfáltico y pintura elastomérica.</span></div>
-              </div>
-              <div class="priority-item">
-                <div class="pi-top"><strong>Los Chaguaramos · Estacionamiento</strong><span class="pi-window">2027</span></div>
-                <div class="pi-situation">Requiere lavado, estructura metálica y pintura.</div>
-                <div class="pi-action"><span class="arrow">→</span><span>Ejecutar el proyecto digital ya disponible.</span></div>
-              </div>
-            </div>
-
-            <div class="priority-group medium">
-              <div class="priority-head"><span class="badge b-info">MEDIO</span><span>Planificar</span><span class="priority-count">1</span></div>
-              <div class="priority-item">
-                <div class="pi-top"><strong>Los Chaguaramos · Vitrinas</strong><span class="pi-window">Según presupuesto</span></div>
-                <div class="pi-situation">Diseño de hablador, vitrina Exceline y exhibidor frente a despacho.</div>
-                <div class="pi-action"><span class="arrow">→</span><span>Marketing presentar propuesta a Gerencia.</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card panel">
-          <div class="panel-header">
-            <div><h3>Proximos Objetivos</h3><p>Fechas compromiso. El detalle de la acción está en la matriz.</p></div>
-            <span class="badge b-neutral">6 hitos</span>
-          </div>
-          <div class="timeline">
-            <div class="tl-item critical">
-              <div class="tl-date">Dic 2026<small>– Ene 2027</small></div>
-              <div class="tl-dot"></div>
-              <div class="tl-body"><div class="tl-title"><strong>Orden de servicio HUMA</strong><span class="tl-tag critical">Crítico</span></div><span class="muted">6 unidades · oficinas + sala.</span></div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-date">Ene 2027</div>
-              <div class="tl-dot"></div>
-              <div class="tl-body"><div class="tl-title"><strong>Big Panel en oficinas</strong><span class="tl-tag">Iluminación</span></div><span class="muted">Adquisición e instalación para atenuar intensidad.</span></div>
-            </div>
-            <div class="tl-item warn">
-              <div class="tl-date">Feb 2027</div>
-              <div class="tl-dot"></div>
-              <div class="tl-body"><div class="tl-title"><strong>Corte preventivo de Split</strong><span class="tl-tag warn">Mantenimiento</span></div><span class="muted">15 en Los Chaguaramos + 1 auxiliar en Sala.</span></div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-date">Q1 2027</div>
-              <div class="tl-dot"></div>
-              <div class="tl-body"><div class="tl-title"><strong>Alfombras, pisos y cubierta</strong><span class="tl-tag">Obra</span></div><span class="muted">Limpieza, cristalizado y decisión de impermeabilización.</span></div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-date">2027</div>
-              <div class="tl-dot"></div>
-              <div class="tl-body"><div class="tl-title"><strong>Imagen y showrooms</strong><span class="tl-tag">Proyectos</span></div><span class="muted">Viniles, cornisa, jardinera, Dahua y Hikvision.</span></div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-date">Dic 2027</div>
-              <div class="tl-dot"></div>
-              <div class="tl-body"><div class="tl-title"><strong>Recarga anual PQS</strong><span class="tl-tag">Extinción</span></div><span class="muted">11 extintores de polvo químico seco en sedes activas.</span></div>
-            </div>
-          </div>
-        </div>
+      <div class="tl-item">
+       <div class="tl-date">Ene 2027</div>
+       <div class="tl-dot"></div>
+       <div class="tl-body"><div class="tl-title"><strong>Big Panel en oficinas</strong><span class="tl-tag">Iluminación</span></div><span class="muted">Adquisición e instalación para atenuar intensidad.</span></div>
       </div>
-    </section>
+      <div class="tl-item warn">
+       <div class="tl-date">Feb 2027</div>
+       <div class="tl-dot"></div>
+       <div class="tl-body"><div class="tl-title"><strong>Corte preventivo de Split</strong><span class="tl-tag warn">Mantenimiento</span></div><span class="muted">15 en Los Chaguaramos + 1 auxiliar en Sala.</span></div>
+      </div>
+      <div class="tl-item">
+       <div class="tl-date">Q1 2027</div>
+       <div class="tl-dot"></div>
+       <div class="tl-body"><div class="tl-title"><strong>Alfombras, pisos y cubierta</strong><span class="tl-tag">Obra</span></div><span class="muted">Limpieza, cristalizado y decisión de impermeabilización.</span></div>
+      </div>
+      <div class="tl-item">
+       <div class="tl-date">2027</div>
+       <div class="tl-dot"></div>
+       <div class="tl-body"><div class="tl-title"><strong>Imagen y showrooms</strong><span class="tl-tag">Proyectos</span></div><span class="muted">Viniles, cornisa, jardinera, Dahua y Hikvision.</span></div>
+      </div>
+      <div class="tl-item">
+       <div class="tl-date">Dic 2027</div>
+       <div class="tl-dot"></div>
+       <div class="tl-body"><div class="tl-title"><strong>Recarga anual PQS</strong><span class="tl-tag">Extinción</span></div><span class="muted">11 extintores de polvo químico seco en sedes activas.</span></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
 
-    <section id="sedes" class="section">
-      <div class="card panel">
-        <div class="panel-header"><div><h3>Resumen por sede</h3><p>Indicadores consolidados a partir de los inventarios vigentes.</p></div></div>
-        <div class="table-wrap">
-          <table id="sedesTable">
-            <thead><tr><th>Sede</th><th>Climatización</th><th>Extinción</th><th>Iluminación / imagen</th><th>Observación principal</th></tr></thead>
-            <tbody>
-              <tr data-sede="Torre América — Oficinas Corporativas" data-multi-area="Climatización|Extinción de incendios|Iluminación|Imagen corporativa y pintura"><td><strong>Oficinas Corporativas Torre América</strong><div class="muted">330 m²</div></td><td>3 HUMA operativas · 5 pendientes</td><td>3 PQS + 2 CO₂ operativos</td><td>LED 100% renovado · Big Panel pendiente</td><td>Orden de servicio única para 5 HUMA + sala.</td></tr>
-              <tr data-sede="Torre América — Sala de Capacitación" data-multi-area="Climatización|Extinción de incendios|Imagen corporativa y pintura"><td><strong>Sala de Capacitación Torre América</strong></td><td>1 HUMA vencida · 1 Split auxiliar operativo</td><td>1 PQS + 2 CO₂ nuevos</td><td>Pintura y acondicionamiento ejecutados</td><td>Nivelar ciclo semestral de climatización.</td></tr>
-              <tr data-sede="Los Chaguaramos — Tienda y Almacenes" data-multi-area="Climatización|Extinción de incendios|Iluminación|Imagen corporativa y pintura|Mantenimiento general|Vitrinas y exhibición|Showrooms|Fachada y área externa|Almacenaje y logística"><td><strong>Tienda Los Chaguaramos</strong><div class="muted">Tienda + Almacenes 1 y 2</div></td><td>15 Split operativos · próximo corte feb 2027</td><td>7 PQS + 2 CO₂ operativos</td><td>Iluminación normalizada · mesón remodelado</td><td>Obras externas y showrooms para 2027.</td></tr>
-              <tr data-sede="Santa Mónica — Almacén (cerrado)" data-area="Extinción de incendios"><td><strong>Santa Mónica (almacén cerrado)</strong></td><td>—</td><td>2 PQS operativos disponibles</td><td>—</td><td>Extintores con recarga 16 dic 2027, listos para reasignación.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+  <section id="sedes" class="section">
+   <div class="card panel">
+    <div class="panel-header"><div><h3>Resumen por sede</h3><p>Indicadores consolidados a partir de los inventarios vigentes.</p></div></div>
+    <div class="table-wrap">
+     <table id="sedesTable">
+      <thead><tr><th>Sede</th><th>Climatización</th><th>Extinción</th><th>Iluminación / imagen</th><th>Observación principal</th></tr></thead>
+      <tbody>
+       <tr data-sede="Torre América — Oficinas Corporativas" data-multi-area="Climatización|Sistema de Extinción|Iluminación|Imagen, pintura y fachada"><td><strong>Oficinas Corporativas Torre América</strong><div class="muted">330 m²</div></td><td>3 HUMA operativas · 5 pendientes</td><td>3 PQS + 2 CO₂ operativos</td><td>LED 100% renovado · Big Panel pendiente</td><td>Orden de servicio única para 5 HUMA + sala.</td></tr>
+       <tr data-sede="Torre América — Sala de Capacitación" data-multi-area="Climatización|Sistema de Extinción|Imagen, pintura y fachada"><td><strong>Sala de Capacitación Torre América</strong></td><td>1 HUMA vencida · 1 Split auxiliar operativo</td><td>1 PQS + 2 CO₂ nuevos</td><td>Pintura y acondicionamiento ejecutados</td><td>Nivelar ciclo semestral de climatización.</td></tr>
+       <tr data-sede="Los Chaguaramos — Tienda y Almacenes" data-multi-area="Climatización|Sistema de Extinción|Iluminación|Imagen, pintura y fachada|Mantenimiento general|Vitrinas y showrooms|Inventario y almacenaje"><td><strong>Tienda Los Chaguaramos</strong><div class="muted">Tienda + Almacenes 1 y 2</div></td><td>15 Split operativos · próximo corte feb 2027</td><td>7 PQS + 2 CO₂ operativos</td><td>Iluminación normalizada · mesón remodelado</td><td>Obras externas y showrooms para 2027.</td></tr>
+       <tr data-sede="Santa Mónica — Almacén (cerrado)" data-area="Sistema de Extinción"><td><strong>Santa Mónica (almacén cerrado)</strong></td><td>—</td><td>2 PQS operativos disponibles</td><td>—</td><td>Extintores con recarga 16 dic 2027, listos para reasignación.</td></tr>
+      </tbody>
+     </table>
+    </div>
+   </div>
+  </section>
 
-    <section id="climatizacion" class="section">
-      <div class="card panel">
-        <div class="panel-header">
-          <div><h3>Inventario y control de climatización</h3><p>25 unidades activas · Ciclo preventivo semestral · Actualizado al 16/12/2026.</p></div>
-          <span class="badge b-warn">76% al día</span>
-        </div>
-        <div class="table-wrap">
-          <table id="climatizacionTable">
-            <thead><tr><th>Sede / área</th><th>Equipo / sistema</th><th>Cant.</th><th>Condición</th><th>Próximo mantenimiento</th><th>Observaciones</th></tr></thead>
-            <tbody>
-              <tr data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Climatización" data-status="Operativo" data-due="2027-02-20" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Los Chaguaramos</span><span class="site-type">Tienda y Almacenes 1 y 2</span><span class="area-pill">TIENDA / ALMACÉN</span></div></td><td><div class="system-cell"><span class="system-icon">❄</span>Aires acondicionados Split</div></td><td><span class="qty-pill">15</span></td><td><span class="badge b-ok">Operativo 100%</span></td><td><span class="next-maint">2da quincena de febrero 2027</span></td><td class="obs-cell">Cortes feb y ago 2026. Tarjeta lógica reparada en oct 2026.</td></tr>
-              <tr data-sede="Torre América — Oficinas Corporativas" data-area="Climatización" data-status="Operativo" data-due="2027-05-15" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas</span><span class="area-pill">330 m² · AGUA HELADA</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>HUMA · Lote ejecutado</div></td><td><span class="qty-pill">3</span></td><td><span class="badge b-ok">Operativo</span></td><td><span class="next-maint">Mayo 2027</span></td><td class="obs-cell">Último mantenimiento: noviembre 2026.</td></tr>
-              <tr data-sede="Torre América — Oficinas Corporativas" data-area="Climatización" data-status="Crítico" data-due="2026-12-31" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas</span><span class="area-pill">330 m² · AGUA HELADA</span></div></td><td><div class="system-cell"><span class="system-icon critical">!</span>HUMA · Lote pendiente</div></td><td><span class="qty-pill">5</span></td><td><span class="badge b-bad">Pendiente Mto.</span></td><td><span class="next-maint">Inmediato · dic 2026 / ene 2027</span></td><td class="obs-cell">Prioridad crítica.</td></tr>
-              <tr data-sede="Torre América — Sala de Capacitación" data-area="Climatización" data-status="Vencido" data-due="2026-12-31" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Sala de Capacitación</span><span class="area-pill">AGUA HELADA</span></div></td><td><div class="system-cell"><span class="system-icon critical">!</span>HUMA centralizada</div></td><td><span class="qty-pill">1</span></td><td><span class="badge b-bad">Operativa / Vencida</span></td><td><span class="next-maint">Inmediato · dic 2026 / ene 2027</span></td><td class="obs-cell">Último mantenimiento: principios de 2026.</td></tr>
-              <tr data-sede="Torre América — Sala de Capacitación" data-area="Climatización" data-status="Operativo" data-due="2027-02-15" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Sala de Capacitación</span><span class="area-pill">SPLIT RESPALDO</span></div></td><td><div class="system-cell"><span class="system-icon">❄</span>Split auxiliar</div></td><td><span class="qty-pill">1</span></td><td><span class="badge b-ok">Operativo</span></td><td><span class="next-maint">Febrero 2027</span></td><td class="obs-cell">Puesta en operación: principios de 2026.</td></tr>
-            </tbody>
-          </table>
-          <div id="climatizacionAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
-        </div>
-        <div class="note" style="margin-top:16px"><strong>Nota técnica:</strong> Las oficinas y la Sala de Capacitación operan bajo climatización centralizada por agua helada suministrada por la Administración de la Torre (9 HUMA en total). Se recomienda unificar en una sola orden de servicio el mantenimiento de las 5 HUMA pendientes y la HUMA de la sala.</div>
-      </div>
-    </section>
+  <section id="climatizacion" class="section">
+   <div class="card panel">
+    <div class="panel-header">
+     <div><h3>Inventario y control de climatización</h3><p>25 unidades activas · Ciclo preventivo semestral · Actualizado al 16/12/2026.</p></div>
+     <span class="badge b-warn">76% al día</span>
+    </div>
+    <div class="table-wrap">
+     <table id="climatizacionTable">
+      <thead><tr><th>Sede / área</th><th>Equipo / sistema</th><th>Cant.</th><th>Condición</th><th>Próximo mantenimiento</th><th>Observaciones</th></tr></thead>
+      <tbody>
+       <tr data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Climatización" data-status="Operativo" data-due="2027-02-20" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Los Chaguaramos</span><span class="site-type">Tienda y Almacenes 1 y 2</span><span class="area-pill">TIENDA / ALMACÉN</span></div></td><td><div class="system-cell"><span class="system-icon">❄</span>Aires acondicionados Split</div></td><td><span class="qty-pill">15</span></td><td><span class="badge b-ok">Operativo 100%</span></td><td><span class="next-maint">2da quincena de febrero 2027</span></td><td class="obs-cell">Cortes feb y ago 2026. Tarjeta lógica reparada en oct 2026.</td></tr>
+       <tr data-sede="Torre América — Oficinas Corporativas" data-area="Climatización" data-status="Operativo" data-due="2027-05-15" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas</span><span class="area-pill">330 m² · AGUA HELADA</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>HUMA · Lote ejecutado</div></td><td><span class="qty-pill">3</span></td><td><span class="badge b-ok">Operativo</span></td><td><span class="next-maint">Mayo 2027</span></td><td class="obs-cell">Último mantenimiento: noviembre 2026.</td></tr>
+       <tr data-sede="Torre América — Oficinas Corporativas" data-area="Climatización" data-status="Crítico" data-due="2026-12-31" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas</span><span class="area-pill">330 m² · AGUA HELADA</span></div></td><td><div class="system-cell"><span class="system-icon critical">!</span>HUMA · Lote pendiente</div></td><td><span class="qty-pill">5</span></td><td><span class="badge b-bad">Pendiente Mto.</span></td><td><span class="next-maint">Inmediato · dic 2026 / ene 2027</span></td><td class="obs-cell">Prioridad crítica.</td></tr>
+       <tr data-sede="Torre América — Sala de Capacitación" data-area="Climatización" data-status="Vencido" data-due="2026-12-31" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Sala de Capacitación</span><span class="area-pill">AGUA HELADA</span></div></td><td><div class="system-cell"><span class="system-icon critical">!</span>HUMA centralizada</div></td><td><span class="qty-pill">1</span></td><td><span class="badge b-bad">Operativa / Vencida</span></td><td><span class="next-maint">Inmediato · dic 2026 / ene 2027</span></td><td class="obs-cell">Último mantenimiento: principios de 2026.</td></tr>
+       <tr data-sede="Torre América — Sala de Capacitación" data-area="Climatización" data-status="Operativo" data-due="2027-02-15" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Sala de Capacitación</span><span class="area-pill">SPLIT RESPALDO</span></div></td><td><div class="system-cell"><span class="system-icon">❄</span>Split auxiliar</div></td><td><span class="qty-pill">1</span></td><td><span class="badge b-ok">Operativo</span></td><td><span class="next-maint">Febrero 2027</span></td><td class="obs-cell">Puesta en operación: principios de 2026.</td></tr>
+      </tbody>
+     </table>
+     <div id="climatizacionAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
+    </div>
+    <div class="note" style="margin-top:16px"><strong>Nota técnica:</strong> Las oficinas y la Sala de Capacitación operan bajo climatización centralizada por agua helada suministrada por la Administración de la Torre (9 HUMA en total). Se recomienda unificar en una sola orden de servicio el mantenimiento de las 5 HUMA pendientes y la HUMA de la sala.</div>
+   </div>
+  </section>
 
-    <section id="extincion" class="section">
-      <div class="card panel">
-        <div class="panel-header">
-          <div><h3>Sistema de extinción y prevención de incendios</h3><p>19 unidades activas · 13 PQS y 6 CO₂ · Actualizado al 16/12/2026.</p></div>
-          <span class="badge b-ok">100% operativo</span>
-        </div>
-        <div class="table-wrap">
-          <table id="extintoresTable">
-            <thead><tr><th>Sede / área</th><th>Agente / inventario</th><th>Cant.</th><th>Condición</th><th>Próxima recarga / alerta</th></tr></thead>
-            <tbody>
-              <tr data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Extinción de incendios" data-status="Operativo" data-due="2027-12-16" data-cycle="anual"><td><div class="site-cell"><span class="site-name">Los Chaguaramos</span><span class="site-type">Tienda y Almacenes 1 y 2</span><span class="area-pill">07 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon">◉</span>PQS · Polvo Químico Seco</div></td><td><span class="qty-pill">7</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">16 de diciembre de 2027 · ciclo anual</span><span class="due-status"></span></td></tr>
-              <tr data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Extinción de incendios" data-status="Operativo" data-due="2031-02-01" data-cycle="quinquenal" data-note="Fecha aproximada · última recarga feb 2026"><td><div class="site-cell"><span class="site-name">Los Chaguaramos</span><span class="site-type">Tienda y Almacenes 1 y 2</span><span class="area-pill">07 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon">◐</span>CO₂ · Dióxido de Carbono</div></td><td><span class="qty-pill">2</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">Febrero de 2031 · última recarga feb 2026</span><span class="due-status"></span></td></tr>
-              <tr data-sede="Torre América — Oficinas Corporativas" data-area="Extinción de incendios" data-status="Operativo" data-due="2027-12-16" data-cycle="anual"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas</span><span class="area-pill">03 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon">◉</span>PQS · Polvo Químico Seco</div></td><td><span class="qty-pill">3</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">16 de diciembre de 2027 · ciclo anual</span><span class="due-status"></span></td></tr>
-              <tr data-sede="Torre América — Oficinas Corporativas" data-area="Extinción de incendios" data-status="Operativo" data-due="2027-01-15" data-cycle="quinquenal" data-note="Referencia operativa: 3ra semana de enero 2027 · última recarga 2022"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas</span><span class="area-pill">03 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon critical">!</span>CO₂ · Dióxido de Carbono</div></td><td><span class="qty-pill">2</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">3ra semana de enero de 2027 · ciclo ~5 años · última recarga 2022</span><span class="due-status"></span></td></tr>
-              <tr data-sede="Torre América — Sala de Capacitación" data-area="Extinción de incendios" data-status="Operativo" data-due="2027-12-16" data-cycle="anual"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Sala de Capacitación</span><span class="area-pill">01 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon">◉</span>PQS nuevo</div></td><td><span class="qty-pill">1</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">16 de diciembre de 2027 · ciclo anual</span><span class="due-status"></span></td></tr>
-              <tr data-sede="Torre América — Sala de Capacitación" data-area="Extinción de incendios" data-status="Operativo" data-due="2031-12-01" data-cycle="quinquenal" data-note="Fecha aproximada · ciclo quinquenal"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Sala de Capacitación</span><span class="area-pill">01 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon">◐</span>CO₂ nuevos</div></td><td><span class="qty-pill">2</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">Diciembre de 2031 · ciclo quinquenal</span><span class="due-status"></span></td></tr>
-              <tr data-sede="Santa Mónica — Almacén (cerrado)" data-area="Extinción de incendios" data-status="Disponible" data-due="2027-12-16" data-cycle="anual"><td><div class="site-cell"><span class="site-name">Santa Mónica</span><span class="site-type">Almacén cerrado</span><span class="area-pill">DISPONIBLES</span></div></td><td><div class="system-cell"><span class="system-icon">◉</span>PQS para reasignación</div></td><td><span class="qty-pill">2</span></td><td><span class="badge b-info">Disponibles</span></td><td class="due-cell"><span class="next-maint">16 de diciembre de 2027 · misma fecha de recarga</span><span class="due-status"></span></td></tr>
-            </tbody>
-          </table>
-          <div id="extintoresAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
-        </div>
-        <div class="note" style="margin-top:16px"><strong>Cumplimiento:</strong> Central de detección verificada y operativa; luces de emergencia con baterías reemplazadas (~100% operativas); inspección del Cuerpo de Bomberos aprobada sin objeciones en 2026.</div>
-        <div class="note" style="margin-top:10px"><strong>Alertas de vencimiento:</strong> el tablero calcula automáticamente el tiempo restante con la fecha del equipo. Muestra alerta ámbar desde 12 meses antes y alerta roja/crítica desde 1 mes antes o si la fecha ya venció. Las fechas sin día/mes exacto se marcan como “Fecha por precisar”.</div>
-      </div>
-    </section>
+  <section id="extincion" class="section">
+   <div class="card panel">
+    <div class="panel-header">
+     <div><h3>Sistema de extinción, detección y seguridad contra incendios</h3><p>19 unidades activas · 13 PQS y 6 CO₂ · Actualizado al 16/12/2026.</p></div>
+     <span class="badge b-ok">100% operativo</span>
+    </div>
+    <div class="table-wrap">
+     <table id="extintoresTable">
+      <thead><tr><th>Sede / área</th><th>Agente / inventario</th><th>Cant.</th><th>Condición</th><th>Próxima recarga / alerta</th></tr></thead>
+      <tbody>
+       <tr data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Sistema de Extinción" data-status="Operativo" data-due="2027-12-16" data-cycle="anual"><td><div class="site-cell"><span class="site-name">Los Chaguaramos</span><span class="site-type">Tienda y Almacenes 1 y 2</span><span class="area-pill">07 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon">◉</span>PQS · Polvo Químico Seco</div></td><td><span class="qty-pill">7</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">16 de diciembre de 2027 · ciclo anual</span><span class="due-status"></span></td></tr>
+       <tr data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Sistema de Extinción" data-status="Operativo" data-due="2031-02-01" data-cycle="quinquenal" data-note="Fecha aproximada · última recarga feb 2026"><td><div class="site-cell"><span class="site-name">Los Chaguaramos</span><span class="site-type">Tienda y Almacenes 1 y 2</span><span class="area-pill">07 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon">◐</span>CO₂ · Dióxido de Carbono</div></td><td><span class="qty-pill">2</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">Febrero de 2031 · última recarga feb 2026</span><span class="due-status"></span></td></tr>
+       <tr data-sede="Torre América — Oficinas Corporativas" data-area="Sistema de Extinción" data-status="Operativo" data-due="2027-12-16" data-cycle="anual"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas</span><span class="area-pill">03 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon">◉</span>PQS · Polvo Químico Seco</div></td><td><span class="qty-pill">3</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">16 de diciembre de 2027 · ciclo anual</span><span class="due-status"></span></td></tr>
+       <tr data-sede="Torre América — Oficinas Corporativas" data-area="Sistema de Extinción" data-status="Operativo" data-due="2027-01-15" data-cycle="quinquenal" data-note="Referencia operativa: 3ra semana de enero 2027 · última recarga 2022"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas</span><span class="area-pill">03 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon critical">!</span>CO₂ · Dióxido de Carbono</div></td><td><span class="qty-pill">2</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">3ra semana de enero de 2027 · ciclo ~5 años · última recarga 2022</span><span class="due-status"></span></td></tr>
+       <tr data-sede="Torre América — Sala de Capacitación" data-area="Sistema de Extinción" data-status="Operativo" data-due="2027-12-16" data-cycle="anual"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Sala de Capacitación</span><span class="area-pill">01 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon">◉</span>PQS nuevo</div></td><td><span class="qty-pill">1</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">16 de diciembre de 2027 · ciclo anual</span><span class="due-status"></span></td></tr>
+       <tr data-sede="Torre América — Sala de Capacitación" data-area="Sistema de Extinción" data-status="Operativo" data-due="2031-12-01" data-cycle="quinquenal" data-note="Fecha aproximada · ciclo quinquenal"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Sala de Capacitación</span><span class="area-pill">01 PQS + 02 CO₂</span></div></td><td><div class="system-cell"><span class="system-icon">◐</span>CO₂ nuevos</div></td><td><span class="qty-pill">2</span></td><td><span class="badge b-ok">Operativo</span></td><td class="due-cell"><span class="next-maint">Diciembre de 2031 · ciclo quinquenal</span><span class="due-status"></span></td></tr>
+       <tr data-sede="Santa Mónica — Almacén (cerrado)" data-area="Sistema de Extinción" data-status="Disponible" data-due="2027-12-16" data-cycle="anual"><td><div class="site-cell"><span class="site-name">Santa Mónica</span><span class="site-type">Almacén cerrado</span><span class="area-pill">DISPONIBLES</span></div></td><td><div class="system-cell"><span class="system-icon">◉</span>PQS para reasignación</div></td><td><span class="qty-pill">2</span></td><td><span class="badge b-info">Disponibles</span></td><td class="due-cell"><span class="next-maint">16 de diciembre de 2027 · misma fecha de recarga</span><span class="due-status"></span></td></tr>
+      </tbody>
+     </table>
+     <div id="extintoresAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
+    </div>
+    <div class="note" style="margin-top:16px"><strong>Cumplimiento:</strong> Central de detección verificada y operativa; luces de emergencia con baterías reemplazadas (~100% operativas); inspección del Cuerpo de Bomberos aprobada sin objeciones en 2026.</div>
+    <div class="note" style="margin-top:10px"><strong>Alertas de vencimiento:</strong> el tablero calcula automáticamente el tiempo restante con la fecha del equipo. Muestra alerta ámbar desde 12 meses antes y alerta roja/crítica desde 1 mes antes o si la fecha ya venció. Las fechas sin día/mes exacto se marcan como “Fecha por precisar”.</div>
+   </div>
+  </section>
 
-    <section id="iluminacion" class="section">
-      <div class="grid-2">
-        <div class="card panel">
-          <div class="panel-header"><div><h3>Diagnóstico ATC — Torre América</h3><p>Informe INF-OPE-2026-014 · 13 de noviembre de 2026.</p></div><span class="badge b-warn">Exceso lumínico</span></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Aspecto</th><th>Valor medido / condición</th><th>Referencia</th></tr></thead>
-              <tbody>
-                <tr><td>Luminaria instalada</td><td>4 paneles LED Lucerna de 96W c/u · 10.560 lm · 6500K</td><td>Luz fría</td></tr>
-                <tr><td>Nivel lumínico</td><td>&gt; 1.000 lux en escritorio</td><td>300–500 lux para oficinas con pantallas</td></tr>
-                <tr><td>Restricción eléctrica</td><td>Driver AC 85–330V no dimerizable</td><td>No aplica dimmer convencional</td></tr>
-                <tr><td>Impacto reportado</td><td>Fatiga visual en operadoras de ATC</td><td>Reflejos directos por luz fría</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="note" style="margin-top:16px"><strong>Plan en dos fases:</strong> Fase 1 — desconexión alterna de 2 de 4 paneles (costo $0, ejecución inmediata por mantenimiento interno). Fase 2 — sustituir por paneles LED de 36W–48W, 4000K y UGR &lt; 19, según disponibilidad presupuestaria.</div>
-        </div>
-        <div class="card panel">
-          <div class="panel-header"><div><h3>Capacidad instalada y evidencia</h3><p>Según ILUMINACION TORRE.xlsx · Hoja1.</p></div></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Luminaria</th><th>Capacidad instalada</th><th>Inventario actual</th></tr></thead>
-              <tbody>
-                <tr><td>3102L-3K · Panel 3W 3000K redondo</td><td>27</td><td>16</td></tr>
-                <tr><td>3102L-6.5K · Panel 3W 6500K redondo</td><td>48</td><td>12</td></tr>
-                <tr><td>406CL-6.5K · Panel 6W 6500K redondo</td><td>16</td><td>0</td></tr>
-                <tr><td>509CCL-6.5K · Panel 9W 6500K cuadrado</td><td>13</td><td>0</td></tr>
-                <tr><td>822CHL-4K · Panel 22W 4000K cuadrado</td><td>12</td><td>2</td></tr>
-                <tr><td>L120x60-6.5K · Big Panel 80W</td><td>28</td><td>0</td></tr>
-                <tr><td>L60x60-6.5K · Big Panel 48W</td><td>13</td><td>0</td></tr>
-                <tr><td>307C-3K · Spot 7W cuadrado</td><td>118</td><td>0</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-      <div class="card panel">
-        <div class="panel-header"><div><h3>Obras e iluminación ejecutada</h3><p>Registros reportados en informes de gestión.</p></div></div>
-        <ul id="obrasIluminacionList" class="list">
-          <li data-sede="Torre América — Oficinas Corporativas" data-area="Iluminación" data-status="Ejecutado"><div class="li-title">Torre América · Sustitución integral de luminarias LED</div><span class="muted">Ejecutado al 100% por contratista externo especializado.</span></li>
-          <li data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Iluminación" data-status="Ejecutado"><div class="li-title">Los Chaguaramos · Normalización de iluminación general</div><span class="muted">Ejecutado al ~100%: cambio de lámparas en despacho, luz puntual en vitrina central y reconversión por cierre de línea de iluminación.</span></li>
-          <li data-sede="Torre América — Oficinas Corporativas" data-area="Seguridad industrial" data-status="Ejecutado"><div class="li-title">Torre América · Sistema de luces de emergencia</div><span class="muted">Baterías reemplazadas (4 a 5 unidades) y sistema plenamente operativo.</span></li>
-        </ul>
-        <div id="obrasIluminacionEmpty" class="due-alert amber hidden">No hay obras de iluminación que coincidan con los filtros seleccionados.</div>
-      </div>
-    </section>
+  <section id="iluminacion" class="section">
+   <div class="grid-2">
+    <div class="card panel">
+     <div class="panel-header"><div><h3>Diagnóstico ATC — Torre América</h3><p>Informe INF-OPE-2026-014 · 13 de noviembre de 2026.</p></div><span class="badge b-warn">Exceso lumínico</span></div>
+     <div class="table-wrap">
+      <table>
+       <thead><tr><th>Aspecto</th><th>Valor medido / condición</th><th>Referencia</th></tr></thead>
+       <tbody>
+        <tr><td>Luminaria instalada</td><td>4 paneles LED Lucerna de 96W c/u · 10.560 lm · 6500K</td><td>Luz fría</td></tr>
+        <tr><td>Nivel lumínico</td><td>&gt; 1.000 lux en escritorio</td><td>300–500 lux para oficinas con pantallas</td></tr>
+        <tr><td>Restricción eléctrica</td><td>Driver AC 85–330V no dimerizable</td><td>No aplica dimmer convencional</td></tr>
+        <tr><td>Impacto reportado</td><td>Fatiga visual en operadoras de ATC</td><td>Reflejos directos por luz fría</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="note" style="margin-top:16px"><strong>Plan en dos fases:</strong> Fase 1 — desconexión alterna de 2 de 4 paneles (costo $0, ejecución inmediata por mantenimiento interno). Fase 2 — sustituir por paneles LED de 36W–48W, 4000K y UGR &lt; 19, según disponibilidad presupuestaria.</div>
+    </div>
+    <div class="card panel">
+     <div class="panel-header"><div><h3>Capacidad instalada y evidencia</h3><p>Según ILUMINACION TORRE.xlsx · Hoja1.</p></div></div>
+     <div class="table-wrap">
+      <table>
+       <thead><tr><th>Luminaria</th><th>Capacidad instalada</th><th>Inventario actual</th></tr></thead>
+       <tbody>
+        <tr><td>3102L-3K · Panel 3W 3000K redondo</td><td>27</td><td>16</td></tr>
+        <tr><td>3102L-6.5K · Panel 3W 6500K redondo</td><td>48</td><td>12</td></tr>
+        <tr><td>406CL-6.5K · Panel 6W 6500K redondo</td><td>16</td><td>0</td></tr>
+        <tr><td>509CCL-6.5K · Panel 9W 6500K cuadrado</td><td>13</td><td>0</td></tr>
+        <tr><td>822CHL-4K · Panel 22W 4000K cuadrado</td><td>12</td><td>2</td></tr>
+        <tr><td>L120x60-6.5K · Big Panel 80W</td><td>28</td><td>0</td></tr>
+        <tr><td>L60x60-6.5K · Big Panel 48W</td><td>13</td><td>0</td></tr>
+        <tr><td>307C-3K · Spot 7W cuadrado</td><td>118</td><td>0</td></tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="card panel">
+    <div class="panel-header"><div><h3>Obras e iluminación ejecutada</h3><p>Registros reportados en informes de gestión.</p></div></div>
+    <ul id="obrasIluminacionList" class="list">
+     <li data-sede="Torre América — Oficinas Corporativas" data-area="Iluminación" data-status="Ejecutado"><div class="li-title">Torre América · Sustitución integral de luminarias LED</div><span class="muted">Ejecutado al 100% por contratista externo especializado.</span></li>
+     <li data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Iluminación" data-status="Ejecutado"><div class="li-title">Los Chaguaramos · Normalización de iluminación general</div><span class="muted">Ejecutado al ~100%: cambio de lámparas en despacho, luz puntual en vitrina central y reconversión por cierre de línea de iluminación.</span></li>
+     <li data-sede="Torre América — Oficinas Corporativas" data-area="Sistema de Extinción" data-status="Ejecutado"><div class="li-title">Torre América · Sistema de luces de emergencia (seguridad contra incendios)</div><span class="muted">Baterías reemplazadas (4 a 5 unidades) y sistema plenamente operativo.</span></li>
+    </ul>
+    <div id="obrasIluminacionEmpty" class="due-alert amber hidden">No hay obras de iluminación que coincidan con los filtros seleccionados.</div>
+   </div>
+  </section>
 
-    <section id="proyectos" class="section">
-      <div class="card panel" style="margin-bottom:18px">
-        <div class="panel-header">
-          <div><h3>Agenda integral de proyectos, mantenimiento y actividades</h3><p>Los filtros del encabezado se aplican al instante en todas las vistas: sede, sistema, estado y búsqueda libre.</p></div>
-          <div class="panel-actions">
-            <span class="badge b-brand" id="countRows">0 registros</span>
-            <span class="badge b-neutral">Leyenda
-              <span class="legend-dot done"></span>Ejecutado
-              <span class="legend-dot warn"></span>Pendiente
-              <span class="legend-dot info"></span>Evaluación
-            </span>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table id="projectsTable">
-            <thead><tr><th>ID</th><th>Sede</th><th>Sistema / área</th><th>Actividad / proyecto</th><th>Estado</th><th>Seguimiento / observación</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+  <section id="proyectos" class="section">
+   <div class="card panel" style="margin-bottom:18px">
+    <div class="panel-header">
+     <div><h3>Agenda integral de proyectos, mantenimiento y actividades</h3><p>Los filtros del encabezado se aplican al instante en todas las vistas: sede, sistema, estado y búsqueda libre.</p></div>
+     <div class="panel-actions">
+      <span class="badge b-brand" id="countRows">0 registros</span>
+      <span class="badge b-neutral">Leyenda
+       <span class="legend-dot done"></span>Ejecutado
+       <span class="legend-dot warn"></span>Pendiente
+       <span class="legend-dot info"></span>Evaluación
+      </span>
+     </div>
+    </div>
+    <div class="table-wrap">
+     <table id="projectsTable">
+      <thead><tr><th>ID</th><th>Sede</th><th>Sistema / área</th><th>Actividad / proyecto</th><th>Estado</th><th>Seguimiento / observación</th></tr></thead>
+      <tbody></tbody>
+     </table>
+    </div>
+   </div>
+  </section>
 
-    <section id="evidencias" class="section">
-      <div class="card panel" style="margin-bottom:18px">
-        <div class="panel-header"><div><h3>Evidencias fotográficas y documentales</h3><p>Archivos locales vinculados directamente desde la carpeta de supervisión. Se recomienda publicarlos en la misma carpeta del tablero para conservar los enlaces.</p></div></div>
-        <div class="evidence-grid">
-          <div class="ev">
-            <div class="thumb"><img src="Sede Corporativa Torre America/Minideposito torre america/FOTO DE INVENTARIO VARIOS PRODUCTOS.jpg" alt="Inventario minidepósito" onerror="this.style.display='none';this.parentElement.textContent='Imagen: FOTO DE INVENTARIO VARIOS PRODUCTOS.jpg'"></div>
-            <div class="ev-body"><div class="ev-title">Minidepósito Torre América</div><div class="ev-meta">Fotografía de inventario de productos</div><a href="Sede Corporativa Torre America/Minideposito torre america/FOTO DE INVENTARIO VARIOS PRODUCTOS.jpg" target="_blank">Abrir imagen</a></div>
-          </div>
-          <div class="ev">
-            <div class="thumb"><img src="Tienda los Chaguaramos Onprotec/ADJUNTO DE ADECUACION AREA DE DESPACHO(ANTES Y DESPUES).pdf" alt="Antes y después despacho" onerror="this.style.display='none';this.parentElement.textContent='PDF: Adecuación área de despacho (antes y después)'"></div>
-            <div class="ev-body"><div class="ev-title">Adecuación área de despacho</div><div class="ev-meta">Antes y después · Los Chaguaramos</div><a href="Tienda los Chaguaramos Onprotec/ADJUNTO DE ADECUACION AREA DE DESPACHO(ANTES Y DESPUES).pdf" target="_blank">Abrir PDF</a></div>
-          </div>
-          <div class="ev">
-            <div class="thumb" style="font-size:14px">Cambio de Monitores.pdf</div>
-            <div class="ev-body"><div class="ev-title">Cambio de monitores</div><div class="ev-meta">Minidepósito Torre América</div><a href="Sede Corporativa Torre America/Minideposito torre america/Cambio de Monitores.pdf" target="_blank">Abrir PDF</a></div>
-          </div>
-          <div class="ev">
-            <div class="thumb" style="font-size:14px">Control de Inventario Minidepósito</div>
-            <div class="ev-body"><div class="ev-title">Control de inventario al 10/10/2026</div><div class="ev-meta">Minidepósito Torre América</div><a href="Sede Corporativa Torre America/Minideposito torre america/CONTROL DE INVENTARIO MINIDEPOSITO AL 10 DE OCTUBRE 2026.pdf" target="_blank">Abrir PDF</a></div>
-          </div>
-          <div class="ev">
-            <div class="thumb" style="font-size:14px">Opción manto asfáltico</div>
-            <div class="ev-body"><div class="ev-title">Mantenimiento de techo · Opción 1</div><div class="ev-meta">Tienda Los Chaguaramos</div><a href="Tienda los Chaguaramos Onprotec/Mantenimiento techo tienda(opcion manto Asfaltico).pdf" target="_blank">Abrir propuesta</a></div>
-          </div>
-          <div class="ev">
-            <div class="thumb" style="font-size:14px">Opción pintura elastomérica</div>
-            <div class="ev-body"><div class="ev-title">Mantenimiento de techo · Opción 2</div><div class="ev-meta">Tienda Los Chaguaramos</div><a href="Tienda los Chaguaramos Onprotec/Mantenimiento techo tienda(opcion Pintura Elastomerica).pdf" target="_blank">Abrir propuesta</a></div>
-          </div>
-          <div class="ev">
-            <div class="thumb" style="font-size:14px">Proyecto de estacionamiento</div>
-            <div class="ev-body"><div class="ev-title">Mantenimiento y refracción del estacionamiento</div><div class="ev-meta">Tienda Los Chaguaramos</div><a href="Tienda los Chaguaramos Onprotec/Mantenimiento y Refraccion del Area de Estacionamiento(Proyecto) Tienda.pdf" target="_blank">Abrir proyecto</a></div>
-          </div>
-          <div class="ev">
-            <div class="thumb" style="font-size:14px">Kardex de iluminación y lubricantes</div>
-            <div class="ev-body"><div class="ev-title">Kardex / control de inventario</div><div class="ev-meta">Minidepósito Torre América</div><a href="Sede Corporativa Torre America/Minideposito torre america/KARDEX DE MERCANCIA ILUMINACION Y LUBRICANTES CON CANTIDAD.pdf" target="_blank">Abrir PDF</a></div>
-          </div>
-        </div>
-      </div>
-      <div class="card panel">
-        <div class="panel-header"><div><h3>Inventario documental consultado</h3><p>24 archivos organizados en 4 subcarpetas y 2 inventarios corporativos.</p></div></div>
-        <div class="split">
-          <span class="badge b-neutral">6 DOCX</span>
-          <span class="badge b-neutral">15 PDF</span>
-          <span class="badge b-neutral">2 XLSX</span>
-          <span class="badge b-neutral">1 JPG</span>
-          <span class="badge b-brand">3 sedes operativas</span>
-          <span class="badge b-info">1 sede cerrada con activos</span>
-        </div>
-        <div class="note" style="margin-top:16px">Los enlaces anteriores funcionan cuando el archivo HTML se guarda en <strong>C:\Users\administrador\OneDrive\Desktop</strong>. Si se mueve el tablero, copie también las carpetas <strong>Sede Corporativa Torre America</strong> y <strong>Tienda los Chaguaramos Onprotec</strong> junto al HTML o actualice las rutas relativas.</div>
-      </div>
-    </section>
+  <section id="evidencias" class="section">
+   <div class="card panel" style="margin-bottom:18px">
+    <div class="panel-header"><div><h3>Evidencias fotográficas y documentales</h3><p>Archivos locales vinculados directamente desde la carpeta de supervisión. Se recomienda publicarlos en la misma carpeta del tablero para conservar los enlaces.</p></div></div>
+    <div class="evidence-grid">
+     <div class="ev">
+      <div class="thumb"><img src="Sede Corporativa Torre America/Minideposito torre america/FOTO DE INVENTARIO VARIOS PRODUCTOS.jpg" alt="Inventario minidepósito" onerror="this.style.display='none';this.parentElement.textContent='Imagen: FOTO DE INVENTARIO VARIOS PRODUCTOS.jpg'"></div>
+      <div class="ev-body"><div class="ev-title">Minidepósito Torre América</div><div class="ev-meta">Fotografía de inventario de productos</div><a href="Sede Corporativa Torre America/Minideposito torre america/FOTO DE INVENTARIO VARIOS PRODUCTOS.jpg" target="_blank">Abrir imagen</a></div>
+     </div>
+     <div class="ev">
+      <div class="thumb"><img src="Tienda los Chaguaramos Onprotec/ADJUNTO DE ADECUACION AREA DE DESPACHO(ANTES Y DESPUES).pdf" alt="Antes y después despacho" onerror="this.style.display='none';this.parentElement.textContent='PDF: Adecuación área de despacho (antes y después)'"></div>
+      <div class="ev-body"><div class="ev-title">Adecuación área de despacho</div><div class="ev-meta">Antes y después · Los Chaguaramos</div><a href="Tienda los Chaguaramos Onprotec/ADJUNTO DE ADECUACION AREA DE DESPACHO(ANTES Y DESPUES).pdf" target="_blank">Abrir PDF</a></div>
+     </div>
+     <div class="ev">
+      <div class="thumb" style="font-size:14px">Cambio de Monitores.pdf</div>
+      <div class="ev-body"><div class="ev-title">Cambio de monitores</div><div class="ev-meta">Minidepósito Torre América</div><a href="Sede Corporativa Torre America/Minideposito torre america/Cambio de Monitores.pdf" target="_blank">Abrir PDF</a></div>
+     </div>
+     <div class="ev">
+      <div class="thumb" style="font-size:14px">Control de Inventario Minidepósito</div>
+      <div class="ev-body"><div class="ev-title">Control de inventario al 10/10/2026</div><div class="ev-meta">Minidepósito Torre América</div><a href="Sede Corporativa Torre America/Minideposito torre america/CONTROL DE INVENTARIO MINIDEPOSITO AL 10 DE OCTUBRE 2026.pdf" target="_blank">Abrir PDF</a></div>
+     </div>
+     <div class="ev">
+      <div class="thumb" style="font-size:14px">Opción manto asfáltico</div>
+      <div class="ev-body"><div class="ev-title">Mantenimiento de techo · Opción 1</div><div class="ev-meta">Tienda Los Chaguaramos</div><a href="Tienda los Chaguaramos Onprotec/Mantenimiento techo tienda(opcion manto Asfaltico).pdf" target="_blank">Abrir propuesta</a></div>
+     </div>
+     <div class="ev">
+      <div class="thumb" style="font-size:14px">Opción pintura elastomérica</div>
+      <div class="ev-body"><div class="ev-title">Mantenimiento de techo · Opción 2</div><div class="ev-meta">Tienda Los Chaguaramos</div><a href="Tienda los Chaguaramos Onprotec/Mantenimiento techo tienda(opcion Pintura Elastomerica).pdf" target="_blank">Abrir propuesta</a></div>
+     </div>
+     <div class="ev">
+      <div class="thumb" style="font-size:14px">Proyecto de estacionamiento</div>
+      <div class="ev-body"><div class="ev-title">Mantenimiento y refracción del estacionamiento</div><div class="ev-meta">Tienda Los Chaguaramos</div><a href="Tienda los Chaguaramos Onprotec/Mantenimiento y Refraccion del Area de Estacionamiento(Proyecto) Tienda.pdf" target="_blank">Abrir proyecto</a></div>
+     </div>
+     <div class="ev">
+      <div class="thumb" style="font-size:14px">Kardex de iluminación y lubricantes</div>
+      <div class="ev-body"><div class="ev-title">Kardex / control de inventario</div><div class="ev-meta">Minidepósito Torre América</div><a href="Sede Corporativa Torre America/Minideposito torre america/KARDEX DE MERCANCIA ILUMINACION Y LUBRICANTES CON CANTIDAD.pdf" target="_blank">Abrir PDF</a></div>
+     </div>
+    </div>
+   </div>
+   <div class="card panel">
+    <div class="panel-header"><div><h3>Inventario documental consultado</h3><p>24 archivos organizados en 4 subcarpetas y 2 inventarios corporativos.</p></div></div>
+    <div class="split">
+     <span class="badge b-neutral">6 DOCX</span>
+     <span class="badge b-neutral">15 PDF</span>
+     <span class="badge b-neutral">2 XLSX</span>
+     <span class="badge b-neutral">1 JPG</span>
+     <span class="badge b-brand">3 sedes operativas</span>
+     <span class="badge b-info">1 sede cerrada con activos</span>
+    </div>
+    <div class="note" style="margin-top:16px">Los enlaces anteriores funcionan cuando el archivo HTML se guarda en <strong>C:\Users\administrador\OneDrive\Desktop</strong>. Si se mueve el tablero, copie también las carpetas <strong>Sede Corporativa Torre America</strong> y <strong>Tienda los Chaguaramos Onprotec</strong> junto al HTML o actualice las rutas relativas.</div>
+   </div>
+  </section>
 
-    <div class="footer">ONPROTEC · Tablero multipropósito de supervisión · Información consolidada al 16 de diciembre de 2026.</div>
-  </main>
+  <div class="footer">ONPROTEC · Tablero multipropósito de supervisión · Información consolidada al 16 de diciembre de 2026.</div>
+ </main>
 </div>
-  <script>
-    const projects = [
-      {id:'TAM-01',sede:'Torre América — Oficinas Corporativas',area:'Climatización',task:'3 HUMA lote ejecutado · sistema agua helada',status:'Operativo',follow:'Último mantenimiento: noviembre 2026. Próximo: mayo 2027.'},
-      {id:'TAM-02',sede:'Torre América — Oficinas Corporativas',area:'Climatización',task:'5 HUMA lote pendiente · sistema agua helada',status:'Crítico',follow:'Mantenimiento inmediato dic 2026 / ene 2027. Unificar orden de servicio.'},
-      {id:'TAM-03',sede:'Torre América — Sala de Capacitación',area:'Climatización',task:'1 HUMA centralizada',status:'Vencido',follow:'Operativa pero vencida; incluir en orden de servicio de oficinas.'},
-      {id:'TAM-04',sede:'Torre América — Sala de Capacitación',area:'Climatización',task:'1 Split auxiliar de respaldo',status:'Operativo',follow:'Puesta en operación: principios de 2026. Próximo corte: febrero 2027.'},
-      {id:'LC-01',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Climatización',task:'15 Aires acondicionados Split',status:'Operativo',follow:'Cortes preventivos feb y ago 2026; tarjeta lógica reparada en octubre 2026.'},
-      {id:'TAM-05',sede:'Torre América — Oficinas Corporativas',area:'Extinción de incendios',task:'3 extintores PQS',status:'Operativo',follow:'Próxima recarga: 16 de diciembre de 2027.'},
-      {id:'TAM-06',sede:'Torre América — Oficinas Corporativas',area:'Extinción de incendios',task:'2 extintores CO₂',status:'Operativo',follow:'Próxima recarga: año 2027. Última recarga: 2022.'},
-      {id:'TAM-07',sede:'Torre América — Sala de Capacitación',area:'Extinción de incendios',task:'1 PQS nuevo + 2 CO₂ nuevos',status:'Operativo',follow:'Recarga PQS: dic 2027. CO₂: dic 2031.'},
-      {id:'LC-02',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Extinción de incendios',task:'7 PQS + 2 CO₂',status:'Operativo',follow:'PQS: dic 2027. CO₂: feb 2031.'},
-      {id:'SM-01',sede:'Santa Mónica — Almacén (cerrado)',area:'Extinción de incendios',task:'2 PQS disponibles para reasignación',status:'Operativo',follow:'Misma fecha de recarga: 16 de diciembre de 2027.'},
-      {id:'TAM-08',sede:'Torre América — Oficinas Corporativas',area:'Seguridad industrial',task:'Reemplazo de baterías del sistema de luces de emergencia',status:'Ejecutado',follow:'4 a 5 baterías reemplazadas; sistema ~100% operativo.'},
-      {id:'TAM-09',sede:'Torre América — Oficinas Corporativas',area:'Seguridad industrial',task:'Pruebas funcionales de central de detección',status:'Verificado',follow:'Funcionamiento óptimo y sin novedades.'},
-      {id:'TAM-10',sede:'Torre América — Oficinas Corporativas',area:'Seguridad industrial',task:'Inspección del Cuerpo de Bomberos y permisología',status:'Aprobado',follow:'Aprobado sin objeciones durante 2026.'},
-      {id:'TAM-11',sede:'Torre América — Oficinas Corporativas',area:'Iluminación',task:'Sustitución integral de luminarias LED',status:'Ejecutado',follow:'100% reemplazado por contratista externo especializado.'},
-      {id:'TAM-12',sede:'Torre América — Oficinas Corporativas',area:'Iluminación',task:'Compra e instalación de lámparas Big Panel',status:'Pendiente',follow:'Finales de enero 2027. Capacidad técnica calculada; atenuar intensidad lumínica.'},
-      {id:'ATC-01',sede:'Torre América — Oficinas Corporativas',area:'Iluminación',task:'ATC: desconexión selectiva de 2 de 4 paneles LED de 96W',status:'Pendiente',follow:'Opción 1 · costo $0 · ejecución inmediata con personal interno.'},
-      {id:'ATC-02',sede:'Torre América — Oficinas Corporativas',area:'Iluminación',task:'ATC: sustitución por paneles LED 36W–48W, 4000K, UGR<19',status:'En evaluación',follow:'Opción 2 · presupuestar en mantenimiento. Meta: 350–500 lux.'},
-      {id:'LC-03',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Iluminación',task:'Normalización de iluminación general y luz puntual en vitrina central',status:'Ejecutado',follow:'~100% capacidad operativa; reconversión en despacho.'},
-      {id:'TAM-13',sede:'Torre América — Oficinas Corporativas',area:'Imagen corporativa y pintura',task:'Jornadas periódicas de mantenimiento de pintura',status:'Ejecutado',follow:'3 a 4 jornadas durante 2026 por Eduardo Bonilla.'},
-      {id:'TAM-14',sede:'Torre América — Sala de Capacitación',area:'Imagen corporativa y pintura',task:'Mantenimiento y pintura de la Sala de Capacitación',status:'Ejecutado',follow:'Acondicionamiento y pintura internos ejecutados en 2026.'},
-      {id:'TAM-15',sede:'Torre América — Oficinas Corporativas',area:'Mantenimiento general',task:'Escritorio operativo adicional en antigua oficina de Compras',status:'Pendiente',follow:'Completar estación doble para crecimiento o reubicación de personal.'},
-      {id:'TAM-16',sede:'Torre América — Oficinas Corporativas',area:'Mobiliario y adecuación',task:'Reemplazo de rodamientos/correadas en gavetas',status:'Pendiente',follow:'Principios de 2027; asumido por Operaciones.'},
-      {id:'TAM-17',sede:'Torre América — Oficinas Corporativas',area:'Inventario y minideposito',task:'Reorganización física, etiquetado e inventario del Minidepósito',status:'Ejecutado',follow:'Clasificación integral de productos, herramientas y equipos de redes.'},
-      {id:'TAM-18',sede:'Torre América — Oficinas Corporativas',area:'Inventario y minideposito',task:'Sistema de control de entradas/salidas del Minidepósito',status:'Implementado',follow:'Diciembre 2026; mantener disciplina de registro en 2027.'},
-      {id:'LC-04',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Imagen corporativa y pintura',task:'Remodelación integral del mesón de despacho',status:'Ejecutado',follow:'Cambio total de vinil y superficie de protección. Registro antes/después disponible.'},
-      {id:'LC-05',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Recuperación de oficinas internas post-sismo',status:'Ejecutado',follow:'Frisado, masillado y pintura de Supervisión de Tienda y Caja.'},
-      {id:'LC-06',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Acondicionamiento interno del almacén · zona de envíos',status:'Ejecutado',follow:'Reparación y pintura de pared interna en diciembre 2026.'},
-      {id:'LC-07',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Adecuación y organización del área externa "Maletero"',status:'Ejecutado',follow:'Selección, clasificación y ordenamiento integral desde el Q3 2026.'},
-      {id:'LC-08',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Vitrinas y exhibición',task:'Nuevo diseño del hablador superior de vitrinas multimarca',status:'Pendiente',follow:'Marketing debe presentar propuesta a Gerencia según presupuesto.'},
-      {id:'LC-09',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Vitrinas y exhibición',task:'Rehacer vitrina para marca Exceline',status:'En evaluación',follow:'Reubicada junto al Showroom Dahua; pendiente definición del nuevo modelo.'},
-      {id:'LC-10',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Vitrinas y exhibición',task:'Vitrina bajita frente al área de despacho',status:'En evaluación',follow:'Pendiente de diseño y aprobación.'},
-      {id:'LC-11',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Vitrinas y exhibición',task:'Actualización y cumplimiento del planograma',status:'Pendiente',follow:'Unificar criterios de exhibición tras salida progresiva de iluminación.'},
-      {id:'LC-12',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Showrooms',task:'Nuevo Showroom de Dahua',status:'Pendiente',follow:'Sustituye Showroom de Ruijie (suspendido); integra nueva vitrina Exceline.'},
-      {id:'LC-13',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Showrooms',task:'Actualización integral del Showroom de Hikvision',status:'Pendiente',follow:'Prioridad para retomar en 2027 con nuevos interlocutores de la marca.'},
-      {id:'LC-14',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Fachada y área externa',task:'Cambio de viniles exteriores en ventanales',status:'Pendiente',follow:'Medidas tomadas; ejecutar en 2027.'},
-      {id:'LC-15',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Fachada y área externa',task:'Letras de cornisa "R" y aviso exterior',status:'Pendiente',follow:'Proyecto programado para 2027.'},
-      {id:'LC-16',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Fachada y área externa',task:'Mejora de jardinera de la tienda',status:'En evaluación',follow:'Revisión pendiente.'},
-      {id:'LC-17',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Rediseño, refacción y mantenimiento integral del estacionamiento',status:'En evaluación',follow:'Lavado general, estructuras metálicas y pintura. Proyecto digital listo.'},
-      {id:'LC-18',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Mantenimiento profundo de alfombras en oficinas administrativas',status:'Pendiente',follow:'Prioridad Q1 2027; sujeto a cronograma y presupuesto.'},
-      {id:'LC-19',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Pulitura y cristalizado de pisos de la tienda',status:'Pendiente',follow:'Ventana tentativa: finales de febrero a principios de marzo 2027.'},
-      {id:'LC-20',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Impermeabilización de cubierta de techo',status:'En evaluación',follow:'Comparativo entre manto asfáltico y pintura elastomérica.'},
-      {id:'LC-21',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Almacenaje y logística',task:'Espacio de almacenaje con aliado comercial Nexus 2',status:'Resuelto',follow:'Necesidad inmediata cubierta.'},
-      {id:'LC-22',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Almacenaje y logística',task:'Ampliación de almacenaje de 300 m² a 400 m² adicionales',status:'En evaluación',follow:'Evaluación estratégica para crecimiento 2027.'}
-    ];
+ <script>
+  const projects = [
+   {id:'TAM-01',sede:'Torre América — Oficinas Corporativas',area:'Climatización',task:'3 HUMA lote ejecutado · sistema agua helada',status:'Operativo',follow:'Último mantenimiento: noviembre 2026. Próximo: mayo 2027.'},
+   {id:'TAM-02',sede:'Torre América — Oficinas Corporativas',area:'Climatización',task:'5 HUMA lote pendiente · sistema agua helada',status:'Crítico',follow:'Mantenimiento inmediato dic 2026 / ene 2027. Unificar orden de servicio.'},
+   {id:'TAM-03',sede:'Torre América — Sala de Capacitación',area:'Climatización',task:'1 HUMA centralizada',status:'Vencido',follow:'Operativa pero vencida; incluir en orden de servicio de oficinas.'},
+   {id:'TAM-04',sede:'Torre América — Sala de Capacitación',area:'Climatización',task:'1 Split auxiliar de respaldo',status:'Operativo',follow:'Puesta en operación: principios de 2026. Próximo corte: febrero 2027.'},
+   {id:'LC-01',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Climatización',task:'15 Aires acondicionados Split',status:'Operativo',follow:'Cortes preventivos feb y ago 2026; tarjeta lógica reparada en octubre 2026.'},
+   {id:'TAM-05',sede:'Torre América — Oficinas Corporativas',area:'Sistema de Extinción',task:'3 extintores PQS',status:'Operativo',follow:'Próxima recarga: 16 de diciembre de 2027.'},
+   {id:'TAM-06',sede:'Torre América — Oficinas Corporativas',area:'Sistema de Extinción',task:'2 extintores CO₂',status:'Operativo',follow:'Próxima recarga: año 2027. Última recarga: 2022.'},
+   {id:'TAM-07',sede:'Torre América — Sala de Capacitación',area:'Sistema de Extinción',task:'1 PQS nuevo + 2 CO₂ nuevos',status:'Operativo',follow:'Recarga PQS: dic 2027. CO₂: dic 2031.'},
+   {id:'LC-02',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Sistema de Extinción',task:'7 PQS + 2 CO₂',status:'Operativo',follow:'PQS: dic 2027. CO₂: feb 2031.'},
+   {id:'SM-01',sede:'Santa Mónica — Almacén (cerrado)',area:'Sistema de Extinción',task:'2 PQS disponibles para reasignación',status:'Operativo',follow:'Misma fecha de recarga: 16 de diciembre de 2027.'},
+   {id:'TAM-08',sede:'Torre América — Oficinas Corporativas',area:'Sistema de Extinción',task:'Reemplazo de baterías del sistema de luces de emergencia',status:'Ejecutado',follow:'4 a 5 baterías reemplazadas; sistema ~100% operativo.'},
+   {id:'TAM-09',sede:'Torre América — Oficinas Corporativas',area:'Sistema de Extinción',task:'Pruebas funcionales de central de detección',status:'Verificado',follow:'Funcionamiento óptimo y sin novedades.'},
+   {id:'TAM-10',sede:'Torre América — Oficinas Corporativas',area:'Sistema de Extinción',task:'Inspección del Cuerpo de Bomberos y permisología',status:'Aprobado',follow:'Aprobado sin objeciones durante 2026.'},
+   {id:'TAM-11',sede:'Torre América — Oficinas Corporativas',area:'Iluminación',task:'Sustitución integral de luminarias LED',status:'Ejecutado',follow:'100% reemplazado por contratista externo especializado.'},
+   {id:'TAM-12',sede:'Torre América — Oficinas Corporativas',area:'Iluminación',task:'Compra e instalación de lámparas Big Panel',status:'Pendiente',follow:'Finales de enero 2027. Capacidad técnica calculada; atenuar intensidad lumínica.'},
+   {id:'ATC-01',sede:'Torre América — Oficinas Corporativas',area:'Iluminación',task:'ATC: desconexión selectiva de 2 de 4 paneles LED de 96W',status:'Pendiente',follow:'Opción 1 · costo $0 · ejecución inmediata con personal interno.'},
+   {id:'ATC-02',sede:'Torre América — Oficinas Corporativas',area:'Iluminación',task:'ATC: sustitución por paneles LED 36W–48W, 4000K, UGR<19',status:'En evaluación',follow:'Opción 2 · presupuestar en mantenimiento. Meta: 350–500 lux.'},
+   {id:'LC-03',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Iluminación',task:'Normalización de iluminación general y luz puntual en vitrina central',status:'Ejecutado',follow:'~100% capacidad operativa; reconversión en despacho.'},
+   {id:'TAM-13',sede:'Torre América — Oficinas Corporativas',area:'Imagen, pintura y fachada',task:'Jornadas periódicas de mantenimiento de pintura',status:'Ejecutado',follow:'3 a 4 jornadas durante 2026 por Eduardo Bonilla.'},
+   {id:'TAM-14',sede:'Torre América — Sala de Capacitación',area:'Imagen, pintura y fachada',task:'Mantenimiento y pintura de la Sala de Capacitación',status:'Ejecutado',follow:'Acondicionamiento y pintura internos ejecutados en 2026.'},
+   {id:'TAM-15',sede:'Torre América — Oficinas Corporativas',area:'Mantenimiento general',task:'Escritorio operativo adicional en antigua oficina de Compras',status:'Pendiente',follow:'Completar estación doble para crecimiento o reubicación de personal.'},
+   {id:'TAM-16',sede:'Torre América — Oficinas Corporativas',area:'Mantenimiento general',task:'Reemplazo de rodamientos/correadas en gavetas',status:'Pendiente',follow:'Principios de 2027; asumido por Operaciones.'},
+   {id:'TAM-17',sede:'Torre América — Oficinas Corporativas',area:'Inventario y almacenaje',task:'Reorganización física, etiquetado e inventario del Minidepósito',status:'Ejecutado',follow:'Clasificación integral de productos, herramientas y equipos de redes.'},
+   {id:'TAM-18',sede:'Torre América — Oficinas Corporativas',area:'Inventario y almacenaje',task:'Sistema de control de entradas/salidas del Minidepósito',status:'Implementado',follow:'Diciembre 2026; mantener disciplina de registro en 2027.'},
+   {id:'TAM-19',sede:'Torre América — Sala de Capacitación',area:'Mantenimiento general',task:'Mobiliario: compra e instalación de 18 sillas de estudio para la sala',status:'Ejecutado',follow:'Efectuado en el último trimestre de 2026.'},
+   {id:'LC-04',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Imagen, pintura y fachada',task:'Remodelación integral del mesón de despacho',status:'Ejecutado',follow:'Cambio total de vinil y superficie de protección. Registro antes/después disponible.'},
+   {id:'LC-05',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Recuperación de oficinas internas post-sismo',status:'Ejecutado',follow:'Frisado, masillado y pintura de Supervisión de Tienda y Caja.'},
+   {id:'LC-06',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Acondicionamiento interno del almacén · zona de envíos',status:'Ejecutado',follow:'Reparación y pintura de pared interna en diciembre 2026.'},
+   {id:'LC-07',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Adecuación y organización del área externa "Maletero"',status:'Ejecutado',follow:'Selección, clasificación y ordenamiento integral desde el Q3 2026.'},
+   {id:'LC-08',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Vitrinas y showrooms',task:'Nuevo diseño del hablador superior de vitrinas multimarca',status:'Pendiente',follow:'Marketing debe presentar propuesta a Gerencia según presupuesto.'},
+   {id:'LC-09',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Vitrinas y showrooms',task:'Rehacer vitrina para marca Exceline',status:'En evaluación',follow:'Reubicada junto al Showroom Dahua; pendiente definición del nuevo modelo.'},
+   {id:'LC-10',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Vitrinas y showrooms',task:'Vitrina bajita frente al área de despacho',status:'En evaluación',follow:'Pendiente de diseño y aprobación.'},
+   {id:'LC-11',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Vitrinas y showrooms',task:'Actualización y cumplimiento del planograma',status:'Pendiente',follow:'Unificar criterios de exhibición tras salida progresiva de iluminación.'},
+   {id:'LC-12',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Vitrinas y showrooms',task:'Nuevo Showroom de Dahua',status:'Pendiente',follow:'Sustituye Showroom de Ruijie (suspendido); integra nueva vitrina Exceline.'},
+   {id:'LC-13',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Vitrinas y showrooms',task:'Actualización integral del Showroom de Hikvision',status:'Pendiente',follow:'Prioridad para retomar en 2027 con nuevos interlocutores de la marca.'},
+   {id:'LC-14',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Imagen, pintura y fachada',task:'Cambio de viniles exteriores en ventanales',status:'Pendiente',follow:'Medidas tomadas; ejecutar en 2027.'},
+   {id:'LC-15',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Imagen, pintura y fachada',task:'Letras de cornisa "R" y aviso exterior',status:'Pendiente',follow:'Proyecto programado para 2027.'},
+   {id:'LC-16',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Imagen, pintura y fachada',task:'Mejora de jardinera de la tienda',status:'En evaluación',follow:'Revisión pendiente.'},
+   {id:'LC-17',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Rediseño, refacción y mantenimiento integral del estacionamiento',status:'En evaluación',follow:'Lavado general, estructuras metálicas y pintura. Proyecto digital listo.'},
+   {id:'LC-18',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Mantenimiento profundo de alfombras en oficinas administrativas',status:'Pendiente',follow:'Prioridad Q1 2027; sujeto a cronograma y presupuesto.'},
+   {id:'LC-19',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Pulitura y cristalizado de pisos de la tienda',status:'Pendiente',follow:'Ventana tentativa: finales de febrero a principios de marzo 2027.'},
+   {id:'LC-20',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Mantenimiento general',task:'Impermeabilización de cubierta de techo',status:'En evaluación',follow:'Comparativo entre manto asfáltico y pintura elastomérica.'},
+   {id:'LC-21',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Inventario y almacenaje',task:'Espacio de almacenaje con aliado comercial Nexus 2',status:'Resuelto',follow:'Necesidad inmediata cubierta.'},
+   {id:'LC-22',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Inventario y almacenaje',task:'Ampliación de almacenaje de 300 m² a 400 m² adicionales',status:'En evaluación',follow:'Evaluación estratégica para crecimiento 2027.'}
+  ];
 
-    const doneLike = new Set(['Ejecutado','Operativo','Verificado','Aprobado','Implementado','Resuelto']);
-    const statusTone = s => doneLike.has(s) ? 'done' : (s==='Crítico'||s==='Vencido' ? 'critical' : (s==='Pendiente' ? 'warn' : 'info'));
-    const statusClass = s => ({done:'b-ok',warn:'b-warn',info:'b-info',critical:'b-bad'})[statusTone(s)];
+  const doneLike = new Set(['Ejecutado','Operativo','Verificado','Aprobado','Implementado','Resuelto']);
+  const statusTone = s => doneLike.has(s) ? 'done' : (s==='Crítico'||s==='Vencido' ? 'critical' : (s==='Pendiente' ? 'warn' : 'info'));
+  const statusClass = s => ({done:'b-ok',warn:'b-warn',info:'b-info',critical:'b-bad'})[statusTone(s)];
 
-    const areaMetaMap = {
-      'Climatización': {icon:'❄', tone:'brand'},
-      'Extinción de incendios': {icon:'✚', tone:'red'},
-      'Iluminación': {icon:'☀', tone:'amber'},
-      'Mantenimiento general': {icon:'⌁', tone:'slate'},
-      'Imagen corporativa y pintura': {icon:'▣', tone:'brand'},
-      'Mobiliario y adecuación': {icon:'▤', tone:'blue'},
-      'Seguridad industrial': {icon:'♜', tone:'red'},
-      'Vitrinas y exhibición': {icon:'◇', tone:'blue'},
-      'Showrooms': {icon:'★', tone:'amber'},
-      'Fachada y área externa': {icon:'⌂', tone:'amber'},
-      'Almacenaje y logística': {icon:'▥', tone:'slate'},
-      'Inventario y minideposito': {icon:'≡', tone:'slate'}
-    };
+        const areaMetaMap = {
+   'Climatización': {icon:'❄', tone:'brand'},
+   'Sistema de Extinción': {icon:'✚', tone:'red'},
+   'Iluminación': {icon:'☀', tone:'amber'},
+   'Mantenimiento general': {icon:'⌁', tone:'slate'},
+   'Imagen, pintura y fachada': {icon:'▣', tone:'brand'},
+   'Vitrinas y showrooms': {icon:'◇', tone:'blue'},
+   'Inventario y almacenaje': {icon:'≡', tone:'slate'}
+  };
 
-    function escapeHtml(value){
-      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function escapeHtml(value){
+   return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+
+  function splitSede(value){
+   const parts = String(value).split(' — ');
+   return { name: parts[0] || '', type: parts.slice(1).join(' — ') || 'Onprotec' };
+  }
+
+  function areaMeta(area){
+   return areaMetaMap[area] || {icon:'•', tone:'slate'};
+  }
+
+  function badge(s){ return `<span class="badge ${statusClass(s)}">${escapeHtml(s)}</span>`; }
+
+  function renderTable(rows){
+   const tbody = document.querySelector('#projectsTable tbody');
+   tbody.querySelector('.filter-empty')?.remove();
+   tbody.innerHTML = rows.map(p => {
+    const sede = splitSede(p.sede);
+    const meta = areaMeta(p.area);
+    const tone = statusTone(p.status);
+    return `<tr data-status="${escapeHtml(p.status)}" data-tone="${tone}">
+     <td><span class="project-id">${escapeHtml(p.id)}</span></td>
+     <td class="project-sede"><div class="site-cell"><span class="site-name">${escapeHtml(sede.name)}</span><span class="site-type">${escapeHtml(sede.type)}</span></div></td>
+     <td><span class="project-area area-${meta.tone}"><span class="a-icon">${meta.icon}</span>${escapeHtml(p.area)}</span></td>
+     <td><div class="project-task ${tone}"><span class="task-mark"></span><strong>${escapeHtml(p.task)}</strong></div></td>
+     <td class="status-cell">${badge(p.status)}</td>
+     <td class="follow-cell">${escapeHtml(p.follow)}</td>
+    </tr>`;
+   }).join('') || '<tr class="filter-empty"><td colspan="6" class="muted">No hay registros que coincidan con los filtros.</td></tr>';
+   document.getElementById('countRows').textContent = rows.length + (rows.length=== 1 ? ' registro' : ' registros');
+  }
+
+  function updateMaintenanceAlerts(){
+   const today = new Date();
+   today.setHours(0, 0, 0, 0);
+   const alerts = [];
+   document.querySelectorAll('#climatizacionTable tbody tr[data-sede], #extintoresTable tbody tr[data-sede]').forEach(row => {
+    const pill = row.querySelector('.next-maint');
+    if (!pill || !row.dataset.due) return;
+    const due = new Date(row.dataset.due + 'T00:00:00');
+    if (Number.isNaN(due.getTime())) return;
+    const days = Math.ceil((due - today) / 86400000);
+    let cls = 'due-ok';
+    let status = 'Al día';
+    if (days < 0) {
+     cls = 'due-critical';
+     status = `Vencido hace ${Math.abs(days)} días`;
+    } else if (days <= 30) {
+     cls = 'due-critical';
+     status = days === 0 ? 'Vence hoy' : `Vence en ${days} día${days === 1 ? '' : 's'}`;
+    } else if (days <= 365) {
+     cls = 'due-soon';
+     status = `Próximo · ${Math.max(1, Math.round(days / 30))} mes${Math.max(1, Math.round(days / 30)) === 1 ? '' : 'es'}`;
+    } else {
+     status = `Al día · ${Math.round(days / 30)} meses`;
     }
-
-    function splitSede(value){
-      const parts = String(value).split(' — ');
-      return { name: parts[0] || '', type: parts.slice(1).join(' — ') || 'Onprotec' };
+    pill.classList.remove('due-ok','due-soon','due-critical','due-unknown');
+    pill.classList.add(cls);
+    pill.dataset.alert = status;
+    pill.title = status + (row.dataset.note ? ' · ' + row.dataset.note : '');
+    const statusEl = row.querySelector('.due-status');
+    if (statusEl) {
+     statusEl.className = 'due-status ' + cls;
+     statusEl.textContent = status;
     }
-
-    function areaMeta(area){
-      return areaMetaMap[area] || {icon:'•', tone:'slate'};
+    if (cls === 'due-critical' || cls === 'due-soon') {
+     const sedeLabel = row.querySelector('.site-name').textContent.trim() || row.cells[0].textContent.trim();
+     const equipoLabel = row.querySelector('.system-cell').textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '') || row.cells[1].textContent.trim();
+     alerts.push({ level: cls, text: `${sedeLabel} · ${equipoLabel}: ${status}.` });
     }
+   });
 
-    function badge(s){ return `<span class="badge ${statusClass(s)}">${escapeHtml(s)}</span>`; }
-
-    function renderTable(rows){
-      const tbody = document.querySelector('#projectsTable tbody');
-      tbody.querySelector('.filter-empty')?.remove();
-      tbody.innerHTML = rows.map(p => {
-        const sede = splitSede(p.sede);
-        const meta = areaMeta(p.area);
-        const tone = statusTone(p.status);
-        return `<tr data-status="${escapeHtml(p.status)}" data-tone="${tone}">
-          <td><span class="project-id">${escapeHtml(p.id)}</span></td>
-          <td class="project-sede"><div class="site-cell"><span class="site-name">${escapeHtml(sede.name)}</span><span class="site-type">${escapeHtml(sede.type)}</span></div></td>
-          <td><span class="project-area area-${meta.tone}"><span class="a-icon">${meta.icon}</span>${escapeHtml(p.area)}</span></td>
-          <td><div class="project-task ${tone}"><span class="task-mark"></span><strong>${escapeHtml(p.task)}</strong></div></td>
-          <td class="status-cell">${badge(p.status)}</td>
-          <td class="follow-cell">${escapeHtml(p.follow)}</td>
-        </tr>`;
-      }).join('') || '<tr class="filter-empty"><td colspan="6" class="muted">No hay registros que coincidan con los filtros.</td></tr>';
-      document.getElementById('countRows').textContent = rows.length + (rows.length===1 ? ' registro' : ' registros');
+   const maintBox = document.getElementById('climatizacionAlert');
+   if (maintBox) {
+    const critical = alerts.filter(a => a.level === 'due-critical');
+    const soon = alerts.filter(a => a.level === 'due-soon');
+    if (critical.length) {
+     maintBox.className = 'due-alert';
+     maintBox.textContent = 'ALERTA CRÍTICA: ' + critical.map(a => a.text).join(' ');
+    } else if (soon.length) {
+     maintBox.className = 'due-alert amber';
+     maintBox.textContent = 'PRÓXIMO A VENCIMIENTO: ' + soon.map(a => a.text).join(' ');
+    } else {
+     maintBox.className = 'due-alert hidden';
+     maintBox.textContent = '';
     }
+   }
+  }
 
-    function updateMaintenanceAlerts(){
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const alerts = [];
-      document.querySelectorAll('#climatizacionTable tbody tr[data-sede], #extintoresTable tbody tr[data-sede]').forEach(row => {
-        const pill = row.querySelector('.next-maint');
-        if (!pill || !row.dataset.due) return;
-        const due = new Date(row.dataset.due + 'T00:00:00');
-        if (Number.isNaN(due.getTime())) return;
-        const days = Math.ceil((due - today) / 86400000);
-        let cls = 'due-ok';
-        let status = 'Al día';
-        if (days < 0) {
-          cls = 'due-critical';
-          status = `Vencido hace ${Math.abs(days)} días`;
-        } else if (days <= 30) {
-          cls = 'due-critical';
-          status = days === 0 ? 'Vence hoy' : `Vence en ${days} día${days === 1 ? '' : 's'}`;
-        } else if (days <= 365) {
-          cls = 'due-soon';
-          status = `Próximo · ${Math.max(1, Math.round(days / 30))} mes${Math.max(1, Math.round(days / 30)) === 1 ? '' : 'es'}`;
-        } else {
-          status = `Al día · ${Math.round(days / 30)} meses`;
-        }
-        pill.classList.remove('due-ok','due-soon','due-critical','due-unknown');
-        pill.classList.add(cls);
-        pill.dataset.alert = status;
-        pill.title = status + (row.dataset.note ? ' · ' + row.dataset.note : '');
-        const statusEl = row.querySelector('.due-status');
-        if (statusEl) {
-          statusEl.className = 'due-status ' + cls;
-          statusEl.textContent = status;
-        }
-        if (cls === 'due-critical' || cls === 'due-soon') {
-          const sedeLabel = row.querySelector('.site-name')?.textContent.trim() || row.cells[0].textContent.trim();
-          const equipoLabel = row.querySelector('.system-cell')?.textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '') || row.cells[1].textContent.trim();
-          alerts.push({ level: cls, text: `${sedeLabel} · ${equipoLabel}: ${status}.` });
-        }
-      });
+  function updateDueDates(){
+   const today = new Date();
+   today.setHours(0, 0, 0, 0);
+   const oneMonth = new Date(today);
+   oneMonth.setMonth(oneMonth.getMonth() + 1);
+   const twelveMonths = new Date(today);
+   twelveMonths.setFullYear(twelveMonths.getFullYear() + 1);
+   const alerts = [];
 
-      const maintBox = document.getElementById('climatizacionAlert');
-      if (maintBox) {
-        const critical = alerts.filter(a => a.level === 'due-critical');
-        const soon = alerts.filter(a => a.level === 'due-soon');
-        if (critical.length) {
-          maintBox.className = 'due-alert';
-          maintBox.textContent = 'ALERTA CRÍTICA: ' + critical.map(a => a.text).join(' ');
-        } else if (soon.length) {
-          maintBox.className = 'due-alert amber';
-          maintBox.textContent = 'PRÓXIMO A VENCIMIENTO: ' + soon.map(a => a.text).join(' ');
-        } else {
-          maintBox.className = 'due-alert hidden';
-          maintBox.textContent = '';
-        }
-      }
+   document.querySelectorAll('#extintoresTable tbody tr[data-sede]').forEach(row => {
+    const statusEl = row.querySelector('.due-status');
+    if (!statusEl) return;
+    const exact = row.dataset.due ? new Date(row.dataset.due + 'T00:00:00') : null;
+    const approx = row.dataset.approxYear ? new Date(Number(row.dataset.approxYear) + '-01-01T00:00:00') : null;
+    const due = exact || approx;
+    let cls = 'due-unknown';
+    let label = 'Fecha por precisar';
+
+    if (due && !Number.isNaN(due.getTime())) {
+     const days = Math.ceil((due - today) / 86400000);
+     if (days < 0) {
+      cls = 'due-critical';
+      label = `Vencido hace ${Math.abs(days)} días`;
+      alerts.push({ level: 'critical', text: `${row.querySelector('.site-name').textContent.trim() || row.cells[0].textContent.trim()} · ${row.querySelector('.system-cell').textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '') || row.cells[1].textContent.trim()}: vencido hace ${Math.abs(days)} días.` });
+     } else if (days <= 30) {
+      cls = 'due-critical';
+      label = days === 0 ? 'Vence hoy' : `Vence en ${days} día${days === 1 ? '' : 's'}`;
+      alerts.push({ level: 'critical', text: `${row.querySelector('.site-name').textContent.trim() || row.cells[0].textContent.trim()} · ${row.querySelector('.system-cell').textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '') || row.cells[1].textContent.trim()}: ${label}.` });
+     } else if (days <= 365) {
+      cls = 'due-soon';
+      const months = Math.max(1, Math.round(days / 30));
+      label = `Próximo · ${months} mes${months === 1 ? '' : 'es'}`;
+      alerts.push({ level: 'soon', text: `${row.querySelector('.site-name').textContent.trim() || row.cells[0].textContent.trim()} · ${row.querySelector('.system-cell').textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '') || row.cells[1].textContent.trim()}: ${label}.` });
+     } else {
+      cls = 'due-ok';
+      const months = Math.round(days / 30);
+      label = `Al día · ${months} meses`;
+     }
     }
+    statusEl.className = 'due-status ' + cls;
+    statusEl.textContent = label;
+    statusEl.title = row.dataset.note || row.dataset.cycle || '';
+   });
 
-    function updateDueDates(){
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const oneMonth = new Date(today);
-      oneMonth.setMonth(oneMonth.getMonth() + 1);
-      const twelveMonths = new Date(today);
-      twelveMonths.setFullYear(twelveMonths.getFullYear() + 1);
-      const alerts = [];
-
-      document.querySelectorAll('#extintoresTable tbody tr[data-sede]').forEach(row => {
-        const statusEl = row.querySelector('.due-status');
-        if (!statusEl) return;
-        const exact = row.dataset.due ? new Date(row.dataset.due + 'T00:00:00') : null;
-        const approx = row.dataset.approxYear ? new Date(Number(row.dataset.approxYear) + '-01-01T00:00:00') : null;
-        const due = exact || approx;
-        let cls = 'due-unknown';
-        let label = 'Fecha por precisar';
-
-        if (due && !Number.isNaN(due.getTime())) {
-          const days = Math.ceil((due - today) / 86400000);
-          if (days < 0) {
-            cls = 'due-critical';
-            label = `Vencido hace ${Math.abs(days)} días`;
-            alerts.push({ level: 'critical', text: `${row.querySelector('.site-name')?.textContent.trim() || row.cells[0].textContent.trim()} · ${row.querySelector('.system-cell')?.textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '') || row.cells[1].textContent.trim()}: vencido hace ${Math.abs(days)} días.` });
-          } else if (days <= 30) {
-            cls = 'due-critical';
-            label = days === 0 ? 'Vence hoy' : `Vence en ${days} día${days === 1 ? '' : 's'}`;
-            alerts.push({ level: 'critical', text: `${row.querySelector('.site-name')?.textContent.trim() || row.cells[0].textContent.trim()} · ${row.querySelector('.system-cell')?.textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '') || row.cells[1].textContent.trim()}: ${label}.` });
-          } else if (days <= 365) {
-            cls = 'due-soon';
-            const months = Math.max(1, Math.round(days / 30));
-            label = `Próximo · ${months} mes${months === 1 ? '' : 'es'}`;
-            alerts.push({ level: 'soon', text: `${row.querySelector('.site-name')?.textContent.trim() || row.cells[0].textContent.trim()} · ${row.querySelector('.system-cell')?.textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '') || row.cells[1].textContent.trim()}: ${label}.` });
-          } else {
-            cls = 'due-ok';
-            const months = Math.round(days / 30);
-            label = `Al día · ${months} meses`;
-          }
-        }
-        statusEl.className = 'due-status ' + cls;
-        statusEl.textContent = label;
-        statusEl.title = row.dataset.note || row.dataset.cycle || '';
-      });
-
-      const alertBox = document.getElementById('extintoresAlert');
-      if (alertBox) {
-        const critical = alerts.filter(a => a.level === 'critical');
-        const soon = alerts.filter(a => a.level === 'soon');
-        if (critical.length) {
-          alertBox.className = 'due-alert';
-          alertBox.textContent = 'ALERTA CRÍTICA: ' + critical.map(a => a.text).join(' ');
-        } else if (soon.length) {
-          alertBox.className = 'due-alert amber';
-          alertBox.textContent = 'PRÓXIMO A VENCIMIENTO: ' + soon.map(a => a.text).join(' ');
-        } else {
-          alertBox.className = 'due-alert hidden';
-          alertBox.textContent = '';
-        }
-      }
+   const alertBox = document.getElementById('extintoresAlert');
+   if (alertBox) {
+    const critical = alerts.filter(a => a.level === 'critical');
+    const soon = alerts.filter(a => a.level === 'soon');
+    if (critical.length) {
+     alertBox.className = 'due-alert';
+     alertBox.textContent = 'ALERTA CRÍTICA: ' + critical.map(a => a.text).join(' ');
+    } else if (soon.length) {
+     alertBox.className = 'due-alert amber';
+     alertBox.textContent = 'PRÓXIMO A VENCIMIENTO: ' + soon.map(a => a.text).join(' ');
+    } else {
+     alertBox.className = 'due-alert hidden';
+     alertBox.textContent = '';
     }
+   }
+  }
 
-    function updateKpis(){
-      document.getElementById('kpiProjects').textContent = projects.length;
-      document.getElementById('kpiPending').textContent = projects.filter(p => !doneLike.has(p.status)).length;
-      document.getElementById('kpiDone').textContent = projects.filter(p => doneLike.has(p.status)).length;
-    }
+  function updateKpis(){
+   document.getElementById('kpiProjects').textContent = projects.length;
+   document.getElementById('kpiPending').textContent = projects.filter(p => !doneLike.has(p.status)).length;
+   document.getElementById('kpiDone').textContent = projects.filter(p => doneLike.has(p.status)).length;
+  }
 
-    const statusGroups = {
-      completado: ['Ejecutado','Operativo','Verificado','Aprobado','Implementado','Resuelto','Disponible'],
-      pendiente: ['Pendiente'],
-      evaluacion: ['En evaluación'],
-      critico: ['Crítico','Vencido']
-    };
+  const statusGroups = {
+   completado: ['Ejecutado','Operativo','Verificado','Aprobado','Implementado','Resuelto','Disponible'],
+   pendiente: ['Pendiente'],
+   evaluacion: ['En evaluación'],
+   crítico: ['Crítico','Vencido']
+  };
 
-    function matchesFilters(record){
+  function matchesFilters(record){
       const norm = v => String(v ?? '')
         .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
         .replace(/[\u2080-\u2089]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x2080 + 48))
@@ -1134,116 +1123,116 @@
       return haySede && hayArea && hayStatus && hayText;
     }
 
-    function sectionForArea(area){
-      const byArea = {'Climatización':'climatizacion','Extinción de incendios':'extincion','Iluminación':'iluminacion'};
-      return byArea[area] || (area ? 'proyectos' : null);
-    }
+  function sectionForArea(area){
+   const byArea = {'Climatización':'climatizacion','Sistema de Extinción':'extincion','Iluminación':'iluminacion'};
+   return byArea[area] || (area ? 'proyectos' : null);
+  }
 
-    function activateSection(id){
-      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === id));
-      document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.target === id));
-      document.getElementById(id)?.scrollIntoView({ behavior:'smooth', block:'start' });
-    }
+  function activateSection(id){
+   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === id));
+   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.target === id));
+   document.getElementById(id).scrollIntoView({ behavior:'smooth', block:'start' });
+  }
 
-    function visibleSectionCounts(projectRows){
-      const countRows = sel => Array.from(document.querySelectorAll(sel)).filter(r => !r.classList.contains('filter-empty') && r.style.display !== 'none').length;
-      const obras = document.getElementById('obrasIluminacionList');
-      return {
-        resumen: projectRows.length,
-        sedes: countRows('#sedesTable tbody tr'),
-        climatizacion: countRows('#climatizacionTable tbody tr'),
-        extincion: countRows('#extintoresTable tbody tr'),
-        iluminacion: obras ? Array.from(obras.querySelectorAll('li[data-sede]')).filter(i => i.style.display !== 'none').length : 0,
-        proyectos: projectRows.length
-      };
-    }
+  function visibleSectionCounts(projectRows){
+   const countRows = sel => Array.from(document.querySelectorAll(sel)).filter(r => !r.classList.contains('filter-empty') && r.style.display !== 'none').length;
+   const obras = document.getElementById('obrasIluminacionList');
+   return {
+    resumen: projectRows.length,
+    sedes: countRows('#sedesTable tbody tr'),
+    climatizacion: countRows('#climatizacionTable tbody tr'),
+    extincion: countRows('#extintoresTable tbody tr'),
+    iluminacion: obras ? Array.from(obras.querySelectorAll('li[data-sede]')).filter(i => i.style.display !== 'none').length : 0,
+    proyectos: projectRows.length
+   };
+  }
 
-    function updateFilterSummary(projectRows){
-      const badge = document.getElementById('activeFilterBadge');
-      if (!badge) return;
-      const sede = document.getElementById('filterSede').value;
-      const area = document.getElementById('filterArea').value;
-      const statusSel = document.getElementById('filterStatus');
-      const status = statusSel.value ? (statusSel.selectedOptions[0]?.textContent.trim() || '') : '';
-      const text = document.getElementById('filterText').value.trim();
-      const detail = [sede, area, status, text].filter(Boolean);
-      if (!detail.length) { badge.hidden = true; badge.textContent = ''; return; }
-      const active = document.querySelector('.section.active');
-      const visible = visibleSectionCounts(projectRows)[active?.id] ?? projectRows.length;
-      badge.hidden = false;
-      badge.textContent = `${visible} visibles · ${detail.join(' · ')}`;
-    }
+  function updateFilterSummary(projectRows){
+   const badge = document.getElementById('activeFilterBadge');
+   if (!badge) return;
+   const sede = document.getElementById('filterSede').value;
+   const area = document.getElementById('filterArea').value;
+   const statusSel = document.getElementById('filterStatus');
+   const status = statusSel.value ? (statusSel.selectedOptions[0]?.textContent?.trim() || '') : '';
+   const text = document.getElementById('filterText').value.trim();
+   const detail = [sede, area, status, text].filter(Boolean);
+   if (!detail.length) { badge.hidden = true; badge.textContent = ''; return; }
+   const active = document.querySelector('.section.active');
+   const visible = visibleSectionCounts(projectRows)[active.id] ?? projectRows.length;
+   badge.hidden = false;
+   badge.textContent = `${visible} visibles · ${detail.join(' · ')}`;
+  }
 
-    function applyFilters(route = false){
-      const rows = projects.filter(matchesFilters);
-      renderTable(rows);
+  function applyFilters(route = false){
+   const rows = projects.filter(matchesFilters);
+   renderTable(rows);
 
-      const obrasList = document.getElementById('obrasIluminacionList');
-      if (obrasList) {
-        const items = Array.from(obrasList.querySelectorAll('li[data-sede]'));
-        let visibleItems = 0;
-        items.forEach(item => {
-          const match = matchesFilters(item);
-          item.style.display = match ? '' : 'none';
-          if (match) visibleItems += 1;
-        });
-        const empty = document.getElementById('obrasIluminacionEmpty');
-        if (empty) empty.classList.toggle('hidden', visibleItems !== 0);
-      }
-
-      ['climatizacionTable','extintoresTable','sedesTable'].forEach(tableId => {
-        const table = document.getElementById(tableId);
-        if (!table) return;
-        const tbody = table.querySelector('tbody');
-        const tableRows = Array.from(tbody.rows).filter(row => !row.classList.contains('filter-empty'));
-        tbody.querySelector('.filter-empty')?.remove();
-        let visible = 0;
-        tableRows.forEach(row => {
-          const match = matchesFilters(row);
-          row.style.display = match ? '' : 'none';
-          if (match) visible += 1;
-        });
-        if (!visible) {
-          const empty = document.createElement('tr');
-          empty.className = 'filter-empty';
-          empty.innerHTML = `<td colspan="${table.rows[0]?.cells.length || 5}">No hay registros que coincidan con los filtros seleccionados.</td>`;
-          tbody.appendChild(empty);
-        }
-      });
-
-      if (route) {
-        const targetId = sectionForArea(document.getElementById('filterArea').value);
-        if (targetId) activateSection(targetId);
-      }
-      updateFilterSummary(rows);
-    }
-
-    function showSection(id){
-      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id===id));
-      document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.target===id));
-      if(id==='proyectos') applyFilters();
-      window.scrollTo({top:0, behavior:'smooth'});
-    }
-
-    document.getElementById('nav').addEventListener('click', e => {
-      const btn = e.target.closest('button[data-target]');
-      if(btn) showSection(btn.dataset.target);
+   const obrasList = document.getElementById('obrasIluminacionList');
+   if (obrasList) {
+    const items = Array.from(obrasList.querySelectorAll('li[data-sede]'));
+    let visibleItems = 0;
+    items.forEach(item => {
+     const match = matchesFilters(item);
+     item.style.display = match ? '' : 'none';
+     if (match) visibleItems += 1;
     });
-    document.getElementById('btnReset').addEventListener('click', () => {
-      ['filterSede','filterArea','filterStatus','filterText'].forEach(id => document.getElementById(id).value='');
-      applyFilters(false);
-    });
-    ['filterSede','filterStatus'].forEach(id => {
-      document.getElementById(id).addEventListener('change', () => applyFilters(false));
-    });
-    document.getElementById('filterArea').addEventListener('change', () => applyFilters(true));
-    document.getElementById('filterText').addEventListener('input', () => applyFilters(false));
-    document.getElementById('filterText').addEventListener('keydown', e => { if(e.key==='Enter') applyFilters(true); });
+    const empty = document.getElementById('obrasIluminacionEmpty');
+    if (empty) empty.classList.toggle('hidden', visibleItems !== 0);
+   }
 
-    updateMaintenanceAlerts();
-    updateDueDates();
-    updateKpis();
-    applyFilters();
-  </script>
+   ['climatizacionTable','extintoresTable','sedesTable'].forEach(tableId => {
+    const table = document.getElementById(tableId);
+    if (!table) return;
+    const tbody = table.querySelector('tbody');
+    const tableRows = Array.from(tbody.rows).filter(row => !row.classList.contains('filter-empty'));
+    tbody.querySelector('.filter-empty')?.remove();
+    let visible = 0;
+    tableRows.forEach(row => {
+     const match = matchesFilters(row);
+     row.style.display = match ? '' : 'none';
+     if (match) visible += 1;
+    });
+    if (!visible) {
+     const empty = document.createElement('tr');
+     empty.className = 'filter-empty';
+     empty.innerHTML = `<td colspan="${table.rows[0].cells.length || 5}">No hay registros que coincidan con los filtros seleccionados.</td>`;
+     tbody.appendChild(empty);
+    }
+   });
+
+   if (route) {
+    const targetId = sectionForArea(document.getElementById('filterArea').value);
+    if (targetId) activateSection(targetId);
+   }
+   updateFilterSummary(rows);
+  }
+
+  function showSection(id){
+   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id===id));
+   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.target===id));
+   if(id==='proyectos') applyFilters();
+   window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  document.getElementById('nav').addEventListener('click', e => {
+   const btn = e.target.closest('button[data-target]');
+   if(btn) showSection(btn.dataset.target);
+  });
+  document.getElementById('btnReset').addEventListener('click', () => {
+   ['filterSede','filterArea','filterStatus','filterText'].forEach(id => document.getElementById(id).value='');
+   applyFilters(false);
+  });
+  ['filterSede','filterStatus'].forEach(id => {
+   document.getElementById(id).addEventListener('change', () => applyFilters(false));
+  });
+  document.getElementById('filterArea').addEventListener('change', () => applyFilters(true));
+  document.getElementById('filterText').addEventListener('input', () => applyFilters(false));
+  document.getElementById('filterText').addEventListener('keydown', e => { if(e.key==='Enter') applyFilters(true); });
+
+  updateMaintenanceAlerts();
+  updateDueDates();
+  updateKpis();
+  applyFilters();
+ </script>
 </body>
 </html>
