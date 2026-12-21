@@ -422,6 +422,7 @@
   }
 
    /* ===== Historial de mantenimiento ===== */
+   #historial .grid-2{align-items:start}
    .maint-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
    .maint-field{display:flex;flex-direction:column;gap:6px;min-width:0}
    .maint-field.span-2{grid-column:span 2}
@@ -907,6 +908,7 @@
    </div>
 
    <div class="grid-2">
+    <div>
     <div class="card panel">
      <div class="panel-header">
       <div><h3>Control de Filtros de Agua — Zowa Osmosis Inversa</h3><p>Fregaderos de cocina de Oficinas Corporativas y Tienda. Frecuencia: 6 meses.</p></div>
@@ -923,30 +925,31 @@
       <div id="filtrosAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
      </div>
     </div>
+     <div class="card panel" style="margin-top:18px">
+      <div class="panel-header">
+       <div><h3>Extractores de baños — ventilación</h3><p>Oficinas Corporativas (Caballeros y Damas) y Sala de Capacitación (unisex). Limpieza y mantenimiento cada 6 meses; último servicio: diciembre de 2026.</p></div>
+     <button class="quick-btn" type="button" data-maint-area="Extractores y ventilación" data-maint-event="Mantenimiento preventivo">Registrar limpieza, falla o reemplazo</button>
+     </div>
+     <div class="table-wrap">
+     <table id="extractoresTable">
+     <thead><tr><th>Sede / baño</th><th>Equipo</th><th>Cant.</th><th>Último mantenimiento</th><th>Próximo mantenimiento</th><th>Estado</th></tr></thead>
+     <tbody>
+     <tr data-sede="Torre América — Oficinas Corporativas" data-area="Extractores y ventilación" data-status="Operativo" data-due="2027-06-30" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas · Baño Caballeros</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Extractores · Baño Caballeros (WC + lavamanos)</div></td><td><span class="qty-pill">3</span></td><td><span class="muted">Diciembre de 2026</span></td><td><span class="next-maint">Junio de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
+     <tr data-sede="Torre América — Oficinas Corporativas" data-area="Extractores y ventilación" data-status="Operativo" data-due="2027-06-30" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas · Baño Damas</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Extractores · Baño Damas (WC + lavamanos)</div></td><td><span class="qty-pill">3</span></td><td><span class="muted">Diciembre de 2026</span></td><td><span class="next-maint">Junio de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
+     <tr data-sede="Torre América — Sala de Capacitación" data-area="Extractores y ventilación" data-status="Operativo" data-due="2027-06-30" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Sala de Capacitación · Baño unisex</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Extractor · Baño unisex (WC)</div></td><td><span class="qty-pill">1</span></td><td><span class="muted">Diciembre de 2026</span></td><td><span class="next-maint">Junio de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
+     </tbody>
+     </table>
+     <div id="extractoresAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
+     </div>
+     </div>
+   
+    </div>
     <div class="card panel">
      <div class="panel-header"><div><h3>Último registro por activo</h3><p>Resumen automático con la fecha más reciente asentada en el historial.</p></div></div>
      <ul id="assetSummaryBody" class="list"><li><span class="muted">Sin registros todavía.</span></li></ul>
     </div>
    </div>
 
-   <div class="card panel" style="margin-top:18px">
-    <div class="panel-header">
-     <div><h3>Extractores de baños — ventilación</h3><p>Oficinas Corporativas (Caballeros y Damas) y Sala de Capacitación (unisex). Limpieza y mantenimiento cada 6 meses; último servicio: diciembre de 2026.</p></div>
-   <button class="quick-btn" type="button" data-maint-area="Extractores y ventilación" data-maint-event="Mantenimiento preventivo">Registrar limpieza, falla o reemplazo</button>
-   </div>
-   <div class="table-wrap">
-   <table id="extractoresTable">
-   <thead><tr><th>Sede / baño</th><th>Equipo</th><th>Cant.</th><th>Último mantenimiento</th><th>Próximo mantenimiento</th><th>Estado</th></tr></thead>
-   <tbody>
-   <tr data-sede="Torre América — Oficinas Corporativas" data-area="Extractores y ventilación" data-status="Operativo" data-due="2027-06-30" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas · Baño Caballeros</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Extractores · Baño Caballeros (WC + lavamanos)</div></td><td><span class="qty-pill">3</span></td><td><span class="muted">Diciembre de 2026</span></td><td><span class="next-maint">Junio de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
-   <tr data-sede="Torre América — Oficinas Corporativas" data-area="Extractores y ventilación" data-status="Operativo" data-due="2027-06-30" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas · Baño Damas</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Extractores · Baño Damas (WC + lavamanos)</div></td><td><span class="qty-pill">3</span></td><td><span class="muted">Diciembre de 2026</span></td><td><span class="next-maint">Junio de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
-   <tr data-sede="Torre América — Sala de Capacitación" data-area="Extractores y ventilación" data-status="Operativo" data-due="2027-06-30" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Sala de Capacitación · Baño unisex</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Extractor · Baño unisex (WC)</div></td><td><span class="qty-pill">1</span></td><td><span class="muted">Diciembre de 2026</span></td><td><span class="next-maint">Junio de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
-   </tbody>
-   </table>
-   <div id="extractoresAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
-   </div>
-   </div>
-   
    <div class="card panel" style="margin-top:18px">
    <div class="panel-header">
    <div><h3>Historial de eventos</h3><p>Ordenado por fecha descendente. Los filtros del encabezado también se aplican a este listado.</p></div>
