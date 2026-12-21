@@ -420,6 +420,25 @@
    .filters .field{min-width:100%}
    .btn{width:100%}
   }
+
+   /* ===== Historial de mantenimiento ===== */
+   .maint-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+   .maint-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+   .maint-field.span-2{grid-column:span 2}
+   .maint-field label{font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+   .maint-field input,.maint-field select{width:100%;padding:9px 10px;border:1px solid var(--line-light-strong);background:var(--white);color:var(--ink);font:inherit;font-size:12.5px;border-radius:0}
+   .maint-field input:focus,.maint-field select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 2px rgba(244,121,32,.18)}
+   .maint-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+   .maint-actions .btn{font-size:10px;padding:9px 14px}
+   .file-btn{display:inline-flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+   .maint-date{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--night-900);white-space:nowrap}
+   .row-del{border:1px solid var(--line-light-strong);background:var(--white);color:var(--red);width:26px;height:26px;line-height:1;cursor:pointer;font-size:15px;font-weight:700}
+   .row-del:hover{background:var(--red-soft);border-color:var(--red)}
+   .lum-status{display:flex;flex-direction:column;gap:5px;min-width:155px}
+   .lum-status .muted{font-family:var(--font-mono);font-size:9px;line-height:1.35}
+   .quick-btn{border:1px solid var(--orange);background:var(--brand-soft);color:var(--naranja-fuerte);padding:7px 11px;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+   .quick-btn:hover{background:var(--orange);color:var(--night-950)}
+   @media(max-width:900px){.maint-form{grid-template-columns:repeat(2,minmax(0,1fr))}.maint-field.span-2{grid-column:1/-1}}
  </style>
 </head>
 <body>
@@ -451,6 +470,7 @@
    <button data-target="extincion"><span class="dot"></span>Sistema de Seguridad Industrial</button>
    <button data-target="iluminacion"><span class="dot"></span>Iluminación</button>
    <button data-target="proyectos"><span class="dot"></span>Proyectos y mantenimiento</button>
+   <button data-target="historial"><span class="dot"></span>Historial de mantenimiento</button>
    <button data-target="evidencias"><span class="dot"></span>Evidencias y archivos</button>
   </nav>
   <div class="side-card">
@@ -506,6 +526,7 @@
      <optgroup label="Sistemas técnicos">
       <option>Climatización</option>
       <option>Iluminación</option>
+     <option>Filtros de agua</option>
      </optgroup>
      <optgroup label="Seguridad Industrial">
       <option>Sistema de Seguridad Industrial</option>
@@ -704,7 +725,7 @@
    <div class="card panel">
     <div class="panel-header">
      <div><h3>Inventario y control de climatización</h3><p>25 unidades activas · Ciclo preventivo semestral · Actualizado al 16/12/2026.</p></div>
-     <span class="badge b-warn">76% al día</span>
+     <div class="panel-actions"><span class="badge b-warn">76% al día</span><button class="quick-btn" type="button" data-maint-area="Climatización" data-maint-event="Mantenimiento preventivo">Registrar mantenimiento</button></div>
     </div>
     <div class="table-wrap">
      <table id="climatizacionTable">
@@ -727,7 +748,7 @@
    <div class="card panel">
     <div class="panel-header">
      <div><h3>Sistema de extinción, detección y seguridad contra incendios</h3><p>19 unidades activas · 13 PQS y 6 CO₂ · Actualizado al 16/12/2026.</p></div>
-     <span class="badge b-ok">100% operativo</span>
+     <div class="panel-actions"><span class="badge b-ok">100% operativo</span><button class="quick-btn" type="button" data-maint-area="Sistema de Seguridad Industrial" data-maint-event="Recarga / inspección" data-maint-asset="Extintor PQS / CO₂">Registrar recarga o mantenimiento</button></div>
     </div>
     <div class="table-wrap">
      <table id="extintoresTable">
@@ -756,19 +777,19 @@
      <div class="note"><strong>Alcance:</strong> sustitución de los paneles LED de ATC por luminarias de 36W–48W, 4000K y UGR &lt; 19, para eliminar el exceso lumínico y el reflejo sobre pantallas.</div>
     </div>
     <div class="card panel" data-sede="Torre América — Oficinas Corporativas" data-area="Iluminación">
-     <div class="panel-header"><div><h3>Capacidad instalada y evidencia</h3><p>Según ILUMINACION TORRE.xlsx · Hoja1.</p></div></div>
+     <div class="panel-header"><div><h3>Capacidad instalada y evidencia</h3><p>Según ILUMINACION TORRE.xlsx · Hoja1.</p></div><div class="panel-actions"><button class="quick-btn" type="button" data-maint-sede="Torre América — Oficinas Corporativas" data-maint-area="Iluminación" data-maint-event="Falla / lámpara quemada">Registrar lámpara quemada / reemplazo</button></div></div>
      <div class="table-wrap">
-      <table>
-       <thead><tr><th>Luminaria</th><th>Capacidad instalada</th><th>Inventario actual</th></tr></thead>
+      <table id="luminariasTable">
+       <thead><tr><th>Luminaria</th><th>Capacidad instalada</th><th>Inventario actual</th><th>Novedades / último registro</th></tr></thead>
        <tbody>
-        <tr><td>3102L-3K · Panel 3W 3000K redondo</td><td>27</td><td>16</td></tr>
-        <tr><td>3102L-6.5K · Panel 3W 6500K redondo</td><td>48</td><td>12</td></tr>
-        <tr><td>406CL-6.5K · Panel 6W 6500K redondo</td><td>16</td><td>0</td></tr>
-        <tr><td>509CCL-6.5K · Panel 9W 6500K cuadrado</td><td>13</td><td>0</td></tr>
-        <tr><td>822CHL-4K · Panel 22W 4000K cuadrado</td><td>12</td><td>2</td></tr>
-        <tr><td>L120x60-6.5K · Big Panel 80W</td><td>28</td><td>0</td></tr>
-        <tr><td>L60x60-6.5K · Big Panel 48W</td><td>13</td><td>0</td></tr>
-        <tr><td>307C-3K · Spot 7W cuadrado</td><td>118</td><td>0</td></tr>
+        <tr><td>3102L-3K · Panel 3W 3000K redondo</td><td>27</td><td>16</td><td class="lum-status" data-lum="3102L-3K">—</td></tr>
+        <tr><td>3102L-6.5K · Panel 3W 6500K redondo</td><td>48</td><td>12</td><td class="lum-status" data-lum="3102L-6.5K">—</td></tr>
+        <tr><td>406CL-6.5K · Panel 6W 6500K redondo</td><td>16</td><td>0</td><td class="lum-status" data-lum="406CL-6.5K">—</td></tr>
+        <tr><td>509CCL-6.5K · Panel 9W 6500K cuadrado</td><td>13</td><td>0</td><td class="lum-status" data-lum="509CCL-6.5K">—</td></tr>
+        <tr><td>822CHL-4K · Panel 22W 4000K cuadrado</td><td>12</td><td>2</td><td class="lum-status" data-lum="822CHL-4K">—</td></tr>
+        <tr><td>L120x60-6.5K · Big Panel 80W</td><td>28</td><td>0</td><td class="lum-status" data-lum="L120x60-6.5K">—</td></tr>
+        <tr><td>L60x60-6.5K · Big Panel 48W</td><td>13</td><td>0</td><td class="lum-status" data-lum="L60x60-6.5K">—</td></tr>
+        <tr><td>307C-3K · Spot 7W cuadrado</td><td>118</td><td>0</td><td class="lum-status" data-lum="307C-3K">—</td></tr>
        </tbody>
       </table>
      </div>
@@ -779,7 +800,7 @@
    <div class="card panel" style="margin-top:16px" data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Iluminación">
     <div class="panel-header">
      <div><h3>Iluminación — Tienda Los Chaguaramos</h3><p>Estado operativo por punto de iluminación · Revisión por observación directa.</p></div>
-     <span class="badge b-ok">100% operativo</span>
+     <div class="panel-actions"><span class="badge b-ok">100% operativo</span><button class="quick-btn" type="button" data-maint-sede="Los Chaguaramos — Tienda y Almacenes" data-maint-area="Iluminación" data-maint-event="Levantamiento de inventario">Registrar inventario / novedad</button></div>
     </div>
     <div class="metric-row" style="grid-template-columns:repeat(3,minmax(0,1fr));height:auto;margin-bottom:16px">
      <div class="mini"><div class="n">3</div><div class="l">Reflectores externos</div></div>
@@ -799,6 +820,8 @@
      <li><div class="li-title">Luz interna del área de caja</div><span class="muted">100% operativa.</span></li>
      <li><div class="li-title">Sistema de iluminación tipo spot empotradas en techo interno de la tienda</div><span class="muted">100% operativas.</span></li>
     </ul>
+    <div id="tiendaInventarioBox" class="note" style="margin-top:14px" hidden><strong>Inventario registrado (levantamiento):</strong><ul id="tiendaInventarioList" class="list" style="margin-top:8px"></ul></div>
+    <div class="note" style="margin-top:14px"><strong>Levantamiento de inventario:</strong> los datos actuales son genéricos. Use <em>Registrar inventario / novedad</em> para asentar tipo de luminaria, potencia, cantidad y estado por punto; el detalle quedará disponible en el historial.</div>
     <div class="note" style="margin-top:14px"><strong>Frecuencia de revisión:</strong> observación directa diaria del sistema de iluminación.</div>
    </div>
 
@@ -830,6 +853,89 @@
      <table id="projectsTable">
       <thead><tr><th>ID</th><th>Sede</th><th>Sistema / área</th><th>Actividad / proyecto</th><th>Estado</th><th>Seguimiento / observación</th></tr></thead>
       <tbody></tbody>
+     </table>
+    </div>
+   </div>
+  </section>
+
+  <section id="historial" class="section">
+   <div class="card panel" style="margin-bottom:18px">
+    <div class="panel-header">
+     <div><h3>Registro de mantenimiento e historial</h3><p>Asiente aquí cada revisión, reparación, reemplazo, lámpara quemada o cambio de filtro. Los registros se guardan en este navegador; use <em>Exportar</em> / <em>Importar</em> para respaldarlos o trasladarlos al tablero publicado.</p></div>
+     <span class="badge b-brand">Historial vivo</span>
+    </div>
+    <form id="maintForm" class="maint-form" autocomplete="off">
+     <div class="maint-field"><label for="mDate">Fecha del evento</label><input id="mDate" type="date" required></div>
+     <div class="maint-field"><label for="mSede">Sede</label><select id="mSede" required>
+      <option value="">Seleccione sede</option>
+      <option>Torre América — Oficinas Corporativas</option>
+      <option>Torre América — Sala de Capacitación</option>
+      <option>Los Chaguaramos — Tienda y Almacenes</option>
+     </select></div>
+     <div class="maint-field"><label for="mSistema">Sistema</label><select id="mSistema" required>
+      <option value="">Seleccione sistema</option>
+      <option>Iluminación</option>
+      <option>Climatización</option>
+      <option>Sistema de Seguridad Industrial</option>
+      <option>Filtros de agua</option>
+     </select></div>
+     <div class="maint-field"><label for="mAsset">Equipo / activo específico</label><input id="mAsset" list="mAssetList" required placeholder="Ej. 3102L-3K · Panel 3W" /><datalist id="mAssetList"></datalist></div>
+     <div class="maint-field"><label for="mEvent">Tipo de evento</label><select id="mEvent" required>
+      <option value="">Seleccione evento</option>
+      <option>Revisión / verificación</option>
+      <option>Mantenimiento preventivo</option>
+      <option>Reparación</option>
+      <option>Reemplazo</option>
+      <option>Falla / lámpara quemada</option>
+      <option>Cambio de filtro</option>
+      <option>Recarga / inspección</option>
+      <option>Levantamiento de inventario</option>
+     </select></div>
+     <div class="maint-field"><label for="mQty">Cantidad (opcional)</label><input id="mQty" type="number" min="1" placeholder="Ej. 2" /></div>
+     <div class="maint-field"><label for="mOwner">Responsable (opcional)</label><input id="mOwner" type="text" placeholder="Ej. Operaciones / contratista" /></div>
+     <div class="maint-field span-2"><label for="mNote">Descripción / observaciones</label><input id="mNote" type="text" placeholder="Qué se hizo, falla detectada, repuesto utilizado..." /></div>
+     <div class="maint-actions">
+      <button class="btn" type="submit">Guardar registro</button>
+      <button class="btn secondary" type="button" id="mClear">Limpiar</button>
+      <button class="btn secondary" type="button" id="mExport">Exportar JSON</button>
+      <label class="btn secondary file-btn">Importar JSON<input id="mImport" type="file" accept="application/json,.json" hidden></label>
+     </div>
+    </form>
+    <div id="maintFormMsg" class="due-alert amber hidden" role="status" aria-live="polite"></div>
+   </div>
+
+   <div class="grid-2">
+    <div class="card panel">
+     <div class="panel-header">
+      <div><h3>Control de filtros de agua — Zowa Osmosis Inversa</h3><p>Fregaderos de cocina de Oficinas Corporativas y Tienda. Frecuencia: 6 meses.</p></div>
+      <button class="quick-btn" type="button" data-maint-area="Filtros de agua" data-maint-event="Revisión / verificación" data-maint-asset="Filtro Zowa · Osmosis Inversa — fregadero de cocina">Registrar revisión o falla</button>
+     </div>
+     <div class="table-wrap">
+      <table id="filtrosTable">
+       <thead><tr><th>Sede / cocina</th><th>Equipo</th><th>Último cambio</th><th>Próximo cambio</th><th>Estado</th></tr></thead>
+       <tbody>
+        <tr data-sede="Torre América — Oficinas Corporativas" data-area="Filtros de agua" data-status="Operativo" data-due="2027-03-15" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas · Cocina</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Filtro Zowa · Osmosis Inversa</div></td><td><span class="muted">15 de septiembre de 2026</span></td><td><span class="next-maint">15 de marzo de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
+        <tr data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Filtros de agua" data-status="Operativo" data-due="2027-03-15" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Los Chaguaramos</span><span class="site-type">Tienda y Almacenes · Cocina</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Filtro Zowa · Osmosis Inversa</div></td><td><span class="muted">15 de septiembre de 2026</span></td><td><span class="next-maint">15 de marzo de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
+       </tbody>
+      </table>
+      <div id="filtrosAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
+     </div>
+    </div>
+    <div class="card panel">
+     <div class="panel-header"><div><h3>Último registro por activo</h3><p>Resumen automático con la fecha más reciente asentada en el historial.</p></div></div>
+     <ul id="assetSummaryBody" class="list"><li><span class="muted">Sin registros todavía.</span></li></ul>
+    </div>
+   </div>
+
+   <div class="card panel" style="margin-top:18px">
+    <div class="panel-header">
+     <div><h3>Historial de eventos</h3><p>Ordenado por fecha descendente. Los filtros del encabezado también se aplican a este listado.</p></div>
+     <span id="maintCount" class="badge b-neutral">0 registros</span>
+    </div>
+    <div class="table-wrap">
+     <table id="maintTable">
+      <thead><tr><th>Fecha</th><th>Sede</th><th>Sistema</th><th>Equipo / activo</th><th>Evento</th><th>Detalle y responsable</th><th></th></tr></thead>
+      <tbody><tr class="filter-empty"><td colspan="7">Aún no hay registros. Asiente el primero con el formulario superior.</td></tr></tbody>
      </table>
     </div>
    </div>
@@ -987,11 +1093,118 @@
    document.getElementById('countRows').textContent = rows.length + (rows.length=== 1 ? ' registro' : ' registros');
   }
 
+
+   const MAINT_KEY = 'onprotec_mantenimiento_v1';
+   const seedMaint = [
+    {date:'2026-09-15',sede:'Torre América — Oficinas Corporativas',area:'Filtros de agua',asset:'Filtro Zowa · Osmosis Inversa — fregadero de cocina',event:'Cambio de filtro',qty:'',note:'Cambio de filtros en cocina de oficinas. Próximo: 15 de marzo de 2027 (frecuencia 6 meses).',owner:'Operaciones'},
+    {date:'2026-09-15',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Filtros de agua',asset:'Filtro Zowa · Osmosis Inversa — fregadero de cocina',event:'Cambio de filtro',qty:'',note:'Cambio de filtros en cocina de tienda. Próximo: 15 de marzo de 2027 (frecuencia 6 meses).',owner:'Operaciones'},
+    {date:'2026-11-15',sede:'Torre América — Oficinas Corporativas',area:'Climatización',asset:'HUMA · agua helada (lote ejecutado)',event:'Mantenimiento preventivo',qty:'3',note:'Mantenimiento de noviembre 2026; próximo en mayo 2027.',owner:'Administración de Torre'},
+    {date:'2026-10-15',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Climatización',asset:'Aires acondicionados Split (15 unidades)',event:'Reparación',qty:'1',note:'Tarjeta lógica reparada en octubre 2026.',owner:'Operaciones'},
+    {date:'2026-08-20',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Climatización',asset:'Aires acondicionados Split (15 unidades)',event:'Mantenimiento preventivo',qty:'15',note:'Corte preventivo de agosto 2026 (fecha aproximada).',owner:'Contratista'},
+    {date:'2026-02-20',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Climatización',asset:'Aires acondicionados Split (15 unidades)',event:'Mantenimiento preventivo',qty:'15',note:'Corte preventivo de febrero 2026 (fecha aproximada).',owner:'Contratista'},
+    {date:'2026-01-15',sede:'Torre América — Sala de Capacitación',area:'Climatización',asset:'HUMA centralizada',event:'Mantenimiento preventivo',qty:'1',note:'Último mantenimiento: principios de 2026. Reprogramado a enero 2027, después de la 2da quincena.',owner:'Administración de Torre'},
+    {date:'2026-02-01',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Sistema de Seguridad Industrial',asset:'CO₂ · Dióxido de Carbono',event:'Recarga / inspección',qty:'2',note:'Última recarga: febrero 2026 (fecha aproximada). Próxima: febrero 2031.',owner:'Contratista'},
+    {date:'2022-01-01',sede:'Torre América — Oficinas Corporativas',area:'Sistema de Seguridad Industrial',asset:'CO₂ · Dióxido de Carbono',event:'Recarga / inspección',qty:'2',note:'Última recarga: año 2022 (fecha aproximada). Próxima: enero 2027.',owner:'Contratista'}
+   ];
+   const ASSET_CATALOG = {
+    'Torre América — Oficinas Corporativas|Climatización':['HUMA · agua helada (3 ejecutadas)','HUMA · agua helada (5 pendientes)','Aire acondicionado · oficinas'],
+    'Torre América — Sala de Capacitación|Climatización':['HUMA centralizada','Split auxiliar de respaldo'],
+    'Los Chaguaramos — Tienda y Almacenes|Climatización':['Aires acondicionados Split (15 unidades)'],
+    'Torre América — Oficinas Corporativas|Iluminación':['3102L-3K · Panel 3W 3000K redondo','3102L-6.5K · Panel 3W 6500K redondo','406CL-6.5K · Panel 6W 6500K redondo','509CCL-6.5K · Panel 9W 6500K cuadrado','822CHL-4K · Panel 22W 4000K cuadrado','L120x60-6.5K · Big Panel 80W','L60x60-6.5K · Big Panel 48W','307C-3K · Spot 7W cuadrado','ATC · paneles LED de 96W'],
+    'Los Chaguaramos — Tienda y Almacenes|Iluminación':['Reflectores externos (techo de tienda)','Luces LED','Luces internas en vitrinas','Luces de proyección en techo interno','Luces internas de módulos de ventas','Luz del área de despacho','Luz superior techo de almacenes','Luz de oficina de gerencia','Luz interna del área de caja','Spots empotrados en techo interno'],
+    'Torre América — Oficinas Corporativas|Sistema de Seguridad Industrial':['PQS · Polvo Químico Seco','CO₂ · Dióxido de Carbono','Luces de emergencia','Central de detección'],
+    'Torre América — Sala de Capacitación|Sistema de Seguridad Industrial':['PQS nuevo','CO₂ nuevos'],
+    'Los Chaguaramos — Tienda y Almacenes|Sistema de Seguridad Industrial':['PQS · Polvo Químico Seco','CO₂ · Dióxido de Carbono'],
+    '*|Filtros de agua':['Filtro Zowa · Osmosis Inversa — fregadero de cocina']
+   };
+   let maintLog = (() => {
+    try { const raw = localStorage.getItem(MAINT_KEY); if (raw) { const data = JSON.parse(raw); if (Array.isArray(data)) return data; } } catch(e){}
+    return seedMaint.map(r => ({...r}));
+   })();
+   function saveMaint(){ try { localStorage.setItem(MAINT_KEY, JSON.stringify(maintLog)); } catch(e){} }
+   function showMaintMsg(text, warn){
+    const el = document.getElementById('maintFormMsg');
+    el.className = 'due-alert' + (warn ? ' amber' : '');
+    el.textContent = text;
+   }
+   function updateAssetOptions(){
+    const sede = document.getElementById('mSede').value;
+    const area = document.getElementById('mSistema').value;
+    const items = ASSET_CATALOG[sede + '|' + area] || ASSET_CATALOG['*|' + area] || [];
+    document.getElementById('mAssetList').innerHTML = items.map(a => `<option value="${escapeHtml(a)}"></option>`).join('');
+   }
+   function updateAssetSummary(){
+    const latest = new Map();
+    maintLog.forEach(r => {
+     const key = [r.sede, r.area, r.asset].join('|');
+     const cur = latest.get(key);
+     if (!cur || String(r.date || '') > String(cur.date || '')) latest.set(key, r);
+    });
+    const rows = Array.from(latest.values()).sort((a,b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0,9);
+    const box = document.getElementById('assetSummaryBody');
+    if (!box) return;
+    box.innerHTML = rows.length ? rows.map(r => `<li><div class="li-title">${escapeHtml(r.asset)}</div><span class="muted">${escapeHtml(r.date)} · ${escapeHtml(r.event)}${r.note ? ' · ' + escapeHtml(r.note) : ''}</span></li>`).join('') : '<li><span class="muted">Sin registros todavía.</span></li>';
+   }
+   function updateLuminariaStatus(){
+    document.querySelectorAll('#luminariasTable .lum-status').forEach(cell => {
+     const key = cell.dataset.lum || '';
+     const rows = maintLog.filter(r => r.area === 'Iluminación' && String(r.sede).indexOf('Torre América — Oficinas') === 0 && String(r.asset).indexOf(key) !== -1);
+     const burned = rows.filter(r => r.event === 'Falla / lámpara quemada').reduce((n,r) => n + (Number(r.qty) || 1), 0);
+     const repl = rows.filter(r => r.event === 'Reemplazo').sort((a,b) => String(b.date || '').localeCompare(String(a.date || '')))[0];
+     let html = '<span class="muted">Sin novedades</span>';
+     if (burned) html = `<span class="badge b-bad">${burned} quemada(s)</span>` + (repl ? `<span class="muted">Último reemplazo: ${escapeHtml(repl.date)}</span>` : '<span class="muted">Pendiente de reemplazo</span>');
+     else if (repl) html = `<span class="badge b-ok">Reemplazada</span><span class="muted">${escapeHtml(repl.date)}</span>`;
+     cell.innerHTML = html;
+    });
+   }
+   function updateTiendaInventory(){
+    const box = document.getElementById('tiendaInventarioBox');
+    const list = document.getElementById('tiendaInventarioList');
+    if (!box || !list) return;
+    const items = maintLog.filter(r => r.area === 'Iluminación' && r.sede === 'Los Chaguaramos — Tienda y Almacenes' && /inventario/i.test(r.event));
+    box.hidden = items.length === 0;
+    list.innerHTML = items.slice().sort((a,b) => String(b.date || '').localeCompare(String(a.date || ''))).map(r => `<li><div class="li-title">${escapeHtml(r.asset)}${r.qty ? ' · ' + escapeHtml(r.qty) + ' und.' : ''}</div><span class="muted">${escapeHtml(r.date)}${r.note ? ' · ' + escapeHtml(r.note) : ''}</span></li>`).join('');
+   }
+   function renderMaint(){
+    const tbody = document.querySelector('#maintTable tbody');
+    const sorted = maintLog.map((r,i) => ({r,i})).sort((a,b) => String(b.r.date || '').localeCompare(String(a.r.date || '')) || b.i - a.i);
+    tbody.innerHTML = sorted.map(({r,i}) => {
+     const meta = areaMeta(r.area);
+     const evtTone = /quemada|Falla|Reparaci/u.test(r.event) ? 'critical' : (/Reemplazo|Cambio de filtro|Recarga/u.test(r.event) ? 'done' : 'info');
+     const evtBadge = {critical:'b-bad',done:'b-ok',info:'b-info'}[evtTone];
+     const sede = splitSede(r.sede);
+     return `<tr data-sede="${escapeHtml(r.sede)}" data-area="${escapeHtml(r.area)}" data-status="Operativo">
+      <td><span class="maint-date">${escapeHtml(r.date)}</span></td>
+      <td><div class="site-cell"><span class="site-name">${escapeHtml(sede.name)}</span><span class="site-type">${escapeHtml(sede.type)}</span></div></td>
+      <td><span class="project-area area-${meta.tone}"><span class="a-icon">${meta.icon}</span>${escapeHtml(r.area)}</span></td>
+      <td><strong>${escapeHtml(r.asset)}</strong>${r.qty ? ' <span class="qty-pill">' + escapeHtml(r.qty) + '</span>' : ''}</td>
+      <td><span class="badge ${evtBadge}">${escapeHtml(r.event)}</span></td>
+      <td class="follow-cell">${escapeHtml(r.note)}${r.owner ? ' <span class="muted">· ' + escapeHtml(r.owner) + '</span>' : ''}</td>
+      <td><button class="row-del" type="button" data-del="${i}" title="Eliminar registro" aria-label="Eliminar registro">×</button></td>
+     </tr>`;
+    }).join('') || '<tr class="filter-empty"><td colspan="7">Aún no hay registros. Asiente el primero con el formulario superior.</td></tr>';
+    document.getElementById('maintCount').textContent = maintLog.length + (maintLog.length === 1 ? ' registro' : ' registros');
+    updateAssetSummary();
+    updateLuminariaStatus();
+    updateTiendaInventory();
+    applyFilters();
+   }
+   function openMaintPrefill(btn){
+    document.getElementById('mSede').value = btn.dataset.maintSede || '';
+    document.getElementById('mSistema').value = btn.dataset.maintArea || '';
+    updateAssetOptions();
+    document.getElementById('mEvent').value = btn.dataset.maintEvent || '';
+    document.getElementById('mAsset').value = btn.dataset.maintAsset || '';
+    document.getElementById('mDate').value = new Date().toISOString().slice(0,10);
+    activateSection('historial');
+    document.getElementById('maintForm').scrollIntoView({behavior:'smooth', block:'center'});
+   }
+
   function updateMaintenanceAlerts(){
    const today = new Date();
    today.setHours(0, 0, 0, 0);
    const alerts = [];
-   document.querySelectorAll('#climatizacionTable tbody tr[data-sede], #extintoresTable tbody tr[data-sede]').forEach(row => {
+   document.querySelectorAll('#climatizacionTable tbody tr[data-sede], #extintoresTable tbody tr[data-sede], #filtrosTable tbody tr[data-sede]').forEach(row => {
     if (!matchesFilters(row)) return;
     const pill = row.querySelector('.next-maint');
     if (!pill || !row.dataset.due) return;
@@ -1024,7 +1237,8 @@
     if (cls === 'due-critical' || cls === 'due-soon') {
      const sedeLabel = row.dataset.sede || row.querySelector('.site-name').textContent.trim() || row.cells[0].textContent.trim();
      const equipoLabel = row.querySelector('.system-cell').textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '') || row.cells[1].textContent.trim();
-     const source = row.closest('table')?.id === 'extintoresTable' ? 'ext' : 'cli';
+     const tableId = row.closest('table')?.id;
+     const source = tableId === 'extintoresTable' ? 'ext' : (tableId === 'filtrosTable' ? 'fil' : 'cli');
      alerts.push({ level: cls, source, text: `${sedeLabel} · ${equipoLabel}: ${status}.` });
     }
    });
@@ -1048,6 +1262,7 @@
    };
    renderAlerts('climatizacionAlert', 'cli');
    renderAlerts('extintoresAlert', 'ext');
+   renderAlerts('filtrosAlert', 'fil');
   }
 
   function updateDueDates(){
@@ -1149,6 +1364,7 @@
 
   function sectionForArea(area){
    const byArea = {'Climatización':'climatizacion','Sistema de Seguridad Industrial':'extincion','Iluminación':'iluminacion'};
+   byArea['Filtros de agua'] = 'historial';
    return byArea[area] || (area ? 'proyectos' : null);
   }
 
@@ -1167,6 +1383,7 @@
     climatizacion: countRows('#climatizacionTable tbody tr'),
     extincion: countRows('#extintoresTable tbody tr'),
     iluminacion: obras ? Array.from(obras.querySelectorAll('li[data-sede]')).filter(i => i.style.display !== 'none').length : 0,
+    historial: countRows('#maintTable tbody tr'),
     proyectos: projectRows.length
    };
   }
@@ -1212,7 +1429,7 @@
     el.style.display = (okSede && okArea) ? '' : 'none';
    });
 
-   ['climatizacionTable','extintoresTable','sedesTable'].forEach(tableId => {
+   ['climatizacionTable','extintoresTable','sedesTable','filtrosTable','maintTable'].forEach(tableId => {
     const table = document.getElementById(tableId);
     if (!table) return;
     const tbody = table.querySelector('tbody');
@@ -1244,7 +1461,7 @@
   function showSection(id){
    document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id===id));
    document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.target===id));
-   if(id==='proyectos') applyFilters();
+   if(id==='proyectos'||id==='historial') applyFilters();
    window.scrollTo({top:0, behavior:'smooth'});
   }
 
@@ -1262,7 +1479,78 @@
   document.getElementById('filterArea').addEventListener('change', () => applyFilters(true));
   document.getElementById('filterText').addEventListener('input', () => applyFilters(false));
   document.getElementById('filterText').addEventListener('keydown', e => { if(e.key==='Enter') applyFilters(true); });
+  
+  document.querySelectorAll('.quick-btn').forEach(b => b.addEventListener('click', () => openMaintPrefill(b)));
+  document.getElementById('mSede').addEventListener('change', updateAssetOptions);
+  document.getElementById('mSistema').addEventListener('change', updateAssetOptions);
+  document.getElementById('mClear').addEventListener('click', () => {
+  document.getElementById('maintForm').reset();
+  document.getElementById('mDate').value = new Date().toISOString().slice(0,10);
+  updateAssetOptions();
+  showMaintMsg('Formulario limpio.', false);
+  });
+  document.getElementById('maintForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const rec = {
+  date: document.getElementById('mDate').value,
+  sede: document.getElementById('mSede').value,
+  area: document.getElementById('mSistema').value,
+  asset: document.getElementById('mAsset').value.trim(),
+  event: document.getElementById('mEvent').value,
+  qty: document.getElementById('mQty').value.trim(),
+  note: document.getElementById('mNote').value.trim(),
+  owner: document.getElementById('mOwner').value.trim()
+  };
+  if (!rec.date || !rec.sede || !rec.area || !rec.asset || !rec.event) {
+  showMaintMsg('Complete fecha, sede, sistema, equipo y tipo de evento.', true);
+  return;
+  }
+  maintLog.push(rec);
+  saveMaint();
+  ['mNote','mQty','mOwner'].forEach(id => document.getElementById(id).value = '');
+  renderMaint();
+  showMaintMsg('Registro guardado: ' + rec.date + ' · ' + rec.asset + '.', false);
+  });
+  document.querySelector('#maintTable tbody').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-del]');
+  if (!btn) return;
+  if (!window.confirm('¿Eliminar este registro del historial?')) return;
+  maintLog.splice(Number(btn.dataset.del), 1);
+  saveMaint();
+  renderMaint();
+  showMaintMsg('Registro eliminado.', false);
+  });
+  document.getElementById('mExport').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(maintLog, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'onprotec_historial_mantenimiento.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('mImport').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+  try {
+  const data = JSON.parse(reader.result);
+  if (!Array.isArray(data)) throw new Error('formato');
+  maintLog = data.filter(r => r && r.date && r.sede && r.area && r.asset && r.event);
+  saveMaint();
+  renderMaint();
+  showMaintMsg('Historial importado: ' + maintLog.length + ' registros.', false);
+  } catch(err) {
+  showMaintMsg('No se pudo importar. Debe ser un JSON exportado desde este tablero.', true);
+  }
+  e.target.value = '';
+  };
+  reader.readAsText(file);
+  });
+  
 
+  updateAssetOptions();
+  renderMaint();
   updateMaintenanceAlerts();
   updateDueDates();
   updateKpis();
