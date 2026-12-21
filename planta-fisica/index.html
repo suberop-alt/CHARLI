@@ -526,7 +526,7 @@
      <optgroup label="Sistemas técnicos">
       <option>Climatización</option>
       <option>Iluminación</option>
-     <option>Filtros de agua</option>
+     <option>Filtros de Agua</option>
      </optgroup>
      <optgroup label="Seguridad Industrial">
       <option>Sistema de Seguridad Industrial</option>
@@ -877,7 +877,7 @@
       <option>Iluminación</option>
       <option>Climatización</option>
       <option>Sistema de Seguridad Industrial</option>
-      <option>Filtros de agua</option>
+      <option>Filtros de Agua</option>
      </select></div>
      <div class="maint-field"><label for="mAsset">Equipo / activo específico</label><input id="mAsset" list="mAssetList" required placeholder="Ej. 3102L-3K · Panel 3W" /><datalist id="mAssetList"></datalist></div>
      <div class="maint-field"><label for="mEvent">Tipo de evento</label><select id="mEvent" required>
@@ -907,15 +907,15 @@
    <div class="grid-2">
     <div class="card panel">
      <div class="panel-header">
-      <div><h3>Control de filtros de agua — Zowa Osmosis Inversa</h3><p>Fregaderos de cocina de Oficinas Corporativas y Tienda. Frecuencia: 6 meses.</p></div>
-      <button class="quick-btn" type="button" data-maint-area="Filtros de agua" data-maint-event="Revisión / verificación" data-maint-asset="Filtro Zowa · Osmosis Inversa — fregadero de cocina">Registrar revisión o falla</button>
+      <div><h3>Control de Filtros de Agua — Zowa Osmosis Inversa</h3><p>Fregaderos de cocina de Oficinas Corporativas y Tienda. Frecuencia: 6 meses.</p></div>
+      <button class="quick-btn" type="button" data-maint-area="Filtros de Agua" data-maint-event="Revisión / verificación" data-maint-asset="Filtro de Agua Zowa · Osmosis Inversa — fregadero de cocina">Registrar revisión o falla</button>
      </div>
      <div class="table-wrap">
       <table id="filtrosTable">
        <thead><tr><th>Sede / cocina</th><th>Equipo</th><th>Último cambio</th><th>Próximo cambio</th><th>Estado</th></tr></thead>
        <tbody>
-        <tr data-sede="Torre América — Oficinas Corporativas" data-area="Filtros de agua" data-status="Operativo" data-due="2027-03-15" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas · Cocina</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Filtro Zowa · Osmosis Inversa</div></td><td><span class="muted">15 de septiembre de 2026</span></td><td><span class="next-maint">15 de marzo de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
-        <tr data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Filtros de agua" data-status="Operativo" data-due="2027-03-15" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Los Chaguaramos</span><span class="site-type">Tienda y Almacenes · Cocina</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Filtro Zowa · Osmosis Inversa</div></td><td><span class="muted">15 de septiembre de 2026</span></td><td><span class="next-maint">15 de marzo de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
+        <tr data-sede="Torre América — Oficinas Corporativas" data-area="Filtros de Agua" data-status="Operativo" data-due="2027-03-15" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas · Cocina</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Filtro de Agua Zowa · Osmosis Inversa</div></td><td><span class="muted">15 de septiembre de 2026</span></td><td><span class="next-maint">15 de marzo de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
+        <tr data-sede="Los Chaguaramos — Tienda y Almacenes" data-area="Filtros de Agua" data-status="Operativo" data-due="2027-03-15" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Los Chaguaramos</span><span class="site-type">Tienda y Almacenes · Cocina</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Filtro de Agua Zowa · Osmosis Inversa</div></td><td><span class="muted">15 de septiembre de 2026</span></td><td><span class="next-maint">15 de marzo de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
        </tbody>
       </table>
       <div id="filtrosAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
@@ -1096,8 +1096,8 @@
 
    const MAINT_KEY = 'onprotec_mantenimiento_v1';
    const seedMaint = [
-    {date:'2026-09-15',sede:'Torre América — Oficinas Corporativas',area:'Filtros de agua',asset:'Filtro Zowa · Osmosis Inversa — fregadero de cocina',event:'Cambio de filtro',qty:'',note:'Cambio de filtros en cocina de oficinas. Próximo: 15 de marzo de 2027 (frecuencia 6 meses).',owner:'Operaciones'},
-    {date:'2026-09-15',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Filtros de agua',asset:'Filtro Zowa · Osmosis Inversa — fregadero de cocina',event:'Cambio de filtro',qty:'',note:'Cambio de filtros en cocina de tienda. Próximo: 15 de marzo de 2027 (frecuencia 6 meses).',owner:'Operaciones'},
+    {date:'2026-09-15',sede:'Torre América — Oficinas Corporativas',area:'Filtros de Agua',asset:'Filtro de Agua Zowa · Osmosis Inversa — fregadero de cocina',event:'Cambio de filtro',qty:'',note:'Cambio de filtros de agua en cocina de oficinas. Próximo: 15 de marzo de 2027 (frecuencia 6 meses).',owner:'Operaciones'},
+    {date:'2026-09-15',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Filtros de Agua',asset:'Filtro de Agua Zowa · Osmosis Inversa — fregadero de cocina',event:'Cambio de filtro',qty:'',note:'Cambio de filtros de agua en cocina de tienda. Próximo: 15 de marzo de 2027 (frecuencia 6 meses).',owner:'Operaciones'},
     {date:'2026-11-15',sede:'Torre América — Oficinas Corporativas',area:'Climatización',asset:'HUMA · agua helada (lote ejecutado)',event:'Mantenimiento preventivo',qty:'3',note:'Mantenimiento de noviembre 2026; próximo en mayo 2027.',owner:'Administración de Torre'},
     {date:'2026-10-15',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Climatización',asset:'Aires acondicionados Split (15 unidades)',event:'Reparación',qty:'1',note:'Tarjeta lógica reparada en octubre 2026.',owner:'Operaciones'},
     {date:'2026-08-20',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Climatización',asset:'Aires acondicionados Split (15 unidades)',event:'Mantenimiento preventivo',qty:'15',note:'Corte preventivo de agosto 2026 (fecha aproximada).',owner:'Contratista'},
@@ -1115,7 +1115,7 @@
     'Torre América — Oficinas Corporativas|Sistema de Seguridad Industrial':['PQS · Polvo Químico Seco','CO₂ · Dióxido de Carbono','Luces de emergencia','Central de detección'],
     'Torre América — Sala de Capacitación|Sistema de Seguridad Industrial':['PQS nuevo','CO₂ nuevos'],
     'Los Chaguaramos — Tienda y Almacenes|Sistema de Seguridad Industrial':['PQS · Polvo Químico Seco','CO₂ · Dióxido de Carbono'],
-    '*|Filtros de agua':['Filtro Zowa · Osmosis Inversa — fregadero de cocina']
+    '*|Filtros de Agua':['Filtro de Agua Zowa · Osmosis Inversa — fregadero de cocina']
    };
    let maintLog = (() => {
     try { const raw = localStorage.getItem(MAINT_KEY); if (raw) { const data = JSON.parse(raw); if (Array.isArray(data)) return data; } } catch(e){}
@@ -1364,7 +1364,7 @@
 
   function sectionForArea(area){
    const byArea = {'Climatización':'climatizacion','Sistema de Seguridad Industrial':'extincion','Iluminación':'iluminacion'};
-   byArea['Filtros de agua'] = 'historial';
+   byArea['Filtros de Agua'] = 'historial';
    return byArea[area] || (area ? 'proyectos' : null);
   }
 
