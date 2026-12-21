@@ -432,6 +432,7 @@
    .maint-actions .btn{font-size:10px;padding:9px 14px}
    .file-btn{display:inline-flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
    .maint-date{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--night-900);white-space:nowrap}
+   .row-pending{box-shadow:inset 3px 0 var(--red)}
    .row-del{border:1px solid var(--line-light-strong);background:var(--white);color:var(--red);width:26px;height:26px;line-height:1;cursor:pointer;font-size:15px;font-weight:700}
    .row-del:hover{background:var(--red-soft);border-color:var(--red)}
    .lum-status{display:flex;flex-direction:column;gap:5px;min-width:155px}
@@ -904,6 +905,7 @@
      </div>
     </form>
     <div id="maintFormMsg" class="due-alert amber hidden" role="status" aria-live="polite"></div>
+    <div id="maintPendingAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
    </div>
 
    <div class="card panel">
@@ -937,6 +939,7 @@
      </tbody>
      </table>
      <div id="extractoresAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
+     <div id="extractoresPendingAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
      </div>
      </div>
    
@@ -1188,20 +1191,53 @@
     box.hidden = items.length === 0;
     list.innerHTML = items.slice().sort((a,b) => String(b.date || '').localeCompare(String(a.date || ''))).map(r => `<li><div class="li-title">${escapeHtml(r.asset)}${r.qty ? ' · ' + escapeHtml(r.qty) + ' und.' : ''}</div><span class="muted">${escapeHtml(r.date)}${r.note ? ' · ' + escapeHtml(r.note) : ''}</span></li>`).join('');
    }
+   const PENDING_RE = /quemad|falla|averiad|dañad|no funciona|reemplazar|pendiente de reemplazo/i;
+   const RESOLVED_RE = /reemplazad|sustituid|reemplazo efectuad|ya reemplaz/i;
+   function pendingReplacements(){
+   const groups = new Map();
+   maintLog.forEach((r,i) => {
+   const key = [r.sede,r.area,r.asset].join('|');
+   if (!groups.has(key)) groups.set(key, []);
+   groups.get(key).push({r,i});
+   });
+   const result = [];
+   groups.forEach(items => {
+   items.sort((a,b) => String(b.r.date||'').localeCompare(String(a.r.date||'')) || b.i-a.i);
+   const last = items[0];
+   if (!last) return;
+   const text = [last.r.event, last.r.note].filter(Boolean).join(' ');
+   if (last.r.event === 'Reemplazo' || RESOLVED_RE.test(text)) return;
+   if (PENDING_RE.test(text)) result.push({...last.r, _i:last.i});
+   });
+   return result;
+   }
+   function updatePendingAlerts(){
+   const items = pendingReplacements();
+   const show = (id, list) => {
+   const el = document.getElementById(id);
+   if (!el) return;
+   if (!list.length) { el.className='due-alert hidden'; el.textContent=''; return; }
+   el.className='due-alert';
+   el.textContent='PENDIENTE DE REEMPLAZO: ' + list.map(r => `${splitSede(r.sede).name} · ${r.asset}: ${r.note || r.event} (registrado el ${r.date}).`).join(' ');
+   };
+   show('maintPendingAlert', items);
+   show('extractoresPendingAlert', items.filter(r => r.area === 'Extractores y ventilación'));
+   }
    function renderMaint(){
     const tbody = document.querySelector('#maintTable tbody');
     const sorted = maintLog.map((r,i) => ({r,i})).sort((a,b) => String(b.r.date || '').localeCompare(String(a.r.date || '')) || b.i - a.i);
+    const pendingIdx = new Set(pendingReplacements().map(p => p._i));
     tbody.innerHTML = sorted.map(({r,i}) => {
      const meta = areaMeta(r.area);
      const evtTone = /quemada|Falla|Reparaci/u.test(r.event) ? 'critical' : (/Reemplazo|Cambio de filtro|Recarga/u.test(r.event) ? 'done' : 'info');
      const evtBadge = {critical:'b-bad',done:'b-ok',info:'b-info'}[evtTone];
      const sede = splitSede(r.sede);
-     return `<tr data-sede="${escapeHtml(r.sede)}" data-area="${escapeHtml(r.area)}" data-status="Operativo">
+     return `<tr class="${pendingIdx.has(i)?'row-pending':''}" data-sede="${escapeHtml(r.sede)}" data-area="${escapeHtml(r.area)}" data-status="Operativo">
       <td><span class="maint-date">${escapeHtml(r.date)}</span></td>
       <td><div class="site-cell"><span class="site-name">${escapeHtml(sede.name)}</span><span class="site-type">${escapeHtml(sede.type)}</span></div></td>
       <td><span class="project-area area-${meta.tone}"><span class="a-icon">${meta.icon}</span>${escapeHtml(r.area)}</span></td>
       <td><strong>${escapeHtml(r.asset)}</strong>${r.qty ? ' <span class="qty-pill">' + escapeHtml(r.qty) + '</span>' : ''}</td>
-      <td><span class="badge ${evtBadge}">${escapeHtml(r.event)}</span></td>
+      <td><span class="badge ${evtBadge}">${escapeHtml(r.event)}</span>${pendingIdx.has(i)?' <span class="badge b-bad">Pendiente</span>':''}</td>
       <td class="follow-cell">${escapeHtml(r.note)}${r.owner ? ' <span class="muted">· ' + escapeHtml(r.owner) + '</span>' : ''}</td>
       <td><button class="row-del" type="button" data-del="${i}" title="Eliminar registro" aria-label="Eliminar registro">×</button></td>
      </tr>`;
@@ -1210,6 +1246,7 @@
     updateAssetSummary();
     updateLuminariaStatus();
     updateTiendaInventory();
+    updatePendingAlerts();
     applyFilters();
    }
    function openMaintPrefill(btn){
