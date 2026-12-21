@@ -422,7 +422,6 @@
   }
 
    /* ===== Historial de mantenimiento ===== */
-   #historial .grid-2{align-items:start}
    .maint-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
    .maint-field{display:flex;flex-direction:column;gap:6px;min-width:0}
    .maint-field.span-2{grid-column:span 2}
@@ -907,9 +906,7 @@
     <div id="maintFormMsg" class="due-alert amber hidden" role="status" aria-live="polite"></div>
    </div>
 
-   <div class="grid-2">
-    <div>
-    <div class="card panel">
+   <div class="card panel">
      <div class="panel-header">
       <div><h3>Control de Filtros de Agua — Zowa Osmosis Inversa</h3><p>Fregaderos de cocina de Oficinas Corporativas y Tienda. Frecuencia: 6 meses.</p></div>
       <button class="quick-btn" type="button" data-maint-area="Filtros de Agua" data-maint-event="Revisión / verificación" data-maint-asset="Filtro de Agua Zowa · Osmosis Inversa — fregadero de cocina">Registrar revisión o falla</button>
@@ -943,12 +940,10 @@
      </div>
      </div>
    
-    </div>
-    <div class="card panel">
+    <div class="card panel" style="margin-top:18px">
      <div class="panel-header"><div><h3>Último registro por activo</h3><p>Resumen automático con la fecha más reciente asentada en el historial.</p></div></div>
      <ul id="assetSummaryBody" class="list"><li><span class="muted">Sin registros todavía.</span></li></ul>
     </div>
-   </div>
 
    <div class="card panel" style="margin-top:18px">
    <div class="panel-header">
