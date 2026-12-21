@@ -526,7 +526,8 @@
      <optgroup label="Sistemas técnicos">
       <option>Climatización</option>
       <option>Iluminación</option>
-     <option>Filtros de Agua</option>
+      <option>Filtros de Agua</option>
+      <option>Extractores y ventilación</option>
      </optgroup>
      <optgroup label="Seguridad Industrial">
       <option>Sistema de Seguridad Industrial</option>
@@ -878,6 +879,7 @@
       <option>Climatización</option>
       <option>Sistema de Seguridad Industrial</option>
       <option>Filtros de Agua</option>
+      <option>Extractores y ventilación</option>
      </select></div>
      <div class="maint-field"><label for="mAsset">Equipo / activo específico</label><input id="mAsset" list="mAssetList" required placeholder="Ej. 3102L-3K · Panel 3W" /><datalist id="mAssetList"></datalist></div>
      <div class="maint-field"><label for="mEvent">Tipo de evento</label><select id="mEvent" required>
@@ -929,7 +931,25 @@
 
    <div class="card panel" style="margin-top:18px">
     <div class="panel-header">
-     <div><h3>Historial de eventos</h3><p>Ordenado por fecha descendente. Los filtros del encabezado también se aplican a este listado.</p></div>
+     <div><h3>Extractores de baños — ventilación</h3><p>Oficinas Corporativas (Caballeros y Damas) y Sala de Capacitación (unisex). Limpieza y mantenimiento cada 6 meses; último servicio: diciembre de 2026.</p></div>
+   <button class="quick-btn" type="button" data-maint-area="Extractores y ventilación" data-maint-event="Mantenimiento preventivo">Registrar limpieza, falla o reemplazo</button>
+   </div>
+   <div class="table-wrap">
+   <table id="extractoresTable">
+   <thead><tr><th>Sede / baño</th><th>Equipo</th><th>Cant.</th><th>Último mantenimiento</th><th>Próximo mantenimiento</th><th>Estado</th></tr></thead>
+   <tbody>
+   <tr data-sede="Torre América — Oficinas Corporativas" data-area="Extractores y ventilación" data-status="Operativo" data-due="2027-06-30" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas · Baño Caballeros</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Extractores · Baño Caballeros (WC + lavamanos)</div></td><td><span class="qty-pill">3</span></td><td><span class="muted">Diciembre de 2026</span></td><td><span class="next-maint">Junio de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
+   <tr data-sede="Torre América — Oficinas Corporativas" data-area="Extractores y ventilación" data-status="Operativo" data-due="2027-06-30" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Oficinas Corporativas · Baño Damas</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Extractores · Baño Damas (WC + lavamanos)</div></td><td><span class="qty-pill">3</span></td><td><span class="muted">Diciembre de 2026</span></td><td><span class="next-maint">Junio de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
+   <tr data-sede="Torre América — Sala de Capacitación" data-area="Extractores y ventilación" data-status="Operativo" data-due="2027-06-30" data-cycle="semestral"><td><div class="site-cell"><span class="site-name">Torre América</span><span class="site-type">Sala de Capacitación · Baño unisex</span></div></td><td><div class="system-cell"><span class="system-icon">◈</span>Extractor · Baño unisex (WC)</div></td><td><span class="qty-pill">1</span></td><td><span class="muted">Diciembre de 2026</span></td><td><span class="next-maint">Junio de 2027 · cada 6 meses</span></td><td class="due-cell"><span class="due-status"></span></td></tr>
+   </tbody>
+   </table>
+   <div id="extractoresAlert" class="due-alert hidden" role="status" aria-live="polite"></div>
+   </div>
+   </div>
+   
+   <div class="card panel" style="margin-top:18px">
+   <div class="panel-header">
+   <div><h3>Historial de eventos</h3><p>Ordenado por fecha descendente. Los filtros del encabezado también se aplican a este listado.</p></div>
      <span id="maintCount" class="badge b-neutral">0 registros</span>
     </div>
     <div class="table-wrap">
@@ -1104,7 +1124,10 @@
     {date:'2026-02-20',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Climatización',asset:'Aires acondicionados Split (15 unidades)',event:'Mantenimiento preventivo',qty:'15',note:'Corte preventivo de febrero 2026 (fecha aproximada).',owner:'Contratista'},
     {date:'2026-01-15',sede:'Torre América — Sala de Capacitación',area:'Climatización',asset:'HUMA centralizada',event:'Mantenimiento preventivo',qty:'1',note:'Último mantenimiento: principios de 2026. Reprogramado a enero 2027, después de la 2da quincena.',owner:'Administración de Torre'},
     {date:'2026-02-01',sede:'Los Chaguaramos — Tienda y Almacenes',area:'Sistema de Seguridad Industrial',asset:'CO₂ · Dióxido de Carbono',event:'Recarga / inspección',qty:'2',note:'Última recarga: febrero 2026 (fecha aproximada). Próxima: febrero 2031.',owner:'Contratista'},
-    {date:'2022-01-01',sede:'Torre América — Oficinas Corporativas',area:'Sistema de Seguridad Industrial',asset:'CO₂ · Dióxido de Carbono',event:'Recarga / inspección',qty:'2',note:'Última recarga: año 2022 (fecha aproximada). Próxima: enero 2027.',owner:'Contratista'}
+    {date:'2022-01-01',sede:'Torre América — Oficinas Corporativas',area:'Sistema de Seguridad Industrial',asset:'CO₂ · Dióxido de Carbono',event:'Recarga / inspección',qty:'2',note:'Última recarga: año 2022 (fecha aproximada). Próxima: enero 2027.',owner:'Contratista'},
+    {date:'2026-12-15',sede:'Torre América — Oficinas Corporativas',area:'Extractores y ventilación',asset:'Extractores · Baño Caballeros (WC + lavamanos)',event:'Mantenimiento preventivo',qty:'3',note:'Limpieza y mantenimiento efectuados en diciembre de 2026 (fecha aproximada). Próximo servicio: junio de 2027, cada 6 meses.',owner:'Operaciones'},
+    {date:'2026-12-15',sede:'Torre América — Oficinas Corporativas',area:'Extractores y ventilación',asset:'Extractores · Baño Damas (WC + lavamanos)',event:'Mantenimiento preventivo',qty:'3',note:'Limpieza y mantenimiento efectuados en diciembre de 2026 (fecha aproximada). Próximo servicio: junio de 2027, cada 6 meses.',owner:'Operaciones'},
+    {date:'2026-12-15',sede:'Torre América — Sala de Capacitación',area:'Extractores y ventilación',asset:'Extractor · Baño unisex (WC)',event:'Mantenimiento preventivo',qty:'1',note:'Limpieza y mantenimiento efectuados en diciembre de 2026 (fecha aproximada). Próximo servicio: junio de 2027, cada 6 meses.',owner:'Operaciones'},
    ];
    const ASSET_CATALOG = {
     'Torre América — Oficinas Corporativas|Climatización':['HUMA · agua helada (3 ejecutadas)','HUMA · agua helada (5 pendientes)','Aire acondicionado · oficinas'],
@@ -1115,6 +1138,8 @@
     'Torre América — Oficinas Corporativas|Sistema de Seguridad Industrial':['PQS · Polvo Químico Seco','CO₂ · Dióxido de Carbono','Luces de emergencia','Central de detección'],
     'Torre América — Sala de Capacitación|Sistema de Seguridad Industrial':['PQS nuevo','CO₂ nuevos'],
     'Los Chaguaramos — Tienda y Almacenes|Sistema de Seguridad Industrial':['PQS · Polvo Químico Seco','CO₂ · Dióxido de Carbono'],
+    'Torre América — Oficinas Corporativas|Extractores y ventilación':['Extractores · Baño Caballeros (WC + lavamanos)','Extractores · Baño Damas (WC + lavamanos)'],
+    'Torre América — Sala de Capacitación|Extractores y ventilación':['Extractor · Baño unisex (WC)'],
     '*|Filtros de Agua':['Filtro de Agua Zowa · Osmosis Inversa — fregadero de cocina']
    };
    let maintLog = (() => {
@@ -1204,7 +1229,7 @@
    const today = new Date();
    today.setHours(0, 0, 0, 0);
    const alerts = [];
-   document.querySelectorAll('#climatizacionTable tbody tr[data-sede], #extintoresTable tbody tr[data-sede], #filtrosTable tbody tr[data-sede]').forEach(row => {
+   document.querySelectorAll('#climatizacionTable tbody tr[data-sede], #extintoresTable tbody tr[data-sede], #filtrosTable tbody tr[data-sede], #extractoresTable tbody tr[data-sede]').forEach(row => {
     if (!matchesFilters(row)) return;
     const pill = row.querySelector('.next-maint');
     if (!pill || !row.dataset.due) return;
@@ -1238,7 +1263,7 @@
      const sedeLabel = row.dataset.sede || row.querySelector('.site-name').textContent.trim() || row.cells[0].textContent.trim();
      const equipoLabel = row.querySelector('.system-cell').textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '') || row.cells[1].textContent.trim();
      const tableId = row.closest('table')?.id;
-     const source = tableId === 'extintoresTable' ? 'ext' : (tableId === 'filtrosTable' ? 'fil' : 'cli');
+     const source = tableId === 'extintoresTable' ? 'ext' : (tableId === 'filtrosTable' ? 'fil' : (tableId === 'extractoresTable' ? 'ven' : 'cli'));
      alerts.push({ level: cls, source, text: `${sedeLabel} · ${equipoLabel}: ${status}.` });
     }
    });
@@ -1263,6 +1288,7 @@
    renderAlerts('climatizacionAlert', 'cli');
    renderAlerts('extintoresAlert', 'ext');
    renderAlerts('filtrosAlert', 'fil');
+   renderAlerts('extractoresAlert', 'ven');
   }
 
   function updateDueDates(){
@@ -1365,6 +1391,7 @@
   function sectionForArea(area){
    const byArea = {'Climatización':'climatizacion','Sistema de Seguridad Industrial':'extincion','Iluminación':'iluminacion'};
    byArea['Filtros de Agua'] = 'historial';
+   byArea['Extractores y ventilación'] = 'historial';
    return byArea[area] || (area ? 'proyectos' : null);
   }
 
@@ -1429,7 +1456,7 @@
     el.style.display = (okSede && okArea) ? '' : 'none';
    });
 
-   ['climatizacionTable','extintoresTable','sedesTable','filtrosTable','maintTable'].forEach(tableId => {
+   ['climatizacionTable','extintoresTable','sedesTable','filtrosTable','extractoresTable','maintTable'].forEach(tableId => {
     const table = document.getElementById(tableId);
     if (!table) return;
     const tbody = table.querySelector('tbody');
